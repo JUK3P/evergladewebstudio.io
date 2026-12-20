@@ -1,0 +1,81 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1000" role="img" aria-label="Illustration of a coffee shop window with a warm cup of coffee on the counter">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F9D9A4"/>
+      <stop offset="1" stop-color="#EF9E6B"/>
+    </linearGradient>
+    <linearGradient id="counter" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#3A261A"/>
+      <stop offset="1" stop-color="#24160F"/>
+    </linearGradient>
+    <clipPath id="arch">
+      <path d="M560 800 V380 A210 210 0 0 1 980 380 V800 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="1000" fill="#EFE1CC"/>
+  <circle cx="235" cy="245" r="180" fill="#C4603A"/>
+  <circle cx="235" cy="245" r="205" fill="none" stroke="#2B1B12" stroke-opacity=".07" stroke-width="26"/>
+  <circle cx="1060" cy="880" r="260" fill="#E4D2B8"/>
+
+  <!-- window view -->
+  <g clip-path="url(#arch)">
+    <rect x="540" y="150" width="460" height="700" fill="url(#sky)"/>
+    <circle cx="830" cy="395" r="82" fill="#FBEBCB"/>
+    <rect x="596" y="312" width="150" height="18" rx="9" fill="#FBE3BC" opacity=".85"/>
+    <rect x="660" y="342" width="92" height="14" rx="7" fill="#FBE3BC" opacity=".7"/>
+    <path d="M540 630 C640 560 720 612 800 592 C880 572 950 612 1040 578 V850 H540 Z" fill="#B77A55"/>
+    <path d="M540 684 C660 644 760 694 860 664 C930 644 990 668 1040 656 V850 H540 Z" fill="#6C7A4C"/>
+    <g fill="#4E5C3A">
+      <path d="M588 690 C560 612 578 536 646 492 C622 560 626 626 648 690 Z"/>
+      <path d="M612 692 C646 618 700 588 776 588 C712 622 678 656 656 698 Z"/>
+    </g>
+  </g>
+  <path d="M560 805 V380 A210 210 0 0 1 980 380 V805" fill="none" stroke="#2B1B12" stroke-width="16"/>
+  <path d="M770 168 V805" stroke="#2B1B12" stroke-width="10"/>
+  <path d="M556 570 H984" stroke="#2B1B12" stroke-width="10"/>
+
+  <!-- pendant lamp -->
+  <line x1="210" y1="0" x2="210" y2="300" stroke="#2B1B12" stroke-width="8"/>
+  <path d="M136 372 C136 296 284 296 284 372 Z" fill="#2B1B12"/>
+  <rect x="136" y="366" width="148" height="16" rx="8" fill="#2B1B12"/>
+  <circle cx="210" cy="430" r="56" fill="#F6C15B" opacity=".28"/>
+  <circle cx="210" cy="424" r="22" fill="#F6C15B"/>
+
+  <!-- plant -->
+  <g>
+    <path d="M176 812 C120 730 130 646 194 594 C204 666 208 740 224 812 Z" fill="#5E6B45"/>
+    <path d="M214 815 C230 716 292 654 364 642 C322 704 292 766 278 818 Z" fill="#465233"/>
+    <path d="M188 816 C150 746 88 706 36 712 C88 748 130 788 150 822 Z" fill="#6C7A4C"/>
+    <path d="M128 796 H304 L278 966 H156 Z" fill="#C4603A"/>
+    <rect x="118" y="778" width="196" height="32" rx="14" fill="#A64D2C"/>
+  </g>
+
+  <!-- shelf with jars (left) -->
+  <rect x="60" y="500" width="260" height="14" rx="6" fill="#2B1B12" opacity=".85"/>
+  <rect x="92" y="418" width="58" height="82" rx="12" fill="#F8F2E7" stroke="#2B1B12" stroke-width="7"/>
+  <rect x="92" y="410" width="58" height="18" rx="8" fill="#C4603A"/>
+  <rect x="172" y="442" width="50" height="58" rx="10" fill="#DCAE7A" stroke="#2B1B12" stroke-width="7"/>
+  <path d="M236 458 C262 446 286 462 288 486 C290 506 268 516 250 506 C238 498 236 470 236 458 Z" fill="#5E6B45"/>
+
+  <!-- counter -->
+  <rect x="0" y="800" width="1200" height="200" fill="url(#counter)"/>
+  <rect x="0" y="800" width="1200" height="14" fill="#4A3122"/>
+
+  <!-- cup -->
+  <g>
+    <ellipse cx="790" cy="824" rx="176" ry="30" fill="#D8C3A5"/>
+    <ellipse cx="790" cy="814" rx="176" ry="30" fill="#F8F2E7"/>
+    <path d="M892 724 C962 720 966 800 886 796" fill="none" stroke="#C4603A" stroke-width="24" stroke-linecap="round"/>
+    <path d="M672 690 H888 L868 800 C864 814 852 824 838 824 H722 C708 824 696 814 692 800 Z" fill="#C4603A"/>
+    <path d="M672 690 H888 L880 740 H680 Z" fill="#A64D2C" opacity=".55"/>
+    <ellipse cx="780" cy="690" rx="112" ry="25" fill="#A64D2C"/>
+    <ellipse cx="780" cy="692" rx="95" ry="18" fill="#3B2416"/>
+    <path d="M780 704 C768 692 754 688 754 678 C754 668 768 666 780 678 C792 666 806 668 806 678 C806 688 792 692 780 704 Z" fill="#F8F2E7"/>
+  </g>
+  <g fill="none" stroke="#FFF6E8" stroke-width="12" stroke-linecap="round" opacity=".9">
+    <path d="M722 646 C700 606 742 580 722 538"/>
+    <path d="M784 618 C762 574 806 548 784 500"/>
+    <path d="M846 646 C824 606 866 580 846 538"/>
+  </g>
+</svg>

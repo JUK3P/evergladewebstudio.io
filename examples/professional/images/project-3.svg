@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="Illustration of a front yard with corten steel raised beds, a wooden bench, and pollinator flowers">
+  <defs>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F2EBDD"/>
+      <stop offset="1" stop-color="#E7DDC9"/>
+    </linearGradient>
+    <linearGradient id="gravel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E6DAC5"/>
+      <stop offset="1" stop-color="#D8C8AE"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="680" fill="url(#wall)"/>
+
+  <!-- house wall details -->
+  <rect x="0" y="0" width="900" height="14" fill="#D9CDB8"/>
+  <rect x="56" y="70" width="230" height="250" rx="6" fill="#CBD8C6"/>
+  <rect x="56" y="70" width="230" height="250" rx="6" fill="none" stroke="#3D5146" stroke-width="16"/>
+  <path d="M171 78 V312 M64 195 H278" stroke="#3D5146" stroke-width="10"/>
+  <rect x="36" y="62" width="270" height="16" rx="6" fill="#3D5146"/>
+  <rect x="36" y="314" width="270" height="18" rx="6" fill="#3D5146"/>
+  <!-- wall lamp -->
+  <rect x="380" y="118" width="22" height="52" rx="8" fill="#3D5146"/>
+  <circle cx="391" cy="160" r="18" fill="#F5CE85"/>
+
+  <!-- ground -->
+  <rect x="0" y="380" width="900" height="300" fill="url(#gravel)"/>
+  <g fill="#CDBB9E">
+    <circle cx="80" cy="470" r="5"/><circle cx="150" cy="520" r="4"/><circle cx="60" cy="580" r="5"/>
+    <circle cx="840" cy="430" r="5"/><circle cx="700" cy="650" r="4"/><circle cx="250" cy="640" r="5"/>
+    <circle cx="820" cy="560" r="4"/><circle cx="450" cy="640" r="4"/>
+  </g>
+
+  <!-- stepping stones -->
+  <g fill="#EFE5D2" stroke="#CDBB9E" stroke-width="3">
+    <ellipse cx="330" cy="528" rx="48" ry="16" transform="rotate(-4 330 528)"/>
+    <ellipse cx="290" cy="604" rx="58" ry="19" transform="rotate(5 290 604)"/>
+    <ellipse cx="352" cy="668" rx="68" ry="20" transform="rotate(-3 352 668)"/>
+  </g>
+
+  <!-- small tree left -->
+  <g>
+    <rect x="122" y="346" width="12" height="88" fill="#6B533C"/>
+    <circle cx="128" cy="318" r="66" fill="#7C9A74"/>
+    <circle cx="84" cy="346" r="42" fill="#6B8A68"/>
+    <circle cx="176" cy="344" r="44" fill="#8DA883"/>
+    <g fill="#F1DFB0">
+      <circle cx="96" cy="296" r="6"/><circle cx="146" cy="276" r="6"/><circle cx="170" cy="318" r="5"/><circle cx="112" cy="332" r="5"/>
+    </g>
+  </g>
+
+  <!-- corten raised beds -->
+  <g>
+    <!-- back bed -->
+    <rect x="392" y="392" width="430" height="62" rx="6" fill="#9C5B3B"/>
+    <rect x="392" y="392" width="430" height="14" rx="4" fill="#B06C48"/>
+    <rect x="404" y="392" width="406" height="8" fill="#4A3A2C"/>
+    <!-- plants in back bed: grasses + flowers -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M446 396 C438 344 432 314 416 288" stroke="#557351" stroke-width="7"/>
+      <path d="M462 396 C466 344 480 316 500 294" stroke="#7D9868" stroke-width="7"/>
+      <path d="M520 396 C520 348 528 320 544 298" stroke="#557351" stroke-width="7"/>
+      <path d="M690 396 C680 350 660 324 636 308" stroke="#7D9868" stroke-width="7"/>
+      <path d="M708 396 C714 350 728 326 748 308" stroke="#557351" stroke-width="7"/>
+      <path d="M780 396 C782 352 790 326 802 304" stroke="#7D9868" stroke-width="7"/>
+    </g>
+    <g fill="#D98A5F">
+      <circle cx="414" cy="282" r="13"/><circle cx="548" cy="292" r="12"/><circle cx="752" cy="302" r="12"/>
+    </g>
+    <g fill="#E8C55B">
+      <circle cx="504" cy="288" r="12"/><circle cx="634" cy="302" r="11"/><circle cx="806" cy="298" r="11"/>
+    </g>
+    <g fill="#B79AC9">
+      <ellipse cx="584" cy="350" rx="10" ry="24"/>
+      <ellipse cx="604" cy="364" rx="9" ry="20"/>
+    </g>
+    <path d="M584 398 C584 378 586 362 588 348 M602 398 C604 382 606 372 608 358" stroke="#4E6E52" stroke-width="4" fill="none"/>
+
+    <!-- middle bed -->
+    <rect x="330" y="486" width="512" height="74" rx="6" fill="#9C5B3B"/>
+    <rect x="330" y="486" width="512" height="16" rx="4" fill="#B06C48"/>
+    <rect x="344" y="486" width="486" height="9" fill="#4A3A2C"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M392 492 C382 440 372 410 354 386" stroke="#557351" stroke-width="8"/>
+      <path d="M412 492 C416 436 434 404 460 380" stroke="#7D9868" stroke-width="8"/>
+      <path d="M470 492 C470 446 478 418 494 394" stroke="#557351" stroke-width="8"/>
+      <path d="M560 492 C558 444 548 414 530 390" stroke="#7D9868" stroke-width="8"/>
+      <path d="M640 492 C646 446 662 420 686 400" stroke="#557351" stroke-width="8"/>
+      <path d="M730 492 C732 446 742 418 760 398" stroke="#7D9868" stroke-width="8"/>
+      <path d="M800 492 C804 452 814 428 828 408" stroke="#557351" stroke-width="8"/>
+    </g>
+    <g fill="#E8C55B">
+      <circle cx="352" cy="380" r="14"/><circle cx="496" cy="388" r="13"/><circle cx="762" cy="392" r="13"/>
+    </g>
+    <g fill="#D98A5F">
+      <circle cx="462" cy="374" r="13"/><circle cx="528" cy="384" r="12"/><circle cx="688" cy="394" r="12"/>
+    </g>
+    <g fill="#C97F9E">
+      <circle cx="830" cy="402" r="12"/><circle cx="606" cy="458" r="11"/><circle cx="622" cy="444" r="9"/>
+    </g>
+    <ellipse cx="606" cy="420" rx="9" ry="22" fill="#B79AC9"/>
+    <path d="M604 494 C604 470 606 446 606 424" stroke="#4E6E52" stroke-width="4" fill="none"/>
+
+    <!-- front bed -->
+    <rect x="420" y="590" width="430" height="68" rx="6" fill="#9C5B3B"/>
+    <rect x="420" y="590" width="430" height="15" rx="4" fill="#B06C48"/>
+    <rect x="432" y="590" width="406" height="9" fill="#4A3A2C"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M470 596 C458 552 446 528 426 510" stroke="#557351" stroke-width="8"/>
+      <path d="M494 596 C500 550 518 524 544 506" stroke="#7D9868" stroke-width="8"/>
+      <path d="M560 596 C558 556 548 534 530 516" stroke="#7D9868" stroke-width="8"/>
+      <path d="M650 596 C660 556 680 534 706 520" stroke="#557351" stroke-width="8"/>
+      <path d="M742 596 C744 558 752 538 766 520" stroke="#7D9868" stroke-width="8"/>
+    </g>
+    <g fill="#D98A5F">
+      <circle cx="424" cy="504" r="14"/><circle cx="548" cy="500" r="13"/><circle cx="704" cy="512" r="13"/>
+    </g>
+    <g fill="#E8C55B">
+      <circle cx="528" cy="510" r="12"/><circle cx="770" cy="514" r="12"/><circle cx="616" cy="560" r="11"/>
+    </g>
+  </g>
+
+  <!-- wooden bench -->
+  <g>
+    <rect x="96" y="512" width="196" height="16" rx="5" fill="#C0905F"/>
+    <rect x="96" y="490" width="196" height="14" rx="5" fill="#B58458"/>
+    <rect x="96" y="468" width="196" height="14" rx="5" fill="#C0905F"/>
+    <rect x="108" y="524" width="14" height="70" fill="#4E3728"/>
+    <rect x="266" y="524" width="14" height="70" fill="#4E3728"/>
+    <rect x="108" y="446" width="12" height="66" fill="#4E3728"/>
+    <rect x="268" y="446" width="12" height="66" fill="#4E3728"/>
+    <rect x="108" y="446" width="172" height="12" rx="5" fill="#B58458"/>
+  </g>
+</svg>

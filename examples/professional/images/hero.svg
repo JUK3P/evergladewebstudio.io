@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" role="img" aria-label="Illustration of a lush landscaped garden with a stone path and a modern pergola at golden hour">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6E7CD"/>
+      <stop offset="0.6" stop-color="#F1D3A6"/>
+      <stop offset="1" stop-color="#E9BE8B"/>
+    </linearGradient>
+    <linearGradient id="lawn" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9DB383"/>
+      <stop offset="1" stop-color="#7F9B6D"/>
+    </linearGradient>
+    <linearGradient id="glass" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F8D592"/>
+      <stop offset="1" stop-color="#E8A55E"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1400" height="860" fill="url(#sky)"/>
+  <circle cx="1035" cy="205" r="118" fill="#FBEBCB" opacity=".95"/>
+  <rect x="150" y="150" width="230" height="16" rx="8" fill="#F8E3C2" opacity=".8"/>
+  <rect x="250" y="182" width="130" height="12" rx="6" fill="#F8E3C2" opacity=".65"/>
+  <rect x="1180" y="120" width="150" height="14" rx="7" fill="#F8E3C2" opacity=".7"/>
+
+  <!-- distant hills -->
+  <path d="M0 470 C170 428 330 452 520 420 C700 390 860 442 1040 420 C1200 402 1310 430 1400 414 V640 H0 Z" fill="#BEC8AA"/>
+  <path d="M0 522 C200 482 380 512 560 490 C760 468 940 512 1120 480 C1250 462 1350 488 1400 480 V660 H0 Z" fill="#93A584"/>
+
+  <!-- background trees -->
+  <g>
+    <rect x="120" y="330" width="12" height="150" fill="#5C4B3A"/>
+    <circle cx="126" cy="310" r="82" fill="#6F8A6C"/>
+    <circle cx="70" cy="350" r="50" fill="#7E9A78"/>
+    <circle cx="186" cy="346" r="54" fill="#637E63"/>
+    <rect x="560" y="360" width="10" height="120" fill="#5C4B3A"/>
+    <circle cx="565" cy="342" r="60" fill="#7B9675"/>
+    <circle cx="615" cy="366" r="40" fill="#6C886A"/>
+  </g>
+
+  <!-- modern pergola + house -->
+  <g>
+    <rect x="852" y="478" width="430" height="122" fill="#2C4438"/>
+    <rect x="880" y="500" width="120" height="100" fill="url(#glass)"/>
+    <rect x="1016" y="500" width="120" height="100" fill="url(#glass)"/>
+    <rect x="1152" y="500" width="104" height="100" fill="url(#glass)"/>
+    <rect x="936" y="500" width="8" height="100" fill="#24382E"/>
+    <rect x="1072" y="500" width="8" height="100" fill="#24382E"/>
+    <rect x="1204" y="500" width="8" height="100" fill="#24382E"/>
+    <rect x="838" y="470" width="458" height="16" fill="#1C2B24"/>
+    <!-- pergola slats -->
+    <rect x="800" y="438" width="530" height="16" rx="5" fill="#3E3027"/>
+    <g fill="#3E3027">
+      <rect x="816" y="404" width="12" height="38"/><rect x="864" y="404" width="12" height="38"/>
+      <rect x="912" y="404" width="12" height="38"/><rect x="960" y="404" width="12" height="38"/>
+      <rect x="1008" y="404" width="12" height="38"/><rect x="1056" y="404" width="12" height="38"/>
+      <rect x="1104" y="404" width="12" height="38"/><rect x="1152" y="404" width="12" height="38"/>
+      <rect x="1200" y="404" width="12" height="38"/><rect x="1248" y="404" width="12" height="38"/>
+      <rect x="1296" y="404" width="12" height="38"/>
+    </g>
+    <rect x="804" y="398" width="522" height="12" rx="5" fill="#2B211A"/>
+    <rect x="826" y="454" width="16" height="150" fill="#2B211A"/>
+    <rect x="1264" y="454" width="16" height="150" fill="#2B211A"/>
+    <!-- hanging lantern -->
+    <line x1="1080" y1="454" x2="1080" y2="492" stroke="#2B211A" stroke-width="3"/>
+    <rect x="1068" y="492" width="24" height="32" rx="5" fill="#F5C46E"/>
+    <!-- deck -->
+    <path d="M760 604 H1400 V640 H760 Z" fill="#B58458"/>
+    <rect x="760" y="640" width="640" height="34" fill="#8E6541"/>
+  </g>
+
+  <!-- lawn -->
+  <path d="M0 630 C300 590 720 596 1400 560 V860 H0 Z" fill="url(#lawn)"/>
+  <path d="M0 716 C360 664 780 676 1400 628 V860 H0 Z" fill="#7C976B" opacity=".7"/>
+
+  <!-- stone path -->
+  <path d="M240 880 C400 770 560 730 730 694 C840 670 906 640 966 606" fill="none" stroke="#EADBC0" stroke-width="128" stroke-linecap="round"/>
+  <path d="M240 880 C400 770 560 730 730 694 C840 670 906 640 966 606" fill="none" stroke="#D7C3A0" stroke-width="102" stroke-linecap="round" stroke-dasharray="92 26"/>
+
+  <!-- planting beds -->
+  <g>
+    <!-- mid shrubs -->
+    <ellipse cx="150" cy="646" rx="150" ry="54" fill="#5E7C60"/>
+    <ellipse cx="250" cy="634" rx="86" ry="42" fill="#76946F"/>
+    <ellipse cx="560" cy="660" rx="120" ry="40" fill="#587556"/>
+    <ellipse cx="650" cy="668" rx="70" ry="30" fill="#C9B76D"/>
+    <ellipse cx="1090" cy="648" rx="150" ry="44" fill="#587556"/>
+    <ellipse cx="1220" cy="660" rx="90" ry="34" fill="#76946F"/>
+    <!-- flower spikes -->
+    <g stroke="#4B6A4C" stroke-width="5" stroke-linecap="round" fill="none">
+      <path d="M470 660 C468 620 462 600 458 574"/>
+      <path d="M496 658 C500 624 506 606 514 586"/>
+      <path d="M522 662 C524 632 530 616 536 598"/>
+      <path d="M1090 650 C1092 620 1088 606 1084 586"/>
+      <path d="M1120 652 C1122 628 1128 612 1134 596"/>
+    </g>
+    <g fill="#C57B4E">
+      <ellipse cx="458" cy="568" rx="9" ry="20"/><ellipse cx="484" cy="540" rx="8" ry="18" transform="rotate(8 484 540)"/>
+      <ellipse cx="514" cy="580" rx="9" ry="20"/><ellipse cx="538" cy="592" rx="8" ry="17"/>
+    </g>
+    <g fill="#E9D8A8">
+      <ellipse cx="1084" cy="580" rx="8" ry="18"/><ellipse cx="1110" cy="552" rx="8" ry="18" transform="rotate(8 1110 552)"/>
+      <ellipse cx="1134" cy="590" rx="8" ry="17"/>
+    </g>
+
+    <!-- tall grasses left -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M80 860 C60 780 40 720 10 676" stroke="#557351" stroke-width="10"/>
+      <path d="M112 860 C100 770 88 700 70 636" stroke="#6F8B5E" stroke-width="10"/>
+      <path d="M150 860 C150 770 160 690 176 614" stroke="#8CA173" stroke-width="10"/>
+      <path d="M190 860 C204 784 230 714 272 654" stroke="#557351" stroke-width="10"/>
+      <path d="M232 860 C258 794 300 738 352 700" stroke="#B7B26A" stroke-width="9"/>
+      <path d="M264 860 C300 810 350 772 408 752" stroke="#6F8B5E" stroke-width="9"/>
+      <path d="M52 860 C30 806 6 774 -16 750" stroke="#8CA173" stroke-width="9"/>
+    </g>
+    <g fill="#D9C58F">
+      <ellipse cx="70" cy="628" rx="9" ry="22" transform="rotate(-12 70 628)"/>
+      <ellipse cx="178" cy="604" rx="9" ry="24" transform="rotate(6 178 604)"/>
+      <ellipse cx="356" cy="694" rx="9" ry="22" transform="rotate(36 356 694)"/>
+    </g>
+
+    <!-- agave -->
+    <g>
+      <path d="M336 822 C310 770 288 736 250 712 C292 716 322 744 344 792 Z" fill="#6E9074"/>
+      <path d="M344 824 C334 766 338 720 360 676 C368 726 366 778 356 824 Z" fill="#587A61"/>
+      <path d="M352 822 C374 774 404 742 448 722 C424 762 394 796 366 828 Z" fill="#7FA085"/>
+      <path d="M326 826 C292 800 256 790 216 792 C254 812 288 828 322 838 Z" fill="#4E7058"/>
+      <path d="M358 830 C392 812 428 808 466 818 C430 832 394 842 360 842 Z" fill="#4E7058"/>
+    </g>
+
+    <!-- flowers in beds -->
+    <g fill="#D98A5F">
+      <circle cx="440" cy="708" r="9"/><circle cx="470" cy="720" r="7"/><circle cx="504" cy="706" r="8"/>
+      <circle cx="708" cy="702" r="8"/><circle cx="736" cy="716" r="6"/>
+    </g>
+    <g fill="#F3E3BC">
+      <circle cx="130" cy="700" r="8"/><circle cx="600" cy="700" r="7"/><circle cx="628" cy="712" r="6"/>
+      <circle cx="1010" cy="690" r="8"/><circle cx="1040" cy="704" r="6"/>
+    </g>
+
+    <!-- big leaves right foreground -->
+    <g>
+      <path d="M1240 880 C1200 800 1200 720 1244 650 C1292 716 1298 800 1282 880 Z" fill="#2F4B3A"/>
+      <path d="M1284 880 C1310 804 1350 752 1412 720 C1400 792 1366 848 1324 886 Z" fill="#3F5F49"/>
+      <path d="M1210 880 C1160 826 1120 802 1066 796 C1108 842 1150 872 1186 892 Z" fill="#3F5F49"/>
+      <path d="M1300 880 C1320 820 1360 788 1408 774 L1408 900 L1300 900 Z" fill="#2F4B3A" opacity=".85"/>
+    </g>
+  </g>
+</svg>

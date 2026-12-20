@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Driftwood enamel camp mug with a navy rim and coral wave emblem">
+  <rect width="800" height="800" fill="#EFE4D0"/>
+  <circle cx="170" cy="180" r="112" fill="#E7D5B8" opacity=".7"/>
+  <ellipse cx="400" cy="690" rx="220" ry="30" fill="#D9C6A6" opacity=".7"/>
+
+  <path d="M552 366 C688 358 688 584 552 578" fill="none" stroke="#0F2C3C" stroke-width="58" stroke-linecap="round"/>
+  <path d="M552 366 C688 358 688 584 552 578" fill="none" stroke="#F5ECDA" stroke-width="36" stroke-linecap="round"/>
+
+  <path d="M238 322 H562 L552 628 C550 654 530 670 504 670 H296 C270 670 250 654 248 628 Z" fill="#F7F0E2" stroke="#0F2C3C" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M250 350 L258 626" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" opacity=".55"/>
+
+  <g fill="#0F2C3C" opacity=".22">
+    <circle cx="306" cy="414" r="4.5"/><circle cx="356" cy="486" r="3.5"/><circle cx="300" cy="566" r="4.5"/>
+    <circle cx="474" cy="426" r="4"/><circle cx="504" cy="596" r="4.5"/><circle cx="430" cy="544" r="3.5"/>
+    <circle cx="334" cy="626" r="3.5"/><circle cx="500" cy="386" r="3.5"/><circle cx="280" cy="462" r="3"/>
+  </g>
+
+  <rect x="228" y="288" width="344" height="56" rx="24" fill="#0F2C3C"/>
+  <path d="M254 316 H546" stroke="#A7CBC4" stroke-width="4" stroke-linecap="round" opacity=".5"/>
+
+  <g transform="translate(338 468)">
+    <path d="M0 18 c14-14 26-14 40 0 s26 14 40 0 s26-14 40 0 s12 6 16 2" fill="none" stroke="#E8643F" stroke-width="9" stroke-linecap="round"/>
+    <path d="M0 44 c14-14 26-14 40 0 s26 14 40 0 s26-14 40 0 s12 6 16 2" fill="none" stroke="#0F2C3C" stroke-width="7" stroke-linecap="round" opacity=".55"/>
+  </g>
+</svg>

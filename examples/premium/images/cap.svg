@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Saltgrass navy trucker cap with a coral wave patch">
+  <defs>
+    <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="2.4" fill="#0F2C3C" opacity=".3"/>
+    </pattern>
+  </defs>
+  <rect width="800" height="800" fill="#EFE4D0"/>
+  <circle cx="640" cy="190" r="112" fill="#E7D5B8" opacity=".7"/>
+  <ellipse cx="420" cy="650" rx="254" ry="34" fill="#D9C6A6" opacity=".7"/>
+
+  <!-- mesh back -->
+  <path d="M286 470 C286 296 388 220 500 224 C600 228 692 300 700 470 Z" fill="#8FA6AD"/>
+  <path d="M286 470 C286 296 388 220 500 224 C600 228 692 300 700 470 Z" fill="url(#mesh)"/>
+
+  <!-- crown -->
+  <path d="M180 470 C180 318 290 238 420 238 C524 238 604 294 634 402 L634 470 Z" fill="#1F3F50" stroke="#0F2C3C" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M420 240 C372 300 342 380 334 468" fill="none" stroke="#0F2C3C" stroke-width="5" opacity=".38"/>
+  <path d="M420 240 C470 300 504 380 516 468" fill="none" stroke="#0F2C3C" stroke-width="5" opacity=".38"/>
+  <circle cx="420" cy="238" r="15" fill="#0F2C3C"/>
+
+  <!-- patch -->
+  <rect x="352" y="322" width="136" height="76" rx="14" fill="#E8643F" stroke="#0F2C3C" stroke-width="6"/>
+  <path d="M376 356 c10-10 18-10 28 0 s18 10 28 0 s14-8 22-2" fill="none" stroke="#F5ECDA" stroke-width="6.5" stroke-linecap="round"/>
+  <path d="M378 378 h82" stroke="#F5ECDA" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+
+  <!-- brim -->
+  <path d="M160 468 C286 514 560 520 706 460 C722 502 640 570 470 578 C316 584 186 544 160 468 Z" fill="#16313E" stroke="#0F2C3C" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M206 490 C330 538 560 540 676 488" fill="none" stroke="#F5ECDA" stroke-width="4" stroke-dasharray="10 9" opacity=".5"/>
+</svg>

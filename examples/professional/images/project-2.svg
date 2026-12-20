@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="Illustration of a winding flagstone path through a lush flowering garden">
+  <defs>
+    <linearGradient id="midday" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#DFE9D6"/>
+      <stop offset="1" stop-color="#EEF0DE"/>
+    </linearGradient>
+    <linearGradient id="ground" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#93AC80"/>
+      <stop offset="1" stop-color="#7B9869"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="900" height="680" fill="url(#midday)"/>
+
+  <!-- tree line back -->
+  <g>
+    <rect x="700" y="120" width="14" height="190" fill="#6B5B45"/>
+    <circle cx="707" cy="110" r="96" fill="#7E9A76"/>
+    <circle cx="628" cy="168" r="58" fill="#6D8A69"/>
+    <circle cx="790" cy="164" r="64" fill="#8CA680"/>
+    <ellipse cx="120" cy="230" rx="150" ry="110" fill="#82A07B"/>
+    <ellipse cx="250" cy="268" rx="100" ry="76" fill="#6F8D6D"/>
+    <ellipse cx="430" cy="276" rx="120" ry="62" fill="#9BB48B"/>
+    <ellipse cx="560" cy="288" rx="86" ry="48" fill="#82A07B"/>
+  </g>
+
+  <!-- ground -->
+  <path d="M0 330 C220 300 620 300 900 330 V680 H0 Z" fill="url(#ground)"/>
+
+  <!-- flagstone path (far to near) -->
+  <g>
+    <ellipse cx="452" cy="336" rx="30" ry="11" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="450" cy="331" rx="30" ry="11" fill="#E9DBC1"/>
+    <ellipse cx="488" cy="366" rx="40" ry="14" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="486" cy="361" rx="40" ry="14" fill="#E4D4B7" transform="rotate(-6 486 361)"/>
+    <ellipse cx="464" cy="408" rx="54" ry="18" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="462" cy="403" rx="54" ry="18" fill="#EBDFC7" transform="rotate(5 462 403)"/>
+    <ellipse cx="424" cy="462" rx="70" ry="23" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="422" cy="456" rx="70" ry="23" fill="#E4D4B7" transform="rotate(-5 422 456)"/>
+    <ellipse cx="470" cy="532" rx="90" ry="29" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="467" cy="525" rx="90" ry="29" fill="#EBDFC7" transform="rotate(4 467 525)"/>
+    <ellipse cx="550" cy="618" rx="112" ry="35" fill="#7C9469" opacity=".5"/>
+    <ellipse cx="546" cy="610" rx="112" ry="35" fill="#E4D4B7" transform="rotate(-3 546 610)"/>
+    <ellipse cx="612" cy="706" rx="126" ry="38" fill="#EBDFC7"/>
+  </g>
+
+  <!-- left bed -->
+  <g>
+    <path d="M0 680 V420 C90 440 150 500 190 570 C230 640 250 668 300 690 Z" fill="#4F6F52"/>
+    <!-- ferns -->
+    <g fill="none" stroke="#3E5E44" stroke-width="8" stroke-linecap="round">
+      <path d="M60 640 C70 560 100 500 160 462"/>
+      <path d="M96 650 C124 580 176 540 244 524"/>
+      <path d="M40 650 C24 590 20 544 34 500"/>
+    </g>
+    <g fill="#6F9270">
+      <ellipse cx="120" cy="540" rx="30" ry="12" transform="rotate(-42 120 540)"/>
+      <ellipse cx="164" cy="498" rx="28" ry="11" transform="rotate(-40 164 498)"/>
+      <ellipse cx="178" cy="570" rx="30" ry="12" transform="rotate(-24 178 570)"/>
+      <ellipse cx="226" cy="548" rx="28" ry="11" transform="rotate(-18 226 548)"/>
+      <ellipse cx="44" cy="560" rx="28" ry="11" transform="rotate(74 44 560)"/>
+    </g>
+    <!-- big leaves -->
+    <path d="M180 680 C150 610 160 540 214 488 C232 560 228 626 210 680 Z" fill="#3F6148"/>
+    <path d="M220 680 C240 610 296 566 364 556 C332 616 288 658 250 686 Z" fill="#587C5A"/>
+    <path d="M128 680 C100 640 52 620 0 624 V670 C44 664 86 674 116 690 Z" fill="#587C5A"/>
+    <!-- flowers -->
+    <g stroke="#3F6148" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M58 610 C56 566 48 540 40 514"/>
+      <path d="M84 622 C88 580 96 556 106 532"/>
+      <path d="M304 660 C312 620 326 596 344 574"/>
+      <path d="M334 668 C340 636 352 618 366 600"/>
+    </g>
+    <g fill="#D98A5F">
+      <circle cx="40" cy="508" r="11"/><circle cx="106" cy="526" r="10"/><circle cx="344" cy="568" r="10"/>
+    </g>
+    <g fill="#F3E3BC">
+      <circle cx="74" cy="560" r="8"/><circle cx="326" cy="624" r="8"/><circle cx="366" cy="594" r="8"/>
+    </g>
+    <g fill="#B79AC9">
+      <circle cx="384" cy="654" r="9"/><circle cx="404" cy="672" r="7"/>
+    </g>
+  </g>
+
+  <!-- right bed -->
+  <g>
+    <path d="M900 680 H600 C640 620 700 560 760 500 C820 440 870 420 900 410 Z" fill="#4F6F52"/>
+    <g fill="none" stroke="#3E5E44" stroke-width="8" stroke-linecap="round">
+      <path d="M820 640 C806 570 780 520 730 490"/>
+      <path d="M784 652 C750 594 700 562 640 550"/>
+      <path d="M858 640 C868 580 872 540 860 500"/>
+    </g>
+    <g fill="#6F9270">
+      <ellipse cx="770" cy="552" rx="30" ry="12" transform="rotate(42 770 552)"/>
+      <ellipse cx="726" cy="514" rx="28" ry="11" transform="rotate(38 726 514)"/>
+      <ellipse cx="700" cy="588" rx="30" ry="12" transform="rotate(24 700 588)"/>
+      <ellipse cx="652" cy="572" rx="28" ry="11" transform="rotate(16 652 572)"/>
+      <ellipse cx="856" cy="566" rx="28" ry="11" transform="rotate(-72 856 566)"/>
+    </g>
+    <path d="M720 680 C744 612 804 572 876 568 C842 628 800 668 760 690 Z" fill="#3F6148"/>
+    <path d="M676 680 C652 640 690 590 760 574 C742 628 720 664 700 690 Z" fill="#587C5A"/>
+    <path d="M900 680 H800 C824 640 860 620 900 616 Z" fill="#3F6148"/>
+    <g stroke="#3F6148" stroke-width="4" stroke-linecap="round" fill="none">
+      <path d="M846 610 C848 566 856 540 864 514"/>
+      <path d="M820 622 C816 580 808 556 798 532"/>
+      <path d="M628 644 C620 612 610 596 596 580"/>
+    </g>
+    <g fill="#D98A5F">
+      <circle cx="864" cy="508" r="11"/><circle cx="798" cy="526" r="10"/><circle cx="596" cy="574" r="10"/>
+    </g>
+    <g fill="#F3E3BC">
+      <circle cx="832" cy="560" r="8"/><circle cx="612" cy="614" r="8"/><circle cx="650" cy="670" r="9"/>
+    </g>
+    <g fill="#B79AC9">
+      <circle cx="752" cy="666" r="10"/><circle cx="776" cy="652" r="8"/><circle cx="730" cy="650" r="7"/>
+    </g>
+  </g>
+</svg>

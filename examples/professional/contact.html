@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — Juniper &amp; Sage Landscape Design</title>
+  <meta name="description" content="Tell Juniper & Sage Landscape Design about your yard. Send a project inquiry and we will reply within two business days.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="demo-bar">
+    <span><strong>Everglade Web Studio</strong> &middot; Professional package example &middot; Starting at $199</span>
+    <a href="../../index.html#pricing">&larr; Back to pricing</a>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="brand" aria-label="Juniper and Sage home">
+        <svg viewBox="0 0 46 46" width="44" height="44" aria-hidden="true">
+          <circle cx="23" cy="23" r="22" fill="#1E352B"/>
+          <path d="M23 35 C12.5 29.5 11.5 18 23 9.5 C34.5 18 33.5 29.5 23 35 Z" fill="#E2EADC"/>
+          <path d="M23 32.5 V15 M23 24 L17 19 M23 27 L29 22" fill="none" stroke="#1E352B" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Juniper &amp; Sage</strong><small>Landscape Design</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html">Projects</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+        <li class="nav-cta"><a href="contact.html" class="btn btn-primary btn-small">Start a project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="label label-light">Contact</p>
+        <h1>Let&rsquo;s plan your <em>garden.</em></h1>
+        <p>Tell us a little about your space and what you hope to change. We reply within two business days.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div class="contact-info">
+          <p class="label">Say hello</p>
+          <h2>We would love to <em>hear from you.</em></h2>
+          <p>Email, call, or use the form. Either way, you reach a real person on our small team &mdash; usually the same day.</p>
+
+          <ul class="info-list">
+            <li><b>Email</b><span><a href="mailto:hello@juniperandsage.example">hello@juniperandsage.example</a></span></li>
+            <li><b>Phone</b><span><a href="tel:+13525550173">(352) 555-0173</a></span></li>
+            <li><b>Studio</b><span>2214 NW 6th Street<br>Gainesville, FL 32609</span></li>
+            <li><b>Hours</b><span>Monday &ndash; Friday, 9:00 am &ndash; 5:00 pm<br>Site visits by appointment</span></li>
+          </ul>
+
+          <div class="next-steps">
+            <div class="next-step"><b>1</b><div><strong>We reply within 2 business days</strong><span>With a few questions and a good time to visit your yard.</span></div></div>
+            <div class="next-step"><b>2</b><div><strong>We walk your space together</strong><span>A 30 to 45 minute visit at no charge. We look, listen, and share early ideas.</span></div></div>
+            <div class="next-step"><b>3</b><div><strong>You get a clear proposal</strong><span>A fixed design fee, a simple timeline, and a plan for the next step.</span></div></div>
+          </div>
+        </div>
+
+        <div class="form-card">
+          <form id="contact-form" novalidate>
+            <h3>Start a project</h3>
+            <p class="form-intro">Fields marked with * are required.</p>
+
+            <div class="form-grid">
+              <div class="field" data-field="name">
+                <label for="name">Name *</label>
+                <input type="text" id="name" name="name" autocomplete="name" placeholder="Your full name">
+                <span class="error-msg" id="name-error">Please enter your name.</span>
+              </div>
+              <div class="field" data-field="email">
+                <label for="email">Email *</label>
+                <input type="email" id="email" name="email" autocomplete="email" placeholder="you@example.com">
+                <span class="error-msg" id="email-error">Please enter a valid email address.</span>
+              </div>
+              <div class="field" data-field="phone">
+                <label for="phone">Phone <span>(optional)</span></label>
+                <input type="tel" id="phone" name="phone" autocomplete="tel" placeholder="(352) 555-0100">
+                <span class="error-msg" id="phone-error">Please enter a valid phone number.</span>
+              </div>
+              <div class="field" data-field="projectType">
+                <label for="projectType">Project type *</label>
+                <select id="projectType" name="projectType">
+                  <option value="">Choose one&hellip;</option>
+                  <option value="Garden design">Garden design</option>
+                  <option value="Outdoor living">Outdoor living</option>
+                  <option value="Native &amp; pollinator garden">Native &amp; pollinator garden</option>
+                  <option value="Garden care">Garden care</option>
+                  <option value="Something else">Something else</option>
+                </select>
+                <span class="error-msg" id="projectType-error">Please choose a project type.</span>
+              </div>
+              <div class="field full" data-field="budget">
+                <label for="budget">Budget range <span>(optional)</span></label>
+                <select id="budget" name="budget">
+                  <option value="">Not sure yet</option>
+                  <option value="Under $1,000">Under $1,000</option>
+                  <option value="$1,000 &ndash; $3,000">$1,000 &ndash; $3,000</option>
+                  <option value="$3,000 &ndash; $7,000">$3,000 &ndash; $7,000</option>
+                  <option value="$7,000+">$7,000+</option>
+                </select>
+              </div>
+              <div class="field full" data-field="message">
+                <label for="message">Tell us about your yard *</label>
+                <textarea id="message" name="message" placeholder="What does your space look like now? What would you like to change?"></textarea>
+                <span class="error-msg" id="message-error">Please tell us a little about your project (at least 15 characters).</span>
+              </div>
+            </div>
+
+            <div class="form-foot">
+              <p>No payment or commitment is needed to get a quote.</p>
+              <button type="submit" class="btn btn-primary" id="submit-btn">Send message <span aria-hidden="true">&rarr;</span></button>
+            </div>
+            <p class="form-note">Demo form: this example checks your message and shows a confirmation on this page. Before launch, it can be connected to a real inbox or form service.</p>
+          </form>
+
+          <div class="form-success" id="form-success" role="status" aria-live="polite">
+            <div class="success-icon" aria-hidden="true">
+              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#1E352B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5l5.2 5.2L24 10.5"/></svg>
+            </div>
+            <h3 id="success-title">Thank you!</h3>
+            <p>Your message is ready and this demo form was accepted. On the live site, it would land in our inbox and we would reply within two business days.</p>
+            <div class="summary" id="success-summary"></div>
+            <button type="button" class="btn btn-outline" id="reset-form">Send another message</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" style="padding-top: 0;">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2>Prefer to talk it <em>through?</em></h2>
+            <p>Call the studio during business hours. If we are out in a garden, leave a message and we will call you back.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="tel:+13525550173" class="btn btn-primary">Call (352) 555-0173</a>
+            <a href="projects.html" class="btn btn-outline">Browse projects</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Juniper &amp; <em>Sage</em></p>
+          <p class="footer-blurb">A small landscape design studio in Gainesville, Florida. We plan, plant, and care for gardens that belong to their place.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li>Garden design</li>
+            <li>Outdoor living</li>
+            <li>Native &amp; pollinator gardens</li>
+            <li>Garden care</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul>
+            <li>2214 NW 6th Street<br>Gainesville, FL 32609</li>
+            <li><a href="mailto:hello@juniperandsage.example">hello@juniperandsage.example</a></li>
+            <li><a href="tel:+13525550173">(352) 555-0173</a></li>
+            <li>Mon &ndash; Fri, 9 am &ndash; 5 pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Juniper &amp; Sage Landscape Design &middot; Demo business, fictional details.</span>
+        <span>Professional package example &middot; 5 pages &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

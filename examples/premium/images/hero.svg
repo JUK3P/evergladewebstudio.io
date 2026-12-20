@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" role="img" aria-label="Coastal illustration with a sandy shoreline, ocean waves, coral sun, and Tidewater goods on the beach">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F6EEDD"/>
+      <stop offset="1" stop-color="#F1E2C8"/>
+    </linearGradient>
+    <clipPath id="bagClip">
+      <path d="M872 660 H1012 L1034 880 C1035 892 1027 900 1015 900 H868 C856 900 848 892 849 880 Z"/>
+    </clipPath>
+  </defs>
+
+  <rect width="1200" height="900" fill="url(#sky)"/>
+  <circle cx="880" cy="215" r="128" fill="#E8643F"/>
+  <circle cx="880" cy="215" r="160" fill="none" stroke="#E8643F" stroke-opacity=".22" stroke-width="14"/>
+
+  <!-- birds -->
+  <g fill="none" stroke="#0F2C3C" stroke-width="5" stroke-linecap="round">
+    <path d="M300 176 C312 164 324 164 334 176 C344 164 356 164 368 176"/>
+    <path d="M390 132 C398 123 407 123 414 132 C421 123 430 123 438 132"/>
+  </g>
+
+  <!-- sailboat -->
+  <g>
+    <path d="M332 386 L332 332 L362 386 Z" fill="#F5ECDA"/>
+    <path d="M326 386 L326 344 L304 386 Z" fill="#E8643F"/>
+    <path d="M292 390 H374 L362 404 H304 Z" fill="#0F2C3C"/>
+  </g>
+
+  <!-- ocean bands -->
+  <path d="M0 408 C160 384 320 398 470 392 C660 384 840 404 1200 378 V900 H0 Z" fill="#A7CBC4"/>
+  <path d="M0 496 C140 468 320 480 480 472 C680 462 860 486 1200 458 V900 H0 Z" fill="#74A8A2"/>
+  <path d="M0 592 C160 564 330 578 520 568 C720 558 920 584 1200 552 V900 H0 Z" fill="#3F7F7C"/>
+  <path d="M0 704 C200 674 420 684 620 668 C820 652 1010 668 1200 648 V900 H0 Z" fill="#0F2C3C"/>
+
+  <!-- sun reflection -->
+  <g fill="#F6E6CB">
+    <rect x="796" y="418" width="168" height="12" rx="6" opacity=".85"/>
+    <rect x="818" y="448" width="124" height="11" rx="5.5" opacity=".7"/>
+    <rect x="802" y="478" width="156" height="10" rx="5" opacity=".6"/>
+    <rect x="834" y="508" width="92" height="9" rx="4.5" opacity=".55"/>
+    <rect x="812" y="538" width="136" height="9" rx="4.5" opacity=".45"/>
+  </g>
+
+  <!-- wave foam -->
+  <g fill="none" stroke="#F6EBD6" stroke-width="6" stroke-linecap="round" opacity=".8">
+    <path d="M40 452 C100 438 160 440 220 452 C250 458 274 456 296 448"/>
+    <path d="M520 444 C580 430 640 432 700 444"/>
+    <path d="M120 548 C190 530 260 532 330 546 C360 552 388 548 410 540"/>
+    <path d="M580 534 C650 520 720 524 790 534"/>
+    <path d="M1020 520 C1060 512 1100 514 1140 522"/>
+    <path d="M60 652 C130 636 200 640 270 652"/>
+    <path d="M460 636 C530 622 600 626 670 636"/>
+    <path d="M960 626 C1020 616 1080 618 1130 626"/>
+  </g>
+  <g fill="none" stroke="#0F2C3C" stroke-width="5" stroke-linecap="round" opacity=".35">
+    <path d="M250 676 C310 662 370 664 430 676"/>
+    <path d="M640 662 C700 650 760 652 820 662"/>
+  </g>
+
+  <!-- beach sand -->
+  <path d="M0 900 V742 C170 706 400 724 660 760 C880 790 1060 800 1200 786 V900 Z" fill="#EADCC2"/>
+  <path d="M0 900 V806 C200 778 430 792 660 820 C880 846 1060 852 1200 840 V900 Z" fill="#DFCEB0"/>
+
+  <!-- beach grass -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M96 760 C86 706 68 668 40 640" stroke="#4E7A6E" stroke-width="9"/>
+    <path d="M126 764 C124 704 134 662 158 626" stroke="#0F2C3C" stroke-width="9"/>
+    <path d="M160 768 C176 718 204 684 246 660" stroke="#4E7A6E" stroke-width="9"/>
+    <path d="M70 766 C52 732 30 714 4 706" stroke="#0F2C3C" stroke-width="8"/>
+    <path d="M190 772 C214 744 246 726 286 718" stroke="#7FA89B" stroke-width="8"/>
+  </g>
+  <g fill="#E8643F">
+    <ellipse cx="156" cy="620" rx="9" ry="20"/><ellipse cx="48" cy="634" rx="8" ry="18" transform="rotate(-28 48 634)"/>
+  </g>
+
+  <!-- tote bag -->
+  <g>
+    <ellipse cx="942" cy="894" rx="128" ry="20" fill="#C9B593" opacity=".7"/>
+    <path d="M898 668 C898 566 986 566 986 668" fill="none" stroke="#8E5B3E" stroke-width="13" stroke-linecap="round"/>
+    <path d="M872 660 H1012 L1034 880 C1035 892 1027 900 1015 900 H868 C856 900 848 892 849 880 Z" fill="#F5ECDA" stroke="#0F2C3C" stroke-width="7" stroke-linejoin="round"/>
+    <g clip-path="url(#bagClip)">
+      <rect x="840" y="800" width="210" height="34" fill="#E8643F"/>
+      <rect x="840" y="834" width="210" height="11" fill="#0F2C3C"/>
+    </g>
+    <path d="M878 682 H1008" stroke="#0F2C3C" stroke-width="4" stroke-dasharray="9 8" opacity=".45"/>
+    <path d="M888 660 C888 520 1000 520 1000 660" fill="none" stroke="#A5643F" stroke-width="15" stroke-linecap="round"/>
+    <rect x="916" y="712" width="56" height="44" rx="8" fill="#E8643F"/>
+    <path d="M928 734 c6-6 10-6 16 0 s10 6 16 0 s8-6 12 0" stroke="#F5ECDA" stroke-width="4" fill="none" stroke-linecap="round"/>
+  </g>
+
+  <!-- enamel mug on the sand -->
+  <g>
+    <ellipse cx="772" cy="862" rx="62" ry="14" fill="#C9B593" opacity=".7"/>
+    <path d="M812 792 C856 790 856 844 812 842" fill="none" stroke="#0F2C3C" stroke-width="16" stroke-linecap="round"/>
+    <path d="M812 792 C856 790 856 844 812 842" fill="none" stroke="#F5ECDA" stroke-width="7" stroke-linecap="round"/>
+    <path d="M726 776 H810 L806 852 C805 858 800 862 794 862 H742 C736 862 731 858 730 852 Z" fill="#F7F0E2" stroke="#0F2C3C" stroke-width="6" stroke-linejoin="round"/>
+    <rect x="722" y="764" width="92" height="18" rx="8" fill="#0F2C3C"/>
+  </g>
+
+  <!-- folded towel corner -->
+  <g>
+    <path d="M60 856 H296 C308 856 314 864 312 874 L304 898 H58 C48 898 42 888 46 874 Z" fill="#F5ECDA" stroke="#0F2C3C" stroke-width="6"/>
+    <path d="M96 858 L88 896 M140 858 L132 896" stroke="#E8643F" stroke-width="12"/>
+    <path d="M116 858 L108 896 M196 858 L188 896 M236 858 L228 896" stroke="#74A8A2" stroke-width="8"/>
+  </g>
+</svg>

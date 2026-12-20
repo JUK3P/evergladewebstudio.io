@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Folded Sandbar beach blanket with terracotta and seafoam stripes and fringe">
+  <defs>
+    <clipPath id="topFold">
+      <path d="M190 380 H620 C646 380 660 402 660 430 V500 C660 522 644 536 622 536 H190 C160 536 140 516 140 486 V430 C140 402 160 380 190 380 Z"/>
+    </clipPath>
+    <clipPath id="bottomFold">
+      <rect x="150" y="504" width="500" height="150" rx="24"/>
+    </clipPath>
+  </defs>
+  <rect width="800" height="800" fill="#EFE4D0"/>
+  <circle cx="160" cy="610" r="126" fill="#E7D5B8" opacity=".7"/>
+  <ellipse cx="400" cy="676" rx="278" ry="32" fill="#D9C6A6" opacity=".7"/>
+
+  <!-- fringe (bottom layer, right side) -->
+  <g stroke-width="6" stroke-linecap="round">
+    <path d="M652 520 L688 520 M652 536 L690 536 M652 552 L686 552 M652 568 L692 568 M652 584 L686 584 M652 600 L690 600 M652 616 L686 616 M652 632 L692 632" stroke="#E8643F"/>
+    <path d="M652 528 L676 528 M652 544 L674 544 M652 560 L678 560 M652 576 L674 576 M652 592 L678 592 M652 608 L674 608 M652 624 L678 624" stroke="#0F2C3C" opacity=".5"/>
+  </g>
+
+  <!-- bottom layer -->
+  <rect x="150" y="504" width="500" height="150" rx="24" fill="#F5ECDA" stroke="#0F2C3C" stroke-width="8"/>
+  <g clip-path="url(#bottomFold)">
+    <rect x="196" y="500" width="52" height="160" fill="#E8643F"/>
+    <rect x="278" y="500" width="26" height="160" fill="#74A8A2"/>
+    <rect x="356" y="500" width="62" height="160" fill="#E8643F"/>
+    <rect x="452" y="500" width="28" height="160" fill="#74A8A2"/>
+    <rect x="516" y="500" width="48" height="160" fill="#E8643F"/>
+    <rect x="140" y="500" width="520" height="20" fill="#0F2C3C" opacity=".08"/>
+  </g>
+  <rect x="150" y="504" width="500" height="150" rx="24" fill="none" stroke="#0F2C3C" stroke-width="8"/>
+
+  <!-- top layer -->
+  <path d="M190 380 H620 C646 380 660 402 660 430 V500 C660 522 644 536 622 536 H190 C160 536 140 516 140 486 V430 C140 402 160 380 190 380 Z" fill="#F5ECDA"/>
+  <g clip-path="url(#topFold)">
+    <rect x="230" y="376" width="56" height="164" fill="#E8643F"/>
+    <rect x="316" y="376" width="28" height="164" fill="#74A8A2"/>
+    <rect x="398" y="376" width="64" height="164" fill="#E8643F"/>
+    <rect x="498" y="376" width="30" height="164" fill="#74A8A2"/>
+    <rect x="562" y="376" width="50" height="164" fill="#E8643F"/>
+    <path d="M196 380 C180 420 180 496 196 536" fill="none" stroke="#0F2C3C" stroke-width="10" opacity=".14"/>
+  </g>
+  <path d="M190 380 H620 C646 380 660 402 660 430 V500 C660 522 644 536 622 536 H190 C160 536 140 516 140 486 V430 C140 402 160 380 190 380 Z" fill="none" stroke="#0F2C3C" stroke-width="8" stroke-linejoin="round"/>
+  <path d="M214 398 H628" stroke="#0F2C3C" stroke-width="4" stroke-dasharray="10 9" opacity=".4"/>
+</svg>

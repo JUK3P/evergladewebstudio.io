@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Projects — Juniper &amp; Sage Landscape Design</title>
+  <meta name="description" content="Selected landscape design projects in Gainesville, Florida: gardens, outdoor living spaces, and native pollinator yards.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="demo-bar">
+    <span><strong>Everglade Web Studio</strong> &middot; Professional package example &middot; Starting at $199</span>
+    <a href="../../index.html#pricing">&larr; Back to pricing</a>
+  </div>
+
+  <header class="site-header">
+    <nav class="nav" aria-label="Main">
+      <a href="index.html" class="brand" aria-label="Juniper and Sage home">
+        <svg viewBox="0 0 46 46" width="44" height="44" aria-hidden="true">
+          <circle cx="23" cy="23" r="22" fill="#1E352B"/>
+          <path d="M23 35 C12.5 29.5 11.5 18 23 9.5 C34.5 18 33.5 29.5 23 35 Z" fill="#E2EADC"/>
+          <path d="M23 32.5 V15 M23 24 L17 19 M23 27 L29 22" fill="none" stroke="#1E352B" stroke-width="1.9" stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text"><strong>Juniper &amp; Sage</strong><small>Landscape Design</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
+      <ul class="nav-links" id="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="projects.html" aria-current="page">Projects</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li class="nav-cta"><a href="contact.html" class="btn btn-primary btn-small">Start a project</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-hero">
+      <div class="container">
+        <p class="label label-light">Selected work</p>
+        <h1>Places that <em>came alive.</em></h1>
+        <p>Six recent projects across Gainesville. Use the filters to see gardens, outdoor living spaces, and native plantings.</p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="group" aria-label="Filter projects by type">
+          <button class="filter-btn is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+          <button class="filter-btn" type="button" data-filter="garden" aria-pressed="false">Gardens</button>
+          <button class="filter-btn" type="button" data-filter="outdoor" aria-pressed="false">Outdoor living</button>
+          <button class="filter-btn" type="button" data-filter="native" aria-pressed="false">Native gardens</button>
+          <span class="filter-count" id="filter-count" aria-live="polite">Showing 6 of 6 projects</span>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <article class="project-card reveal" data-category="outdoor">
+            <div class="project-media"><img src="images/project-1.svg" alt="Illustration of a stone fire pit patio at dusk with two chairs and string lights" width="900" height="680"></div>
+            <div class="project-body">
+              <span class="tag">Outdoor living</span>
+              <h3>Ember Court</h3>
+              <p class="project-loc">Haile Plantation &middot; 2025</p>
+              <p>A bare side yard became an evening room: a stone fire court, two lounge chairs, and grasses that glow at dusk.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="garden">
+            <div class="project-media"><img src="images/project-2.svg" alt="Illustration of a winding flagstone path through lush ferns and flowers" width="900" height="680"></div>
+            <div class="project-body">
+              <span class="tag">Gardens</span>
+              <h3>Fern Walk</h3>
+              <p class="project-loc">Duckpond &middot; 2025</p>
+              <p>A narrow shade garden with a winding flagstone path, soft ferns, and flowers that bloom from March to October.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="native">
+            <div class="project-media"><img src="images/project-3.svg" alt="Illustration of a front yard with corten steel raised beds and pollinator flowers" width="900" height="680"></div>
+            <div class="project-body">
+              <span class="tag">Native gardens</span>
+              <h3>Pollinator Row</h3>
+              <p class="project-loc">Pleasant Street &middot; 2024</p>
+              <p>A lawn-free front yard with corten beds, a bench by the sidewalk, and something in bloom almost every week.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="outdoor">
+            <div class="project-media"><img src="images/hero.svg" alt="Illustration of a terraced garden with a pergola deck and stone path" width="1400" height="860" loading="lazy"></div>
+            <div class="project-body">
+              <span class="tag">Outdoor living</span>
+              <h3>Juniper Terrace</h3>
+              <p class="project-loc">Oakcrest &middot; 2024</p>
+              <p>A sloped back yard reshaped into a terraced lawn, pergola deck, and dining space for a family of five.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="garden">
+            <div class="project-media"><img src="images/project-2.svg" alt="Illustration of a shady garden border with a stone path" width="900" height="680" loading="lazy" style="object-position: 30% 70%;"></div>
+            <div class="project-body">
+              <span class="tag">Gardens</span>
+              <h3>Shade &amp; Stone</h3>
+              <p class="project-loc">Millhopper &middot; 2023</p>
+              <p>A dense shade border cleared and replanted with ferns, native shrubs, and a quiet path to the back door.</p>
+            </div>
+          </article>
+
+          <article class="project-card reveal" data-category="native">
+            <div class="project-media"><img src="images/project-3.svg" alt="Illustration of raised garden beds with yellow and coral flowers" width="900" height="680" loading="lazy" style="object-position: 70% 40%;"></div>
+            <div class="project-body">
+              <span class="tag">Native gardens</span>
+              <h3>First Bloom</h3>
+              <p class="project-loc">Kirkwood &middot; 2023</p>
+              <p>A small corner lot with raised beds and a pollinator border that needs less water each year.</p>
+            </div>
+          </article>
+        </div>
+
+        <div class="empty-state" id="empty-state">No projects in this category yet. Try another filter.</div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band" style="padding-top: 20px;">
+      <div class="container">
+        <div class="cta-inner">
+          <div>
+            <h2>Picture your yard <em>here.</em></h2>
+            <p>Every project starts with a walk and a conversation. Tell us what you would love to change.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="contact.html" class="btn btn-primary">Start your project <span aria-hidden="true">&rarr;</span></a>
+            <a href="services.html" class="btn btn-outline">Explore services</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-brand">Juniper &amp; <em>Sage</em></p>
+          <p class="footer-blurb">A small landscape design studio in Gainesville, Florida. We plan, plant, and care for gardens that belong to their place.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="projects.html">Projects</a></li>
+            <li><a href="contact.html">Contact</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Services</h4>
+          <ul>
+            <li>Garden design</li>
+            <li>Outdoor living</li>
+            <li>Native &amp; pollinator gardens</li>
+            <li>Garden care</li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Visit</h4>
+          <ul>
+            <li>2214 NW 6th Street<br>Gainesville, FL 32609</li>
+            <li><a href="mailto:hello@juniperandsage.example">hello@juniperandsage.example</a></li>
+            <li><a href="tel:+13525550173">(352) 555-0173</a></li>
+            <li>Mon &ndash; Fri, 9 am &ndash; 5 pm</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; <span id="year">2026</span> Juniper &amp; Sage Landscape Design &middot; Demo business, fictional details.</span>
+        <span>Professional package example &middot; 5 pages &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

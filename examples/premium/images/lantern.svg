@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Cove camp lantern with brass frame and a warm glowing glass globe">
+  <rect width="800" height="800" fill="#EFE4D0"/>
+  <circle cx="640" cy="220" r="120" fill="#E7D5B8" opacity=".7"/>
+  <ellipse cx="400" cy="700" rx="200" ry="30" fill="#D9C6A6" opacity=".7"/>
+
+  <path d="M318 286 C318 148 482 148 482 286" fill="none" stroke="#C89A58" stroke-width="18" stroke-linecap="round"/>
+  <path d="M318 286 C318 148 482 148 482 286" fill="none" stroke="#E9C88F" stroke-width="5" stroke-linecap="round" opacity=".75"/>
+
+  <rect x="272" y="596" width="256" height="68" rx="20" fill="#0F2C3C"/>
+  <rect x="292" y="558" width="216" height="48" rx="12" fill="#C89A58"/>
+
+  <rect x="300" y="330" width="200" height="240" rx="46" fill="#F6D189" stroke="#0F2C3C" stroke-width="8"/>
+  <circle cx="400" cy="452" r="78" fill="#FFE9B8" opacity=".9"/>
+  <circle cx="400" cy="452" r="108" fill="#FFE9B8" opacity=".3"/>
+  <path d="M400 392 C420 426 440 438 436 464 C433 482 418 492 400 492 C382 492 367 482 364 464 C360 438 380 426 400 392 Z" fill="#F2A541"/>
+  <path d="M400 430 C410 446 420 452 418 466 C416 476 409 481 400 481 C391 481 384 476 382 466 C380 452 390 446 400 430 Z" fill="#FFE08F"/>
+
+  <g fill="none" stroke="#C89A58" stroke-width="9" stroke-linecap="round">
+    <path d="M400 334 V556"/>
+    <path d="M330 346 C320 432 320 492 330 576"/>
+    <path d="M470 346 C480 432 480 492 470 576"/>
+  </g>
+
+  <rect x="272" y="276" width="256" height="66" rx="22" fill="#0F2C3C"/>
+  <rect x="330" y="254" width="140" height="36" rx="14" fill="#C89A58"/>
+  <path d="M300 310 H500" stroke="#A7CBC4" stroke-width="4" stroke-linecap="round" opacity=".4"/>
+</svg>

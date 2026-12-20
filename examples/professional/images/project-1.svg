@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-label="Illustration of a modern patio with a lit stone fire pit at dusk">
+  <defs>
+    <linearGradient id="dusk" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#EDBE8C"/>
+      <stop offset="0.62" stop-color="#E39B72"/>
+      <stop offset="1" stop-color="#B96F62"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#FFD58A" stop-opacity=".9"/>
+      <stop offset="1" stop-color="#FFD58A" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="900" height="680" fill="url(#dusk)"/>
+  <circle cx="235" cy="310" r="88" fill="#FBE7C1" opacity=".9"/>
+
+  <!-- string lights -->
+  <path d="M0 96 C160 150 300 150 450 104 C600 150 740 152 900 98" fill="none" stroke="#5A4136" stroke-width="3"/>
+  <g fill="#FFE4A8">
+    <circle cx="112" cy="128" r="8"/><circle cx="224" cy="142" r="8"/><circle cx="338" cy="132" r="8"/>
+    <circle cx="452" cy="106" r="8"/><circle cx="566" cy="132" r="8"/><circle cx="680" cy="142" r="8"/>
+    <circle cx="792" cy="128" r="8"/>
+  </g>
+  <g fill="#FFE4A8" opacity=".25">
+    <circle cx="112" cy="128" r="20"/><circle cx="224" cy="142" r="20"/><circle cx="338" cy="132" r="20"/>
+    <circle cx="452" cy="106" r="20"/><circle cx="566" cy="132" r="20"/><circle cx="680" cy="142" r="20"/><circle cx="792" cy="128" r="20"/>
+  </g>
+
+  <!-- background trees -->
+  <g fill="#6B554F">
+    <ellipse cx="70" cy="390" rx="110" ry="150"/>
+    <ellipse cx="190" cy="410" rx="76" ry="116"/>
+    <ellipse cx="800" cy="380" rx="130" ry="160"/>
+    <ellipse cx="690" cy="420" rx="70" ry="100"/>
+  </g>
+  <g fill="#4F4741" opacity=".7">
+    <ellipse cx="120" cy="460" rx="150" ry="80"/>
+    <ellipse cx="760" cy="470" rx="170" ry="84"/>
+  </g>
+
+  <!-- low wall -->
+  <rect x="0" y="470" width="900" height="52" fill="#9A8171"/>
+  <rect x="0" y="470" width="900" height="10" fill="#B3988A"/>
+
+  <!-- patio -->
+  <rect x="0" y="520" width="900" height="160" fill="#C2AC93"/>
+  <g stroke="#AD9780" stroke-width="3">
+    <path d="M0 574 H900"/><path d="M0 632 H900"/>
+    <path d="M140 520 V680"/><path d="M420 520 V680"/><path d="M700 520 V680"/>
+  </g>
+
+  <!-- fire glow -->
+  <ellipse cx="470" cy="520" rx="330" ry="190" fill="url(#glow)"/>
+
+  <!-- fire pit -->
+  <g>
+    <ellipse cx="470" cy="596" rx="150" ry="30" fill="#6E6258" opacity=".55"/>
+    <path d="M322 548 H618 L600 594 C596 610 580 620 566 620 H374 C360 620 344 610 340 594 Z" fill="#8D8174"/>
+    <path d="M322 548 H618 L612 568 H328 Z" fill="#A2968A"/>
+    <ellipse cx="470" cy="548" rx="148" ry="36" fill="#B2A69A"/>
+    <ellipse cx="470" cy="549" rx="120" ry="26" fill="#4A3E36"/>
+    <g fill="#5C3B2C">
+      <rect x="380" y="548" width="180" height="10" rx="5" transform="rotate(-8 470 548)"/>
+      <rect x="390" y="540" width="160" height="10" rx="5" transform="rotate(9 470 548)"/>
+    </g>
+    <path d="M470 452 C498 494 528 508 522 540 C518 560 500 570 478 570 C452 570 430 558 430 536 C430 512 456 496 470 452 Z" fill="#F09A45"/>
+    <path d="M470 492 C484 514 500 522 496 540 C493 552 482 558 470 558 C456 558 444 550 446 536 C448 520 462 512 470 492 Z" fill="#FFD27A"/>
+    <g fill="#FFE7A8">
+      <circle cx="500" cy="440" r="4"/><circle cx="520" cy="470" r="3"/><circle cx="438" cy="462" r="3"/>
+    </g>
+  </g>
+
+  <!-- left chair -->
+  <g>
+    <path d="M108 592 L196 592 L184 538 L122 538 Z" fill="#3E2C22"/>
+    <rect x="156" y="578" width="150" height="18" rx="9" fill="#EADFCB" transform="rotate(-10 156 578)"/>
+    <path d="M132 592 L110 640 M186 592 L206 640 M150 640 H220" stroke="#3E2C22" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+  <!-- right chair -->
+  <g>
+    <path d="M792 592 L704 592 L716 538 L778 538 Z" fill="#3E2C22"/>
+    <rect x="596" y="578" width="150" height="18" rx="9" fill="#EADFCB" transform="rotate(10 596 578)"/>
+    <path d="M768 592 L790 640 M714 592 L694 640 M750 640 H680" stroke="#3E2C22" stroke-width="10" stroke-linecap="round" fill="none"/>
+  </g>
+
+  <!-- side plantings -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M28 680 C24 610 34 560 58 512" stroke="#4E5F4A" stroke-width="10"/>
+    <path d="M52 680 C64 616 88 574 128 542" stroke="#5F7357" stroke-width="10"/>
+    <path d="M76 680 C100 634 140 606 190 594" stroke="#4E5F4A" stroke-width="10"/>
+    <path d="M872 680 C876 610 866 560 842 512" stroke="#4E5F4A" stroke-width="10"/>
+    <path d="M848 680 C836 616 812 574 772 542" stroke="#5F7357" stroke-width="10"/>
+    <path d="M824 680 C800 634 760 606 710 594" stroke="#4E5F4A" stroke-width="10"/>
+  </g>
+  <g fill="#C9B06B">
+    <ellipse cx="60" cy="504" rx="9" ry="22"/><ellipse cx="132" cy="534" rx="9" ry="20" transform="rotate(34 132 534)"/>
+    <ellipse cx="840" cy="504" rx="9" ry="22"/><ellipse cx="768" cy="534" rx="9" ry="20" transform="rotate(-34 768 534)"/>
+  </g>
+</svg>

@@ -1380,6 +1380,49 @@ button {
     text-decoration: none;
 }
 
+/* PACKAGE EXAMPLE LINKS */
+
+.pricing-card .package-example-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    align-self: center;
+    margin-top: 14px;
+    padding-bottom: 2px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: color 0.3s ease, border-color 0.3s ease;
+}
+
+.pricing-card .package-example-link:hover {
+    color: var(--white);
+    border-bottom-color: var(--gold);
+}
+
+.pricing-card .package-example-link:focus-visible {
+    color: var(--white);
+    border-bottom-color: var(--gold);
+    outline: 2px solid var(--gold-light);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+
+.package-example-link .example-arrow {
+    font-size: 13px;
+    line-height: 1;
+    transition: transform 0.3s ease;
+}
+
+.package-example-link:hover .example-arrow,
+.package-example-link:focus-visible .example-arrow {
+    transform: translate(2px, -2px);
+}
+
 @media (max-width: 650px) {
     .selected-package {
         padding: 20px;
