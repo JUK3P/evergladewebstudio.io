@@ -911,6 +911,29 @@ button {
     text-align: center;
 }
 
+/* EMAIL ALTERNATIVE */
+
+.form-email {
+    margin-top: 22px;
+    padding-top: 20px;
+    border-top: 1px solid var(--border);
+    color: #999;
+    font-size: 14px;
+    text-align: center;
+}
+
+.form-email a {
+    color: var(--gold-light);
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    overflow-wrap: anywhere;
+}
+
+.form-email a:hover {
+    color: var(--white);
+}
+
 /* FAQ */
 
 .faq-list {
