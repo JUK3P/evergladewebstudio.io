@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download example images
+      - name: Download images
         run: |
           set -euo pipefail
           fetch() {
@@ -22,16 +22,14 @@ jobs:
             dl=$(curl -fsSL "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
             curl -fsSL -o "$out" "$dl"
           }
-          fetch "w2AahyWQl311/example-starter.jpg" "Images/example-starter.jpg"
-          fetch "wUA1hDWngsjW/example-professional.jpg" "Images/example-professional.jpg"
-          fetch "wzANhCWSgja2/example-premium.jpg" "Images/example-premium.jpg"
-          file Images/example-starter.jpg Images/example-professional.jpg Images/example-premium.jpg
+          [ -n "${STARTER:-}" ] && fetch "w2AahyWQl311/example-starter.jpg" "Images/example-starter.jpg" || true
+          fetch "w6AhhrWjVsoX/apple-touch-icon.png" "apple-touch-icon.png"
+          file apple-touch-icon.png
       - name: Commit images
         run: |
           set -euo pipefail
-          rm -rf Images/parts
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A Images
-          git diff --cached --quiet || git commit -m "Add example site screenshot images"
+          git add -A apple-touch-icon.png Images
+          git diff --cached --quiet || git commit -m "Fix apple touch icon"
           for i in 1 2 3; do git push && break || sleep 5; done
