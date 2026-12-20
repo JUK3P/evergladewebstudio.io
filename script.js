@@ -359,4 +359,84 @@ if (inquiryForm) {
 
 }
 
+// =====================================
+// COPY EMAIL BUTTON
+// =====================================
+
+const copyEmailButton = document.getElementById("copy-email");
+
+if (copyEmailButton) {
+
+    const copyEmailText = "Copy email";
+    let copyEmailTimer = null;
+
+    function showEmailCopied() {
+
+        copyEmailButton.textContent = "Copied!";
+        copyEmailButton.classList.add("copied");
+
+        clearTimeout(copyEmailTimer);
+
+        copyEmailTimer = setTimeout(function () {
+
+            copyEmailButton.textContent = copyEmailText;
+            copyEmailButton.classList.remove("copied");
+
+        }, 2000);
+
+    }
+
+    function copyEmailFallback(email) {
+
+        const helper = document.createElement("textarea");
+
+        helper.value = email;
+        helper.setAttribute("readonly", "");
+        helper.style.position = "fixed";
+        helper.style.opacity = "0";
+
+        document.body.appendChild(helper);
+        helper.select();
+
+        let copied = false;
+
+        try {
+            copied = document.execCommand("copy");
+        } catch (error) {
+            copied = false;
+        }
+
+        document.body.removeChild(helper);
+
+        if (copied) {
+            showEmailCopied();
+        } else {
+            alert("Could not copy the email address. Please select it and copy it by hand.");
+        }
+
+    }
+
+    copyEmailButton.addEventListener("click", async function () {
+
+        const email = copyEmailButton.dataset.email;
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+
+            try {
+                await navigator.clipboard.writeText(email);
+                showEmailCopied();
+                return;
+            } catch (error) {
+                copyEmailFallback(email);
+                return;
+            }
+
+        }
+
+        copyEmailFallback(email);
+
+    });
+
+}
+
 console.log("Everglade Web Studio website loaded successfully!");

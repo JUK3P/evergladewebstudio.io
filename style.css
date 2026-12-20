@@ -934,6 +934,29 @@ button {
     color: var(--white);
 }
 
+.copy-email {
+    display: inline-block;
+    margin-left: 8px;
+    padding: 5px 12px;
+    background: transparent;
+    color: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    vertical-align: middle;
+    cursor: pointer;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.copy-email:hover,
+.copy-email:focus-visible,
+.copy-email.copied {
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
 /* FAQ */
 
 .faq-list {
