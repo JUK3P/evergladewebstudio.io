@@ -1,0 +1,37 @@
+name: Fetch example screenshots
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/fetch-example-images.yml'
+
+permissions:
+  contents: write
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download example images
+        run: |
+          set -euo pipefail
+          fetch() {
+            page="$1"; out="$2"
+            dl=$(curl -fsSL "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
+            curl -fsSL -o "$out" "$dl"
+          }
+          fetch "w2AahyWQl311/example-starter.jpg" "Images/example-starter.jpg"
+          fetch "wUA1hDWngsjW/example-professional.jpg" "Images/example-professional.jpg"
+          fetch "wzANhCWSgja2/example-premium.jpg" "Images/example-premium.jpg"
+          file Images/example-starter.jpg Images/example-professional.jpg Images/example-premium.jpg
+      - name: Commit images
+        run: |
+          set -euo pipefail
+          rm -rf Images/parts
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A Images
+          git diff --cached --quiet || git commit -m "Add example site screenshot images"
+          for i in 1 2 3; do git push && break || sleep 5; done
