@@ -14,11 +14,17 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="description" content="Everglade Web Studio builds modern, premium e-commerce websites and digital experiences for growing businesses.">
 
-      <link rel="stylesheet" href="style.css?v=7">
-    <script src="script.js?v=2" defer></script>
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+      <link rel="stylesheet" href="style.css?v=8">
+    <script src="script.js?v=3" defer></script>
 </head>
 
 <body>
+
+    <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
 
     <!-- NAVIGATION -->
     <header class="navbar">
@@ -76,9 +82,23 @@
     </div>
 
     <div class="hero-image">
-        <img src="logo.png" alt="Everglade Web Studio">
+        <a href="#work" class="hero-shot" aria-label="See the featured TOUCHLINE project">
+            <div class="hero-shot-bar" aria-hidden="true">
+                <span></span><span></span><span></span>
+                <em>touchline store</em>
+            </div>
+            <img src="Images/touchline-home.png" alt="TOUCHLINE online sports equipment store homepage">
+            <span class="hero-shot-tag">Featured project · TOUCHLINE</span>
+        </a>
     </div>
 </section>
+
+<div class="trust-strip" aria-label="Why work with Everglade Web Studio">
+    <div class="trust-item"><strong>3</strong><span>example sites to explore</span></div>
+    <div class="trust-item"><strong>1–3 weeks</strong><span>typical delivery time</span></div>
+    <div class="trust-item"><strong>2–3 days</strong><span>reply time for your inquiry</span></div>
+    <div class="trust-item"><strong>$0</strong><span>to get a quote</span></div>
+</div>
 
         <!-- SERVICES SECTION -->
         <section class="services section" id="services">
@@ -163,11 +183,16 @@
                     <span>Powerful results.</span>
                 </h2>
 
-                <p>
+                                <p>
                     Professional websites designed to help
                     your business stand out and grow.
                 </p>
+            </div>
 
+            <div class="pricing-promises">
+                <span><b aria-hidden="true">✓</b> Delivery in 1–3 weeks</span>
+                <span><b aria-hidden="true">✓</b> Full refund if you are not happy</span>
+                <span><b aria-hidden="true">✓</b> No payment for a quote</span>
             </div>
 
             <div class="pricing-grid">
@@ -404,7 +429,12 @@
 
                     <img
                         src="Images/touchline-home.png"
-                        alt="TOUCHLINE online sports equipment store homepage">
+                        alt="TOUCHLINE online sports equipment store homepage"
+                        data-lightbox
+                        data-caption="TOUCHLINE — store homepage"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Open larger image: TOUCHLINE store homepage">
 
                 </div>
 
@@ -439,7 +469,12 @@
 
                         <img
                             src="Images/touchline-home-featuredproducts.png"
-                            alt="TOUCHLINE featured products">
+                            alt="TOUCHLINE featured products"
+                            data-lightbox
+                            data-caption="TOUCHLINE — featured products"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Open larger image: TOUCHLINE featured products">
 
                         <p>Featured Products</p>
 
@@ -450,7 +485,12 @@
 
                         <img
                             src="Images/touchline-home-shopbycategory.png"
-                            alt="TOUCHLINE shop by category">
+                            alt="TOUCHLINE shop by category"
+                            data-lightbox
+                            data-caption="TOUCHLINE — shop by category"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Open larger image: TOUCHLINE shop by category">
 
                         <p>Shop by Category</p>
 
@@ -461,7 +501,12 @@
 
                         <img
                             src="Images/touchline-home-trustedbrands.png"
-                            alt="TOUCHLINE trusted brands">
+                            alt="TOUCHLINE trusted brands"
+                            data-lightbox
+                            data-caption="TOUCHLINE — trusted brands"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Open larger image: TOUCHLINE trusted brands">
 
                         <p>Trusted Brands</p>
 
@@ -472,7 +517,12 @@
 
                         <img
                             src="Images/touchline-cart.png"
-                            alt="TOUCHLINE shopping cart">
+                            alt="TOUCHLINE shopping cart"
+                            data-lightbox
+                            data-caption="TOUCHLINE — shopping cart"
+                            tabindex="0"
+                            role="button"
+                            aria-label="Open larger image: TOUCHLINE shopping cart">
 
                         <p>Shopping Cart</p>
 
@@ -524,6 +574,97 @@
 
         </section>
 
+        <!-- EXAMPLE SITES -->
+        <section class="examples section" id="examples">
+
+            <div class="section-heading examples-head">
+
+                <span class="eyebrow">MORE EXAMPLES</span>
+
+                <h2>
+                    Three packages.<br>
+                    <span>Three real examples.</span>
+                </h2>
+
+                <p>
+                    Every example below is a working website.
+                    Open one and click around.
+                </p>
+
+            </div>
+
+            <div class="examples-grid">
+
+                <article class="example-card">
+                    <div class="example-shot">
+                        <img
+                            src="Images/example-starter.jpg"
+                            alt="Fieldnote Coffee example website homepage"
+                            loading="lazy"
+                            data-lightbox
+                            data-caption="Starter example — Fieldnote Coffee">
+                    </div>
+                    <div class="example-body">
+                        <span class="example-tier">STARTER · FROM $99</span>
+                        <h3>Fieldnote Coffee</h3>
+                        <p>A single-page site for a neighborhood coffee shop.</p>
+                        <a href="examples/starter/index.html"
+                           target="_blank"
+                           rel="noopener"
+                           class="project-link">
+                            Visit example site ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="example-card">
+                    <div class="example-shot">
+                        <img
+                            src="Images/example-professional.jpg"
+                            alt="Juniper and Sage landscape design example website homepage"
+                            loading="lazy"
+                            data-lightbox
+                            data-caption="Professional example — Juniper &amp; Sage Landscape Design">
+                    </div>
+                    <div class="example-body">
+                        <span class="example-tier">PROFESSIONAL · FROM $199</span>
+                        <h3>Juniper &amp; Sage</h3>
+                        <p>A multi-page site for a landscape design studio.</p>
+                        <a href="examples/professional/index.html"
+                           target="_blank"
+                           rel="noopener"
+                           class="project-link">
+                            Visit example site ↗
+                        </a>
+                    </div>
+                </article>
+
+                <article class="example-card">
+                    <div class="example-shot">
+                        <img
+                            src="Images/example-premium.jpg"
+                            alt="Tidewater Supply Co. online store example homepage"
+                            loading="lazy"
+                            data-lightbox
+                            data-caption="Premium example — Tidewater Supply Co.">
+                    </div>
+                    <div class="example-body">
+                        <span class="example-tier">PREMIUM · FROM $349</span>
+                        <h3>Tidewater Supply Co.</h3>
+                        <p>An online storefront for a coastal goods brand.</p>
+                        <a href="examples/premium/index.html"
+                           target="_blank"
+                           rel="noopener"
+                           class="project-link">
+                            Visit example site ↗
+                        </a>
+                    </div>
+                </article>
+
+            </div>
+
+        </section>
+
 
         <!-- ABOUT SECTION -->
         <section class="about section" id="about">
@@ -536,6 +677,21 @@
                     Great ideas deserve<br>
                     <span>great websites.</span>
                 </h2>
+
+                <div class="about-intro">
+                    <!-- PHOTO: add the portrait image here when ready -->
+                    <div class="about-photo" id="about-photo" hidden>
+                        <img id="about-photo-img" src="" alt="Julian Kepner, founder of Everglade Web Studio">
+                    </div>
+                    <div class="about-intro-text">
+                        <h3>Hi, I'm Julian.</h3>
+                        <p>
+                            I'm the designer and developer behind Everglade Web Studio.
+                            I work one to one with small businesses to plan, design,
+                            and build websites that are clear, fast, and easy to use.
+                        </p>
+                    </div>
+                </div>
 
 <p>
     Everglade Web Studio is an independent web
@@ -854,6 +1010,26 @@
                     </div>
 
 
+                    <div class="estimate-summary" id="estimate-summary" aria-live="polite">
+                        <div class="estimate-row">
+                            <span>Package</span>
+                            <strong id="estimate-package">None selected</strong>
+                        </div>
+                        <div class="estimate-row">
+                            <span>Additional services</span>
+                            <strong id="estimate-addons">$0</strong>
+                        </div>
+                        <div class="estimate-row estimate-total-row">
+                            <span>Estimated total</span>
+                            <strong id="estimate-total">$0</strong>
+                        </div>
+                        <p class="estimate-note">
+                            Starting estimate. The final price depends on what you need.
+                        </p>
+                        <input type="hidden" name="estimated_total" id="estimate-total-input" value="Not calculated">
+                    </div>
+
+
                     <button type="submit" class="button primary-button">
                         Submit Project Inquiry →
                     </button>
@@ -874,17 +1050,60 @@
 
             </div>
 
+            <div class="next-steps">
+                <h3>What happens next</h3>
+                <ol>
+                    <li>
+                        <span class="next-step-number">1</span>
+                        <div>
+                            <h4>You send the form</h4>
+                            <p>Tell me about your business and what you need.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="next-step-number">2</span>
+                        <div>
+                            <h4>I reply in 2–3 business days</h4>
+                            <p>You get a clear quote, a timeline, and next steps.</p>
+                        </div>
+                    </li>
+                    <li>
+                        <span class="next-step-number">3</span>
+                        <div>
+                            <h4>You approve, and we start</h4>
+                            <p>You pay nothing until we agree on the project.</p>
+                        </div>
+                    </li>
+                </ol>
+            </div>
+
             <div class="contact-details">
 
                 <span class="contact-dot"></span>
 
                 <span>Available for new project inquiries</span>
 
+                <!-- SPOTS: change the number or delete this line if it is not true -->
+                <span class="contact-sep" aria-hidden="true">·</span>
+                <span class="contact-slots">2 spots open this month</span>
+
             </div>
 
         </section>
 
     </main>
+
+    <!-- MOBILE CALL TO ACTION -->
+    <a href="#contact" class="mobile-cta" id="mobile-cta">Start a project</a>
+
+    <!-- IMAGE LIGHTBOX -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Larger image view" hidden>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close larger image">✕</button>
+        <figure class="lightbox-figure">
+            <img id="lightbox-img" src="" alt="">
+            <figcaption id="lightbox-caption"></figcaption>
+        </figure>
+    </div>
 
 
 <!-- FOOTER -->
