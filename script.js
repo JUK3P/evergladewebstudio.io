@@ -59,8 +59,28 @@ if (menuToggle && navLinks) {
 // =====================================
 
 const revealElements = document.querySelectorAll(
-    ".section-heading, .service-card, .touchline-project, .portfolio-description, .about-content, .about-highlight, .process-item, .contact"
+    ".section-heading, .service-card, .touchline-project, .portfolio-description, .examples-head, .example-card, .about-content, .about-highlight, .about-intro, .process-item, .pricing-promises, .next-steps"
 );
+
+function showAllRevealElements() {
+    revealElements.forEach(function (element) {
+        element.classList.add("visible");
+    });
+}
+
+function revealVisibleByScroll() {
+    const viewportHeight = window.innerHeight || document.documentElement.clientHeight;
+
+    revealElements.forEach(function (element) {
+        if (element.classList.contains("visible")) return;
+
+        const rect = element.getBoundingClientRect();
+
+        if (rect.top < viewportHeight * 0.94 && rect.bottom > 0) {
+            element.classList.add("visible");
+        }
+    });
+}
 
 if ("IntersectionObserver" in window) {
 
@@ -83,26 +103,33 @@ if ("IntersectionObserver" in window) {
         });
 
     }, {
-        threshold: 0.12
+        threshold: 0.05,
+        rootMargin: "0px 0px -30px 0px"
     });
 
     revealElements.forEach(function (element) {
         revealObserver.observe(element);
     });
 
+    // Fallback: a scroll check also reveals content if the observer misses it.
+    window.addEventListener("scroll", revealVisibleByScroll, { passive: true });
+    window.addEventListener("resize", revealVisibleByScroll);
+    window.addEventListener("load", revealVisibleByScroll);
+    setTimeout(revealVisibleByScroll, 800);
+
 } else {
 
-    revealElements.forEach(function (element) {
-        element.classList.add("visible");
-    });
+    showAllRevealElements();
 
 }
-
 
 
  // =====================================
  // PACKAGE SELECTION
  // =====================================
+
+let selectedPackagePriceValue = 0;
+let selectedPackageNameValue = "";
 
 document.addEventListener("click", function (event) {
 
@@ -153,6 +180,16 @@ document.addEventListener("click", function (event) {
     selectedPackageInput.value = packageName;
 
     selectedPriceInput.value = packagePrice;
+
+    selectedPackagePriceValue = parseFloat(
+        String(packagePrice).replace(/[^0-9.]/g, "")
+    ) || 0;
+
+    selectedPackageNameValue = packageName;
+
+    if (typeof updateEstimate === "function") {
+        updateEstimate();
+    }
 
     if (selectedPackageBox) {
         selectedPackageBox.classList.add("active");
@@ -289,6 +326,61 @@ function updateSelectedAddons() {
                 : "＋ Add to inquiry";
 
     });
+
+    if (typeof updateEstimate === "function") {
+        updateEstimate();
+    }
+
+}
+
+
+// =====================================
+// LIVE PRICE ESTIMATE
+// =====================================
+
+function updateEstimate() {
+
+    const packageEl = document.getElementById("estimate-package");
+    const addonsEl = document.getElementById("estimate-addons");
+    const totalEl = document.getElementById("estimate-total");
+    const totalInput = document.getElementById("estimate-total-input");
+
+    if (!packageEl || !addonsEl || !totalEl) return;
+
+    let addonTotal = 0;
+    const addonParts = [];
+
+    selectedAddons.forEach(function (addon, name) {
+        addonTotal += addon.price * addon.quantity;
+        addonParts.push(name + " × " + addon.quantity + " ($" + (addon.price * addon.quantity) + ")");
+    });
+
+    const total = selectedPackagePriceValue + addonTotal;
+    const previousTotal = totalEl.dataset.value ? Number(totalEl.dataset.value) : 0;
+
+    packageEl.textContent = selectedPackagePriceValue
+        ? selectedPackageNameValue + " — $" + selectedPackagePriceValue
+        : "None selected";
+
+    addonsEl.textContent = "$" + addonTotal;
+
+    totalEl.textContent = "$" + total;
+    totalEl.dataset.value = String(total);
+
+    if (total > 0 && total !== previousTotal) {
+        totalEl.classList.remove("bump");
+        void totalEl.offsetWidth;
+        totalEl.classList.add("bump");
+    }
+
+    if (totalInput) {
+        totalInput.value = total > 0
+            ? "Package: " + (selectedPackageNameValue || "None") +
+              " ($" + selectedPackagePriceValue + "); Add-ons: " +
+              (addonParts.length ? addonParts.join(", ") : "None") +
+              " ($" + addonTotal + "); Estimated total: $" + total
+            : "Not calculated";
+    }
 
 }
 
@@ -437,6 +529,156 @@ if (copyEmailButton) {
 
     });
 
+}
+
+// =====================================
+// SCROLL PROGRESS BAR
+// =====================================
+
+const scrollProgress = document.getElementById("scroll-progress");
+
+if (scrollProgress) {
+
+    function updateScrollProgress() {
+        const scrollable = document.documentElement.scrollHeight - window.innerHeight;
+        const percent = scrollable > 0 ? (window.scrollY / scrollable) * 100 : 0;
+        scrollProgress.style.width = Math.min(100, Math.max(0, percent)) + "%";
+    }
+
+    window.addEventListener("scroll", updateScrollProgress, { passive: true });
+    window.addEventListener("resize", updateScrollProgress);
+    window.addEventListener("load", updateScrollProgress);
+    updateScrollProgress();
+}
+
+
+// =====================================
+// ACTIVE NAVIGATION LINK
+// =====================================
+
+const navLinksForSections = document.querySelectorAll('.nav-links a[href^="#"]');
+const trackedSections = [];
+
+navLinksForSections.forEach(function (link) {
+    const id = link.getAttribute("href").slice(1);
+    const section = document.getElementById(id);
+    if (section) trackedSections.push({ id: id, section: section });
+});
+
+if (trackedSections.length && "IntersectionObserver" in window) {
+
+    const sectionObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+
+            navLinksForSections.forEach(function (link) {
+                link.classList.toggle(
+                    "active",
+                    link.getAttribute("href") === "#" + entry.target.id
+                );
+            });
+        });
+    }, {
+        rootMargin: "-45% 0px -50% 0px",
+        threshold: 0
+    });
+
+    trackedSections.forEach(function (item) {
+        sectionObserver.observe(item.section);
+    });
+}
+
+
+// =====================================
+// IMAGE LIGHTBOX
+// =====================================
+
+const lightbox = document.getElementById("lightbox");
+const lightboxImg = document.getElementById("lightbox-img");
+const lightboxCaption = document.getElementById("lightbox-caption");
+const lightboxClose = document.getElementById("lightbox-close");
+
+if (lightbox && lightboxImg) {
+
+    let lastFocused = null;
+
+    function openLightbox(image) {
+        lastFocused = document.activeElement;
+
+        lightboxImg.src = image.currentSrc || image.src;
+        lightboxImg.alt = image.alt || "";
+        if (lightboxCaption) {
+            lightboxCaption.textContent = image.dataset.caption || image.alt || "";
+        }
+
+        lightbox.hidden = false;
+        document.body.classList.add("lightbox-open");
+
+        if (lightboxClose) lightboxClose.focus();
+    }
+
+    function closeLightbox() {
+        lightbox.hidden = true;
+        lightboxImg.src = "";
+        document.body.classList.remove("lightbox-open");
+
+        if (lastFocused && typeof lastFocused.focus === "function") {
+            lastFocused.focus();
+        }
+    }
+
+    document.addEventListener("click", function (event) {
+        const image = event.target.closest("img[data-lightbox]");
+
+        if (image && !event.target.closest("a")) {
+            event.preventDefault();
+            openLightbox(image);
+            return;
+        }
+
+        if (event.target === lightbox) {
+            closeLightbox();
+        }
+    });
+
+    document.addEventListener("keydown", function (event) {
+        if (lightbox.hidden) return;
+
+        if (event.key === "Escape") {
+            closeLightbox();
+        }
+
+        if (event.key === "Enter" || event.key === " ") {
+            const image = event.target.closest && event.target.closest("img[data-lightbox]");
+            if (image) {
+                event.preventDefault();
+                openLightbox(image);
+            }
+        }
+    });
+
+    if (lightboxClose) {
+        lightboxClose.addEventListener("click", closeLightbox);
+    }
+}
+
+
+// =====================================
+// MOBILE CALL TO ACTION
+// =====================================
+
+const mobileCta = document.getElementById("mobile-cta");
+const contactSection = document.getElementById("contact");
+
+if (mobileCta && contactSection && "IntersectionObserver" in window) {
+
+    const contactObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+            mobileCta.classList.toggle("is-hidden", entry.isIntersecting);
+        });
+    }, { threshold: 0.08 });
+
+    contactObserver.observe(contactSection);
 }
 
 console.log("Everglade Web Studio website loaded successfully!");
