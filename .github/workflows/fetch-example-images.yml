@@ -22,14 +22,15 @@ jobs:
             dl=$(curl -fsSL "https://tmpfiles.org/$page" | grep -oE 'https://tmpfiles.org/dl/[^"]+' | head -1)
             curl -fsSL -o "$out" "$dl"
           }
-          [ -n "${STARTER:-}" ] && fetch "w2AahyWQl311/example-starter.jpg" "Images/example-starter.jpg" || true
-          fetch "w6AhhrWjVsoX/apple-touch-icon.png" "apple-touch-icon.png"
-          file apple-touch-icon.png
+          fetch "wwAeheWAkSZ7/example-starter-1280.jpg" "Images/example-starter.jpg"
+          fetch "wzAAh0WwkTMR/example-professional-1280.jpg" "Images/example-professional.jpg"
+          fetch "wQAxhiW4kaVj/example-premium-1280.jpg" "Images/example-premium.jpg"
+          file Images/example-*.jpg
       - name: Commit images
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A apple-touch-icon.png Images
-          git diff --cached --quiet || git commit -m "Fix apple touch icon"
-          for i in 1 2 3; do git push && break || sleep 5; done
+          git add Images/example-starter.jpg Images/example-professional.jpg Images/example-premium.jpg
+          git diff --cached --quiet || git commit -m "Use higher quality example screenshots"
+          for i in 1 2 3 4 5; do git push && break || sleep 5; done
