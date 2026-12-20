@@ -14,7 +14,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <meta name="description" content="Everglade Web Studio builds modern, premium e-commerce websites and digital experiences for growing businesses.">
 
-  <link rel="stylesheet" href="style.css?v=2">
+      <link rel="stylesheet" href="style.css?v=3">
     <script src="script.js" defer></script>
 </head>
 
@@ -55,11 +55,11 @@
 
         <h1>
             Your Vision.
-            <span>Our Craft.</span>
+            <span>My Craft.</span>
         </h1>
 
         <p class="hero-description">
-    We build modern, high-performing websites that help
+    I build modern, high-performing websites that help
     businesses <span>stand out</span>, connect with customers,
     and <span>grow online</span>.
 </p>
@@ -177,7 +177,7 @@
 
                     <span class="pricing-name">STARTER</span>
 
-                    <h3>$99</h3>
+                    <h3><span class="pricing-from">Starting at</span>$99</h3>
 
                     <p class="pricing-description">
                         A professional starting point for small businesses ready to establish their online presence.
@@ -207,7 +207,7 @@
                     <span class="pricing-badge">POPULAR</span>
                     <span class="pricing-name">PROFESSIONAL</span>
 
-                    <h3>$199</h3>
+                    <h3><span class="pricing-from">Starting at</span>$199</h3>
 
                     <p class="pricing-description">
                        A polished, multi-page website designed to build credibility and help your business grow.
@@ -237,7 +237,7 @@
 
                     <span class="pricing-name">PREMIUM</span>
 
-                    <h3>$349</h3>
+                    <h3><span class="pricing-from">Starting at</span>$349</h3>
 
                     <p class="pricing-description">
                         An advanced website experience with expanded pages, enhanced functionality, and a polished storefront design.
@@ -248,7 +248,7 @@
                         <li>Mobile-friendly layout</li>
                         <li>Advanced interactive features</li>
                         <li>Product catalog and storefront design</li>
-                        <li>Fiverevision rounds</li>
+                        <li>Five revision rounds</li>
                     </ul>
 
                    <a href="#contact"
@@ -322,14 +322,21 @@
 </div>
 
             <div class="pricing-note">
-                <h3>IMPORTANT NOTICE</h3>
-                All packages are starting prices. Final project pricing
-                depends on features, requirements, and project complexity.
-                Hosting, domains, and third-party services will cost extra
-                and are not included in the package prices. If you do not
-                wish to have a custom domain, you will have to use my default
-                github website domain. Please contact me for a custom quote if
-                your project requires additional features or functionality.
+                <h3>GOOD TO KNOW</h3>
+                <p>
+                    Prices shown are starting points. The final price
+                    depends on what you need.
+                </p>
+                <p>
+                    Hosting, a domain name, and third-party services cost
+                    extra. A domain name usually costs about $10–$15 a year,
+                    and I can set it up for you. If you do not want a domain
+                    yet, your website can use a free address like
+                    yourname.github.io.
+                </p>
+                <p>
+                    Need more features? Contact me for a custom quote.
+                </p>
             </div>
 
         </section>
@@ -499,7 +506,7 @@
 
             <div class="about-content">
 
-                <span class="eyebrow">ABOUT US</span>
+                <span class="eyebrow">ABOUT ME</span>
 
                 <h2>
                     Great ideas deserve<br>
@@ -513,7 +520,7 @@
     and growing brands.
 </p>
                 <p>
-    We combine
+    I combine
     <span class="about-accent">
         thoughtful design, purposeful functionality,
         and attention to detail
@@ -529,7 +536,7 @@
                      alt="Everglade Web Studio logo"
                      class="about-logo">
 
-                <h3>YOUR BUSINESS.<br>OUR CODE.</h3>
+                <h3>YOUR BUSINESS.<br>MY CODE.</h3>
 
                 <p>Design with purpose. Develop with passion.</p>
 
@@ -543,7 +550,7 @@
 
             <div class="section-heading">
 
-                <span class="eyebrow">OUR PROCESS</span>
+                <span class="eyebrow">MY PROCESS</span>
 
                 <h2>
                     Simple from <span>start to finish.</span>
@@ -557,25 +564,25 @@
                 <div class="process-item">
                     <span>01</span>
                     <h3>Discover</h3>
-                    <p>We learn about your business and goals.</p>
+                    <p>I learn about your business and goals.</p>
                 </div>
 
                 <div class="process-item">
                     <span>02</span>
                     <h3>Design</h3>
-                    <p>We create a design that fits your vision.</p>
+                    <p>I create a design that fits your vision.</p>
                 </div>
 
                 <div class="process-item">
                     <span>03</span>
                     <h3>Develop</h3>
-                    <p>We turn the design into a working website.</p>
+                    <p>I turn the design into a working website.</p>
                 </div>
 
                 <div class="process-item">
                     <span>04</span>
                     <h3>Deliver</h3>
-                    <p>We review and prepare your website for launch.</p>
+                    <p>I review and prepare your website for launch.</p>
                 </div>
 
             </div>
@@ -607,7 +614,7 @@
 
                     <span class="eyebrow">START YOUR PROJECT</span>
 
-                    <h3>Tell us about your idea.</h3>
+                    <h3>Tell me about your idea.</h3>
 
                     <p>
                         Share a few details about your project
@@ -705,11 +712,11 @@
 
                     <div class="form-group">
 
-                        <label for="website-type">
-                            What type of website do you need?
+                                                    <label for="website-type">
+                            What type of website do you need? (optional)
                         </label>
 
-                        <select id="website-type" name="website_type" required>
+                        <select id="website-type" name="website_type">
 
                             <option value="">Select a website type</option>
                             <option value="Business Website">Business Website</option>
@@ -725,12 +732,11 @@
 
                     <div class="form-group">
 
-                        <label for="project-budget">Estimated Budget</label>
+                        <label for="project-budget">Estimated Budget (optional)</label>
 
-                        <select id="project-budget" name="budget" required>
+                        <select id="project-budget" name="budget">
 
-                            <option value="">Select your budget</option>
-                            <option value="Under $100">Under $100</option>
+                            <option value="">Select your budget (optional)</option>
                             <option value="$100–$250">$100–$250</option>
                             <option value="$250–$500">$250–$500</option>
                             <option value="$500+">$500+</option>
@@ -744,7 +750,7 @@
                     <div class="form-group">
 
                         <label for="project-details">
-                            Tell us about your project
+                            Tell me about your project
                         </label>
 
                         <textarea
@@ -796,7 +802,7 @@
         <div class="footer-center">
 
             <p class="footer-tagline">
-                Your Business. Our Code.
+                Your Business. My Code.
             </p>
 
             <nav class="footer-links" aria-label="Footer navigation">
