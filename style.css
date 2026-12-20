@@ -906,9 +906,69 @@ button {
 }
 
 .form-disclaimer {
-    color: #888;
-    font-size: 11px;
+    color: #999;
+    font-size: 12px;
     text-align: center;
+}
+
+/* FAQ */
+
+.faq-list {
+    max-width: 820px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.faq-item {
+    background: var(--surface-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0 24px;
+    transition: border-color 0.3s ease;
+}
+
+.faq-item[open] {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.faq-item summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 20px 0;
+    color: var(--white);
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.faq-item summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq-item summary::after {
+    content: "+";
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 22px;
+    font-weight: 400;
+    line-height: 1;
+    transition: transform 0.25s ease;
+}
+
+.faq-item[open] summary::after {
+    transform: rotate(45deg);
+}
+
+.faq-item p {
+    max-width: 680px;
+    padding: 0 0 20px;
+    color: var(--gray);
+    font-size: 14px;
+    line-height: 1.8;
 }
 
 /* THANK YOU PAGE */
