@@ -672,3 +672,69 @@ body.lightbox-open {
         animation: none;
     }
 }
+
+/* VOLTIX PROJECT */
+
+.voltix-project {
+    margin-top: 96px;
+}
+
+.voltix-project .touchline-heading {
+    background: #070B1C;
+    border-bottom-color: rgba(142, 154, 255, 0.25);
+}
+
+.voltix-project .touchline-heading p {
+    color: #8D97C2;
+}
+
+.voltix-logo-heading {
+    line-height: 1;
+    letter-spacing: 0;
+}
+
+.voltix-logo-heading img {
+    display: block;
+    width: auto;
+    height: clamp(44px, 8vw, 76px);
+    margin: 0 auto;
+}
+
+.voltix-project .touchline-main-image {
+    border-color: rgba(142, 154, 255, 0.28);
+    background: #05070F;
+}
+
+.voltix-project .gallery-item img {
+    border-color: rgba(142, 154, 255, 0.25);
+}
+
+.voltix-project .gallery-item p {
+    color: #8E9AFF;
+}
+
+.voltix-project .project-link {
+    color: #8E9AFF;
+}
+
+.voltix-project .project-link:hover {
+    color: #C7CEFF;
+}
+
+.voltix-description .tech-stack a {
+    border-color: rgba(142, 154, 255, 0.45);
+    color: #8E9AFF;
+}
+
+.voltix-description .tech-stack a:hover {
+    background: #8E9AFF;
+    color: #070B1C;
+    border-color: #8E9AFF;
+    box-shadow: 0 5px 18px rgba(142, 154, 255, 0.2);
+}
+
+@media (max-width: 700px) {
+    .voltix-project {
+        margin-top: 72px;
+    }
+}
