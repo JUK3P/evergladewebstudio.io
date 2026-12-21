@@ -1,0 +1,21 @@
+name: pf-portal
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pf-portal.yml'
+      - '.github/workflows/pf-portal.js'
+
+permissions:
+  contents: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Add Client Login links and portal styles
+        run: node .github/workflows/pf-portal.js
