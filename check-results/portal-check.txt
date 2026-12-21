@@ -1,6 +1,12 @@
-FAIL page.evaluate: TypeError: Cannot read properties of null (reading 'hidden')
-    at eval (eval at evaluate (:234:30), <anonymous>:2:64)
-    at UtilityScript.evaluate (<anonymous>:236:17)
-    at UtilityScript.<anonymous> (<anonymous>:1:44)
-    at /home/runner/work/evergladewebstudio.io/evergladewebstudio.io/.github/workflows/pf-verify.js:18:26
-node_exit=1
+LOAD {"demoNoteHiddenAtStart":true,"loginVisible":true,"scriptSrc":"https://juk3p.github.io/evergladewebstudio.io/portal.js?v=2"}
+EMPTY "Type your email address."
+FORGOT_EMPTY "Type your email above first, then click Forgot your password."
+SIGNIN "Email sign-in is not turned on yet. Email julian.kepner@icloud.com for help."
+SIGNIN_BTN {"text":"Sign In →","disabled":false}
+FORGOT_EMAIL "Password reset is not turned on yet. Email julian.kepner@icloud.com for help."
+DEMO {"dash":true,"loginHidden":true,"demoNote":true,"eyebrow":"DEMO CLIENT · SAMPLE DATA","title":"Welcome, Alex.","lead":"Maple & Co. Bakery — Professional website project","open":"$20.00","paid":"$234.00","stage":"Develop","stageNote":"step 3 of 4 · 65% done","sites":"2","invoices":3,"invText":["INV-2026-023Additional revision roundDec 18, 2026$20.00Open","INV-2026-019Additional website pageDec 5, 2026$35.00Paid","INV-2026-014Professional website packageNov 28, 2026$199.00Paid"],"sitesLinks":["examples/starter/index.html","examples/professional/index.html"],"siteCards":2,"footVisible":true,"overflow":0}
+PROGRESS {"visible":true,"steps":["is-done:Discover:Done · Nov 20","is-done:Design:Done · Nov 26","is-active:Develop:In progress",":Deliver:Upcoming · Est. Dec 30"],"bar":"65","dates":"Started Nov 18, 2026 · Estimated launch Dec 30, 2026","chip":"In progress"}
+SIGNOUT {"login":true,"dashHidden":true,"status":""}
+MOBILE {"overflow":0}
+ERRORS ["Failed to load resource: the server responded with a status of 400 ()","Failed to load resource: the server responded with a status of 400 ()"]
+node_exit=0
