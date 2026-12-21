@@ -95,6 +95,8 @@ function setBusy(busy) {
 function showLogin() {
     dashView.hidden = true;
     loginView.hidden = false;
+    const demoNote = $("demo-note");
+    if (demoNote) demoNote.hidden = true;
     window.scrollTo(0, 0);
 }
 function showDashboard() {
