@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Client Portal — Everglade Web Studio</title>
+    <meta name="description" content="Client portal for Everglade Web Studio. Sign in to see your invoices, project progress and the websites built for you.">
+    <meta name="robots" content="noindex">
+
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css?v=8">
+    <link rel="stylesheet" href="style-update.css?v=8">
+</head>
+<body class="case-page portal-page">
+
+    <header class="navbar case-nav">
+
+        <a href="index.html" class="logo" aria-label="Everglade Web Studio home">
+            <img src="logo.png" alt="Everglade Web Studio">
+        </a>
+
+        <nav class="case-nav-links" aria-label="Portal navigation">
+            <a href="index.html">← Back to Website</a>
+            <a href="index.html#contact" class="nav-contact">Let's Talk</a>
+        </nav>
+
+    </header>
+
+    <main class="portal-main">
+
+        <div class="portal-demo-note" role="note">
+            <strong>Demo preview</strong>
+            <span>This portal shows sample data only. Real client logins and private data are not connected yet.</span>
+        </div>
+
+        <!-- LOGIN VIEW -->
+        <section class="portal-login" id="login-view" aria-labelledby="portal-login-title">
+
+            <div class="portal-card">
+
+                <span class="eyebrow">CLIENT PORTAL</span>
+
+                <h1 id="portal-login-title">Welcome back<span>.</span></h1>
+
+                <p class="portal-lead">
+                    Sign in to see your invoices, project progress, and the
+                    websites I built for you.
+                </p>
+
+                <form class="portal-form" id="login-form" novalidate>
+
+                    <div class="portal-field">
+                        <label for="portal-email">Email address</label>
+                        <input
+                            type="email"
+                            id="portal-email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="you@example.com"
+                            required>
+                    </div>
+
+                    <div class="portal-field">
+                        <label for="portal-password">Password</label>
+                        <input
+                            type="password"
+                            id="portal-password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Your password"
+                            required>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary portal-submit">Sign In →</button>
+
+                    <button type="button" class="portal-text-link" id="forgot-link">Forgot your password?</button>
+
+                    <p class="portal-status" id="login-status" role="status" aria-live="polite"></p>
+
+                </form>
+
+                <div class="portal-divider"><span>or try the demo</span></div>
+
+                <button type="button" class="btn btn-secondary portal-demo-btn" id="demo-enter">
+                    Open Demo Dashboard →
+                </button>
+
+                <p class="portal-hint">
+                    Sample data: 3 invoices, 1 project in progress, 2 websites.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- DASHBOARD VIEW -->
+        <section class="portal-dashboard" id="dashboard-view" aria-label="Demo client dashboard" hidden>
+
+            <div class="portal-head">
+
+                <div>
+                    <span class="eyebrow">DEMO CLIENT · SAMPLE DATA</span>
+                    <h1>Welcome, <span>Alex.</span></h1>
+                    <p class="portal-lead">Maple &amp; Co. Bakery — Professional website project</p>
+                </div>
+
+                <button type="button" class="portal-ghost-btn" id="sign-out">Sign Out</button>
+
+            </div>
+
+            <div class="portal-summary">
+
+                <div class="portal-stat">
+                    <span>Open balance</span>
+                    <strong>$20.00</strong>
+                    <em>1 open invoice</em>
+                </div>
+
+                <div class="portal-stat">
+                    <span>Paid to date</span>
+                    <strong>$234.00</strong>
+                    <em>2 paid invoices</em>
+                </div>
+
+                <div class="portal-stat">
+                    <span>Active project</span>
+                    <strong>Develop</strong>
+                    <em>step 3 of 4 · 60% done</em>
+                </div>
+
+                <div class="portal-stat">
+                    <span>Websites live</span>
+                    <strong>2</strong>
+                    <em>ready to open</em>
+                </div>
+
+            </div>
+
+            <div class="portal-tabs" role="tablist" aria-label="Portal sections">
+
+                <button type="button" class="portal-tab is-active" role="tab" id="tab-invoices"
+                    aria-controls="panel-invoices" aria-selected="true">
+                    Invoices <span class="portal-count">3</span>
+                </button>
+
+                <button type="button" class="portal-tab" role="tab" id="tab-progress"
+                    aria-controls="panel-progress" aria-selected="false" tabindex="-1">
+                    Progress <span class="portal-count">1</span>
+                </button>
+
+                <button type="button" class="portal-tab" role="tab" id="tab-websites"
+                    aria-controls="panel-websites" aria-selected="false" tabindex="-1">
+                    My Websites <span class="portal-count">2</span>
+                </button>
+
+            </div>
+
+            <!-- INVOICES -->
+            <div class="portal-panel" id="panel-invoices" role="tabpanel" aria-labelledby="tab-invoices">
+
+                <ul class="portal-invoices">
+
+                    <li class="portal-invoice">
+                        <div class="portal-invoice-main">
+                            <strong>INV-2026-023</strong>
+                            <span>Additional revision round</span>
+                        </div>
+                        <span class="portal-invoice-date">Dec 18, 2026</span>
+                        <span class="portal-invoice-amount">$20.00</span>
+                        <span class="portal-chip is-open">Open</span>
+                    </li>
+
+                    <li class="portal-invoice">
+                        <div class="portal-invoice-main">
+                            <strong>INV-2026-019</strong>
+                            <span>Additional website page</span>
+                        </div>
+                        <span class="portal-invoice-date">Dec 5, 2026</span>
+                        <span class="portal-invoice-amount">$35.00</span>
+                        <span class="portal-chip is-paid">Paid</span>
+                    </li>
+
+                    <li class="portal-invoice">
+                        <div class="portal-invoice-main">
+                            <strong>INV-2026-014</strong>
+                            <span>Professional website package</span>
+                        </div>
+                        <span class="portal-invoice-date">Nov 28, 2026</span>
+                        <span class="portal-invoice-amount">$199.00</span>
+                        <span class="portal-chip is-paid">Paid</span>
+                    </li>
+
+                </ul>
+
+                <p class="portal-panel-note">
+                    Sample invoices. Real invoices will open as PDF files once the portal is live.
+                </p>
+
+            </div>
+
+            <!-- PROGRESS -->
+            <div class="portal-panel" id="panel-progress" role="tabpanel" aria-labelledby="tab-progress" hidden>
+
+                <div class="portal-project">
+
+                    <div class="portal-project-head">
+                        <div>
+                            <strong>Maple &amp; Co. Bakery — Professional website</strong>
+                            <span>Started Nov 18, 2026 · Estimated launch Dec 30, 2026</span>
+                        </div>
+                        <span class="portal-chip is-progress">In progress</span>
+                    </div>
+
+                    <div class="portal-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress">
+                        <span style="width: 60%"></span>
+                    </div>
+
+                    <ol class="portal-steps">
+
+                        <li class="is-done">
+                            <span class="portal-step-dot">✓</span>
+                            <div>
+                                <h3>Discover</h3>
+                                <p>Goals, pages and content plan agreed.</p>
+                                <span>Done · Nov 20</span>
+                            </div>
+                        </li>
+
+                        <li class="is-done">
+                            <span class="portal-step-dot">✓</span>
+                            <div>
+                                <h3>Design</h3>
+                                <p>Home page and two inner pages designed and approved.</p>
+                                <span>Done · Nov 26</span>
+                            </div>
+                        </li>
+
+                        <li class="is-active">
+                            <span class="portal-step-dot">3</span>
+                            <div>
+                                <h3>Develop</h3>
+                                <p>Building the pages and the contact form.</p>
+                                <span>In progress</span>
+                            </div>
+                        </li>
+
+                        <li>
+                            <span class="portal-step-dot">4</span>
+                            <div>
+                                <h3>Deliver</h3>
+                                <p>Final review, file handover and launch.</p>
+                                <span>Upcoming · Est. Dec 30</span>
+                            </div>
+                        </li>
+
+                    </ol>
+
+                </div>
+
+            </div>
+
+            <!-- WEBSITES -->
+            <div class="portal-panel" id="panel-websites" role="tabpanel" aria-labelledby="tab-websites" hidden>
+
+                <div class="portal-sites">
+
+                    <article class="portal-site">
+                        <span class="portal-chip is-live">Live</span>
+                        <h3>Fieldnote Coffee</h3>
+                        <p>Starter single-page website for a neighborhood coffee shop.</p>
+                        <a class="btn btn-primary" href="examples/starter/index.html"
+                           target="_blank" rel="noopener">Open Website ↗</a>
+                    </article>
+
+                    <article class="portal-site">
+                        <span class="portal-chip is-live">Live</span>
+                        <h3>Juniper &amp; Sage</h3>
+                        <p>Professional multi-page website for a landscape design studio.</p>
+                        <a class="btn btn-primary" href="examples/professional/index.html"
+                           target="_blank" rel="noopener">Open Website ↗</a>
+                    </article>
+
+                </div>
+
+                <p class="portal-panel-note">
+                    Sample websites from the Everglade portfolio. Your own sites will appear here with their live links.
+                </p>
+
+            </div>
+
+            <p class="portal-foot-note">
+                Demo preview — the invoices, progress steps and websites above are sample data, not real client records.
+            </p>
+
+        </section>
+
+    </main>
+
+    <footer class="footer">
+
+        <div class="footer-main">
+
+            <a href="index.html" class="logo" aria-label="Everglade Web Studio home">
+                <img src="logo.png" alt="Everglade Web Studio">
+            </a>
+
+            <div class="footer-center">
+
+                <p class="footer-tagline">Your Business. My Code.</p>
+
+                <nav class="footer-links" aria-label="Footer navigation">
+                    <a href="index.html">Home</a>
+                    <a href="index.html#services">Services</a>
+                    <a href="index.html#pricing">Pricing</a>
+                    <a href="index.html#work">Portfolio</a>
+                    <a href="index.html#about">About</a>
+                    <a href="index.html#faq">FAQ</a>
+                    <a href="index.html#contact">Contact</a>
+                </nav>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>© 2026 Everglade Web Studio. All rights reserved.</p>
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="portal.js?v=1" defer></script>
+
+</body>
+</html>
