@@ -1,0 +1,39 @@
+name: Refresh TOUCHLINE shop by category screenshot
+
+on:
+  push:
+    paths:
+      - '.github/workflows/refresh-touchline-shot.yml'
+      - '.github/workflows/refresh-touchline-shot.js'
+
+permissions:
+  contents: write
+
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Capture screenshot
+        run: |
+          npm install --no-save --no-audit --no-fund playwright@1.49.1
+          npx playwright install --with-deps chromium
+          node .github/workflows/refresh-touchline-shot.js
+      - name: Commit and push
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add Images/touchline-home-shopbycategory.png
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git commit -m "Refresh TOUCHLINE shop by category screenshot"
+          for i in 1 2 3 4 5 6 7 8; do
+            if git push origin HEAD:main; then echo pushed; exit 0; fi
+            sleep 5
+            git pull --rebase origin main || true
+          done
+          exit 1
