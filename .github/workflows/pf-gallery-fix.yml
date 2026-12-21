@@ -1,0 +1,21 @@
+name: pf-gallery-fix
+
+on:
+  push:
+    paths:
+      - '.github/workflows/pf-gallery-fix.yml'
+      - '.github/workflows/pf-gallery-fix.js'
+
+permissions:
+  contents: write
+
+jobs:
+  fix:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Pack TOUCHLINE gallery columns
+        run: node .github/workflows/pf-gallery-fix.js
