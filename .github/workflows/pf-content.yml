@@ -17,26 +17,20 @@ jobs:
         run: |
           node .github/workflows/pf-content.js
           node --check portal.js
-          {
-            echo "== diff =="
-            git diff --stat
-            echo "== process =="
-            grep -n 'id="process"\|Four simple steps\|private client login\|#process' index.html || true
-            echo "== faq =="
-            grep -n "Can I see my project" index.html || true
-            echo "== portal =="
-            grep -n "portal.js?v=\|demoNote" portal.html portal.js || true
-          } > /tmp/patch-log.txt 2>&1
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html portal.js portal.html
-          git commit -m "Add portal FAQ item, process intro, Process footer link; hide demo note on login" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
-          for i in 1 2 3 4 5; do
-            git push origin HEAD:main && break
-            sleep 5
-            git pull --rebase origin main
-          done
-          cat /tmp/patch-log.txt
+          if git diff --cached --quiet; then
+            echo "no content changes to commit"
+          else
+            git commit -m "Add portal FAQ item, process intro, Process footer link; hide demo note on login" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+            for i in 1 2 3 4 5; do
+              git push origin HEAD:main && break
+              sleep 5
+              git pull --rebase origin main
+            done
+          fi
+          git diff HEAD~1 --stat -- index.html portal.js portal.html || true
       - name: Wait for live deploy
         run: |
           for i in $(seq 1 40); do
