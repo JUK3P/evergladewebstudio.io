@@ -799,3 +799,80 @@ body.lightbox-open {
         columns: 1;
     }
 }
+
+/* CLEAR VISIT LIVE SITE BUTTONS */
+.project-card.touchline-project .project-info .project-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 6px;
+    background: var(--gold);
+    border: 1px solid var(--gold);
+    color: #04120C;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+    white-space: nowrap;
+    box-shadow: 0 6px 18px rgba(16, 185, 129, 0.22);
+    transition: all 0.3s ease;
+}
+
+.project-card.touchline-project .project-info .project-link:hover,
+.project-card.touchline-project .project-info .project-link:focus-visible {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: #04120C;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 24px rgba(16, 185, 129, 0.32);
+}
+
+.project-card.voltix-project .project-info .project-link {
+    background: #8E9AFF;
+    border-color: #8E9AFF;
+    color: #070B1C;
+    box-shadow: 0 6px 18px rgba(142, 154, 255, 0.25);
+}
+
+.project-card.voltix-project .project-info .project-link:hover,
+.project-card.voltix-project .project-info .project-link:focus-visible {
+    background: #C7CEFF;
+    border-color: #C7CEFF;
+    color: #070B1C;
+    box-shadow: 0 10px 24px rgba(142, 154, 255, 0.32);
+}
+
+.project-card.touchline-project .project-live-link a {
+    background: var(--gold);
+    border-color: var(--gold);
+    color: #04120C;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    border-radius: 6px;
+    box-shadow: 0 8px 22px rgba(16, 185, 129, 0.22);
+}
+
+.project-card.touchline-project .project-live-link a:hover,
+.project-card.touchline-project .project-live-link a:focus-visible {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: #04120C;
+}
+
+.project-card.voltix-project .project-live-link a {
+    background: #8E9AFF;
+    border-color: #8E9AFF;
+    color: #070B1C;
+    box-shadow: 0 8px 22px rgba(142, 154, 255, 0.25);
+}
+
+.project-card.voltix-project .project-live-link a:hover,
+.project-card.voltix-project .project-live-link a:focus-visible {
+    background: #C7CEFF;
+    border-color: #C7CEFF;
+    color: #070B1C;
+}
