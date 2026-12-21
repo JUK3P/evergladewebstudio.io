@@ -1,0 +1,6 @@
+FAIL page.evaluate: TypeError: Cannot read properties of null (reading 'hidden')
+    at eval (eval at evaluate (:234:30), <anonymous>:2:64)
+    at UtilityScript.evaluate (<anonymous>:236:17)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at /home/runner/work/evergladewebstudio.io/evergladewebstudio.io/.github/workflows/pf-verify.js:18:26
+node_exit=1
