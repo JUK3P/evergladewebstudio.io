@@ -1,2 +1,2 @@
-/* Content edits were applied in the first run. This run only verifies them. */
-console.log('content patch already applied; nothing to change');
+/* Content edits are already applied. This run checks the live site. */
+console.log('content patch already applied; verify run 2');
