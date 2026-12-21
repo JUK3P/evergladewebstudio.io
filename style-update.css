@@ -647,6 +647,16 @@ body.lightbox-open {
     }
 }
 
+/* FORM PRIVACY NOTE */
+
+.form-privacy {
+    margin-top: -10px;
+    color: #888;
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
 /* MOTION PREFERENCES */
 @media (prefers-reduced-motion: reduce) {
     .hero::before,

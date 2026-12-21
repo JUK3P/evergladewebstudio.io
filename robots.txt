@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://juk3p.github.io/evergladewebstudio.io/sitemap.xml
