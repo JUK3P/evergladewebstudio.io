@@ -1,0 +1,13 @@
+ case-touchline.html                      |   4 +--
+ case-voltix.html                         |   4 +--
+ check-results/case-touchline-desktop.png | Bin 0 -> 14162 bytes
+ check-results/case-touchline-mobile.png  | Bin 0 -> 22194 bytes
+ check-results/case-voltix-desktop.png    | Bin 0 -> 14356 bytes
+ check-results/case-voltix-mobile.png     | Bin 0 -> 20537 bytes
+ check-results/index-desktop.png          | Bin 0 -> 16336 bytes
+ check-results/index-mobile.png           | Bin 0 -> 12867 bytes
+ check-results/nav-check.txt              |   7 +++++
+ index.html                               |   4 +--
+ portal.html                              |   2 +-
+ style-update.css                         |  45 +++++++++++++++++++++++++++++++
+ 12 files changed, 59 insertions(+), 7 deletions(-)

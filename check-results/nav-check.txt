@@ -1,0 +1,7 @@
+index.html desktop {"text":"Sign In","href":"portal.html","w":89,"h":35,"bg":"rgb(16, 185, 129)","color":"rgb(6, 18, 12)","visible":true} errors: 0 overflowX: 0
+index.html mobile {"text":"Sign In","href":"portal.html","w":89,"h":35,"bg":"rgb(16, 185, 129)","color":"rgb(6, 18, 12)","visible":true} errors: 0 overflowX: 0
+case-touchline.html desktop {"text":"Sign In","href":"portal.html","w":89,"h":35,"bg":"rgb(16, 185, 129)","color":"rgb(4, 18, 12)","visible":true} errors: 0 overflowX: 0
+case-touchline.html mobile {"text":"Sign In","href":"portal.html","w":67,"h":29,"bg":"rgb(16, 185, 129)","color":"rgb(4, 18, 12)","visible":true} errors: 0 overflowX: 0
+case-voltix.html desktop {"text":"Sign In","href":"portal.html","w":89,"h":35,"bg":"rgb(142, 154, 255)","color":"rgb(7, 11, 28)","visible":true} errors: 0 overflowX: 0
+case-voltix.html mobile {"text":"Sign In","href":"portal.html","w":67,"h":29,"bg":"rgb(142, 154, 255)","color":"rgb(7, 11, 28)","visible":true} errors: 0 overflowX: 0
+CHECK PASSED

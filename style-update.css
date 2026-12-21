@@ -2011,3 +2011,48 @@ body.lightbox-open {
         font-size: 12px;
     }
 }
+
+/* SIGN IN BUTTON IN NAV */
+.nav-links .nav-signin,
+.case-nav-links .nav-signin {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 20px;
+    border: 1px solid var(--gold);
+    border-radius: 4px;
+    background: var(--gold);
+    color: #06120C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background 0.3s ease, border-color 0.3s ease, color 0.3s ease;
+}
+
+.nav-links .nav-signin:hover,
+.nav-links .nav-signin:focus-visible {
+    background: var(--gold-light);
+    border-color: var(--gold-light);
+    color: #06120C;
+}
+
+.case-nav-links .nav-signin {
+    border-color: var(--case-accent);
+    background: var(--case-accent);
+    color: var(--case-accent-ink);
+}
+
+.case-nav-links .nav-signin:hover,
+.case-nav-links .nav-signin:focus-visible {
+    background: var(--case-accent-light);
+    border-color: var(--case-accent-light);
+    color: var(--case-accent-ink);
+}
+
+@media (max-width: 650px) {
+    .case-nav-links .nav-signin {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+}
