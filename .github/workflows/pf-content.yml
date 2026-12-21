@@ -1,0 +1,81 @@
+name: pf-content-update
+on:
+  push:
+    paths:
+      - '.github/workflows/pf-content.js'
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Apply content patch and push
+        run: |
+          node .github/workflows/pf-content.js
+          node --check portal.js
+          {
+            echo "== diff =="
+            git diff --stat
+            echo "== process =="
+            grep -n 'id="process"\|Four simple steps\|private client login\|#process' index.html || true
+            echo "== faq =="
+            grep -n "Can I see my project" index.html || true
+            echo "== portal =="
+            grep -n "portal.js?v=\|demoNote" portal.html portal.js || true
+          } > /tmp/patch-log.txt 2>&1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html portal.js portal.html
+          git commit -m "Add portal FAQ item, process intro, Process footer link; hide demo note on login" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            sleep 5
+            git pull --rebase origin main
+          done
+          cat /tmp/patch-log.txt
+      - name: Wait for live deploy
+        run: |
+          for i in $(seq 1 40); do
+            a=$(curl -sfL "https://juk3p.github.io/evergladewebstudio.io/index.html?nc=$(date +%s)" | grep -c 'Can I see my project progress and invoices?' || true)
+            b=$(curl -sfL "https://juk3p.github.io/evergladewebstudio.io/portal.html?nc=$(date +%s)" | grep -c 'portal.js?v=3' || true)
+            c=$(curl -sfL "https://juk3p.github.io/evergladewebstudio.io/portal.js?nc=$(date +%s)" | grep -c 'demoNote.hidden = true' || true)
+            echo "try $i: faq=$a portal=$b js=$c"
+            if [ "$a" = "1" ] && [ "$b" = "1" ] && [ "$c" = "1" ]; then exit 0; fi
+            sleep 5
+          done
+          echo "live deploy not seen"
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw
+          cd /tmp/pw
+          npm init -y >/dev/null
+          npm i playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium
+      - name: Check live content
+        run: NODE_PATH=/tmp/pw/node_modules node .github/workflows/pf-content-check.js
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d check-results ]; then
+            mkdir -p check-results
+            echo "Content check did not run." > check-results/content.txt
+          fi
+          git pull --rebase origin main || true
+          git add -f check-results
+          if git diff --cached --quiet; then
+            echo "no result files"
+            exit 0
+          fi
+          git commit -m "Add temporary content check results" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep 5
+            git pull --rebase origin main
+          done
+          exit 1
