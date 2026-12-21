@@ -1,8 +1,0 @@
-LOGIN_BANNER {"hiddenAttr":true,"display":"none","visible":false}
-DEMO_BANNER {"hiddenAttr":false,"display":"flex","visible":true}
-CLIENT_DASH true
-CLIENT_BANNER {"hiddenAttr":true,"display":"none","visible":false}
-CLIENT_TITLE "Welcome, Alex."
-CLIENT_LEAD "Maple & Co. Bakery — Professional website project"
-ERRORS []
-node_exit=0
