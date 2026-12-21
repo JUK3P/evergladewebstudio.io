@@ -149,7 +149,7 @@ function renderClient(data) {
     const paidTotal = sum(paidList);
     const done = !!data.done;
     const activeStep = steps[Math.min(steps.length, Math.max(1, data.step || 1)) - 1] || steps[0];
-    const pct = done ? 100 : Math.min(100, Math.round(((data.step - 1) / steps.length) * 100 + (100 / steps.length) * 0.6));
+    const pct = done ? 100 : Math.min(100, Math.round(((data.step - 1) * 100) / steps.length) + 10);
     const websites = (data.websites || []).filter((w) => w && w.name);
 
     const setText = (id, text) => { const n = $(id); if (n) n.textContent = text; };
