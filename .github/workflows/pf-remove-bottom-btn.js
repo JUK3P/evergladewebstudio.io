@@ -21,11 +21,13 @@ if (!found || found.length !== 2) {
 html = html.replace(regex, '\n');
 
 const left = (html.match(/project-live-link/g) || []).length;
-const topButtons = (html.match(/class="project-link"/g) || []).length;
+const actions = (html.match(/class="project-actions"/g) || []).length;
+const cardButtons = (html.match(/class="project-link">Visit Live Site/g) || []).length;
 const caseLinks = (html.match(/class="project-case-link"/g) || []).length;
-console.log('Remaining bottom blocks:', left, '| top live buttons:', topButtons, '| case links:', caseLinks);
+console.log('Remaining bottom blocks:', left, '| action rows:', actions, '| card live buttons:', cardButtons, '| case links:', caseLinks);
 if (left !== 0) throw new Error('Bottom live-site block still present');
-if (topButtons !== 2) throw new Error('Expected 2 top live buttons, found ' + topButtons);
+if (actions !== 2) throw new Error('Expected 2 project-actions rows, found ' + actions);
+if (cardButtons !== 2) throw new Error('Expected 2 card live buttons, found ' + cardButtons);
 if (caseLinks !== 2) throw new Error('Expected 2 case study links, found ' + caseLinks);
 
 fs.writeFileSync(indexPath, html);
