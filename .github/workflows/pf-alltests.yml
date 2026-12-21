@@ -1,0 +1,46 @@
+name: pf-all-tests
+on:
+  push:
+    paths:
+      - '.github/workflows/pf-alltests.js'
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install Playwright
+        run: |
+          mkdir -p /tmp/pw
+          cd /tmp/pw
+          npm init -y >/dev/null
+          npm i playwright@1.49.1 >/dev/null 2>&1
+          npx playwright install --with-deps chromium
+      - name: Run full test suite
+        run: NODE_PATH=/tmp/pw/node_modules node .github/workflows/pf-alltests.js
+      - name: Save results
+        if: always()
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ ! -d check-results ]; then
+            mkdir -p check-results
+            echo "Tests did not run. Install or script step failed. Check the workflow log." > check-results/summary.txt
+            ls -la > check-results/ls.txt
+          fi
+          git add -f check-results
+          if git diff --cached --quiet; then
+            echo "no result files"
+            exit 0
+          fi
+          git commit -m "Add temporary full test results" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && exit 0
+            sleep 5
+            git pull --rebase origin main
+          done
+          exit 1
