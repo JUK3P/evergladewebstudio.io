@@ -24,10 +24,21 @@ jobs:
       - name: Run portal checks
         run: |
           set +e
-          PW_PATH=playwright OUT_DIR=.github/workflows node .github/workflows/pf-verify.js > .github/workflows/portal-check.txt 2>&1
-          echo "exit=$?" >> .github/workflows/portal-check.txt
+          mkdir -p check-results
+          PW_PATH=playwright OUT_DIR=check-results node .github/workflows/pf-verify.js > check-results/portal-check.txt 2>&1
+          echo "node_exit=$?" >> check-results/portal-check.txt
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -A .github/workflows
-          git commit -m "Add temporary portal check results" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
-          for i in 1 2 3 4 5; do git push origin HEAD:main && break; git pull --rebase origin main; done
+          ls -la check-results >> check-results/portal-check.txt
+          git add -f check-results
+          git status --short >> check-results/portal-check.txt
+          git commit -m "Add temporary portal check results" -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>" >> check-results/portal-check.txt 2>&1
+          echo "commit_exit=$?" >> check-results/portal-check.txt
+          git add -f check-results/portal-check.txt
+          git commit --amend --no-edit -q >> check-results/portal-check.txt 2>&1
+          for i in 1 2 3 4 5; do
+            git push origin HEAD:main && break
+            sleep 2
+            git pull --rebase origin main
+          done
+          echo "push_exit=$?" >> check-results/portal-check.txt
