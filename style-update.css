@@ -2587,3 +2587,200 @@ textarea:focus-visible {
     font-family: Georgia, "Times New Roman", serif;
     letter-spacing: -1.5px;
 }
+
+/* =====================================
+   LIMITED OFFER
+===================================== */
+
+.offer-bar[hidden],
+.offer-note[hidden],
+.pricing-offer[hidden],
+.pricing-note p[hidden],
+.estimate-row[hidden],
+[data-offer-block][hidden] {
+    display: none;
+}
+
+.offer-bar {
+    position: relative;
+    z-index: 120;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 8px 20px;
+    padding: 11px 6%;
+    background: linear-gradient(90deg, #0F9B6E, #34D399);
+    color: #04120C;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.offer-bar p {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin: 0;
+}
+
+.offer-bar-tag {
+    padding: 3px 10px;
+    border-radius: 999px;
+    background: #04120C;
+    color: #A7F3D0;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+    text-transform: uppercase;
+}
+
+.offer-bar strong {
+    font-weight: 800;
+}
+
+.offer-bar a {
+    color: #04120C;
+    font-weight: 800;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+}
+
+.offer-bar a:hover,
+.offer-bar a:focus-visible {
+    color: #FFFFFF;
+}
+
+.offer-bar-sep {
+    opacity: 0.55;
+}
+
+.offer-note {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 6px 10px;
+    max-width: 820px;
+    margin: 20px auto 0;
+    padding: 14px 22px;
+    border: 1px solid rgba(52, 211, 153, 0.45);
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--white);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.offer-note strong {
+    color: var(--gold-light);
+}
+
+.pricing-offer {
+    display: inline-block;
+    align-self: flex-start;
+    margin: -4px 0 12px;
+    padding: 5px 11px;
+    border: 1px solid rgba(52, 211, 153, 0.4);
+    border-radius: 999px;
+    background: rgba(16, 185, 129, 0.1);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.price-was {
+    margin-right: 6px;
+    color: #8A968E;
+    font-size: 22px;
+    font-weight: 600;
+    text-decoration: line-through;
+    vertical-align: middle;
+}
+
+.price-now {
+    color: var(--gold-light);
+}
+
+.promo-row {
+    display: flex;
+    gap: 10px;
+}
+
+.promo-row input {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 0;
+    text-transform: uppercase;
+}
+
+.promo-apply {
+    flex: 0 0 auto;
+    padding: 0 20px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid var(--gold);
+    border-radius: 6px;
+    color: var(--gold-light);
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.promo-apply:hover,
+.promo-apply:focus-visible {
+    background: var(--gold);
+    color: #04120C;
+}
+
+.promo-message {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--gold-light);
+}
+
+.promo-message:empty {
+    display: none;
+}
+
+.promo-message.is-success {
+    color: var(--gold-light);
+}
+
+.promo-message.is-error {
+    color: #FCA5A5;
+}
+
+.estimate-discount-row strong {
+    color: var(--gold-light);
+}
+
+@media (max-width: 700px) {
+    .offer-bar {
+        padding: 10px 5%;
+        font-size: 12px;
+    }
+
+    .offer-note {
+        border-radius: 14px;
+        padding: 14px 16px;
+    }
+
+    .promo-row {
+        flex-direction: column;
+    }
+
+    .promo-apply {
+        padding: 13px 20px;
+    }
+}
