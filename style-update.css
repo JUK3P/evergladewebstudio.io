@@ -2464,3 +2464,126 @@ textarea:focus-visible {
 .portal-status-note[hidden] {
     display: none;
 }
+
+/* CEDAR & CLAY PROJECT */
+
+.project-card.cedar-clay-project {
+    margin-top: 96px;
+    border-color: rgba(185, 104, 69, 0.3);
+}
+
+.project-card.cedar-clay-project:hover {
+    border-color: #B96845;
+}
+
+.cedar-clay-project .touchline-heading {
+    background: #F4EFE4;
+    border-bottom-color: rgba(185, 104, 69, 0.3);
+}
+
+.cedar-clay-project .touchline-heading .eyebrow {
+    color: #B96845;
+}
+
+.cedar-clay-project .touchline-heading h3 {
+    color: #1E2E24;
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+    text-transform: none;
+}
+
+.cedar-clay-project .touchline-heading h3 span {
+    color: #B96845;
+}
+
+.cedar-clay-project .touchline-heading p {
+    color: #56645A;
+}
+
+.cedar-clay-project .touchline-main-image {
+    border-color: rgba(185, 104, 69, 0.35);
+    background: #F4EFE4;
+}
+
+.cedar-clay-project .gallery-item img {
+    border-color: rgba(185, 104, 69, 0.3);
+}
+
+.cedar-clay-project .gallery-item p {
+    color: #D99B7C;
+}
+
+.cedar-clay-project .project-info .eyebrow {
+    color: #D99B7C;
+}
+
+.cedar-clay-project .project-highlights li {
+    border-color: rgba(185, 104, 69, 0.4);
+    background: rgba(185, 104, 69, 0.1);
+}
+
+.cedar-clay-project .project-highlights strong {
+    color: #E2A886;
+}
+
+.project-card.touchline-project.cedar-clay-project .project-info .project-link {
+    background: #C9744F;
+    border-color: #C9744F;
+    color: #180D08;
+    box-shadow: 0 6px 18px rgba(185, 104, 69, 0.28);
+}
+
+.project-card.touchline-project.cedar-clay-project .project-info .project-link:hover,
+.project-card.touchline-project.cedar-clay-project .project-info .project-link:focus-visible {
+    background: #E2A886;
+    border-color: #E2A886;
+    color: #180D08;
+    box-shadow: 0 10px 24px rgba(185, 104, 69, 0.34);
+}
+
+.project-card.cedar-clay-project .project-case-link {
+    border-color: rgba(185, 104, 69, 0.55);
+    color: #E2A886;
+}
+
+.project-card.cedar-clay-project .project-case-link:hover,
+.project-card.cedar-clay-project .project-case-link:focus-visible {
+    background: rgba(185, 104, 69, 0.16);
+    border-color: #E2A886;
+    color: #F1C7AE;
+}
+
+.cedar-clay-description .tech-stack a {
+    border-color: rgba(185, 104, 69, 0.5);
+    color: #E2A886;
+}
+
+.cedar-clay-description .tech-stack a:hover,
+.cedar-clay-description .tech-stack a:focus-visible {
+    background: #C9744F;
+    color: #180D08;
+    border-color: #C9744F;
+    box-shadow: 0 5px 18px rgba(185, 104, 69, 0.24);
+}
+
+@media (max-width: 700px) {
+    .project-card.cedar-clay-project {
+        margin-top: 72px;
+    }
+}
+
+/* CEDAR & CLAY CASE STUDY */
+
+.case-page.case-cedar-clay {
+    --case-accent: #D0875F;
+    --case-accent-light: #EFB999;
+    --case-accent-ink: #1B0E08;
+    --case-accent-soft: rgba(185, 104, 69, 0.14);
+    --case-accent-border: rgba(185, 104, 69, 0.45);
+}
+
+.case-cedar-clay .case-hero h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: -1.5px;
+}
