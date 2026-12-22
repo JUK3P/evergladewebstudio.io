@@ -36,5 +36,5 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           if git diff --cached --quiet; then echo "No changes"; exit 0; fi
-          git commit -m "Add a limited $25-off package offer with banner, sale prices and promo code" -m "Show $25 off any package for the next 2 booked projects, apply the discount in the live estimate, and send the code and discount details with each inquiry." -m "$(printf '🤖 Generated with Freebuff\nCo-Authored-By: Freebuff <noreply@freffbuff.com>')"
+          git commit -m "Add a limited offer: 25 dollars off packages with banner, sale prices and promo code" -m "Show 25 dollars off any package for the next 2 booked projects, apply the discount in the live estimate, and send the code and discount details with each inquiry." -m "$(printf '🤖 Generated with Freebuff\nCo-Authored-By: Freebuff <noreply@freebuff.com>')"
           git push
