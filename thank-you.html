@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -13,6 +12,23 @@
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <link rel="stylesheet" href="style.css?v=8">
+    <style>
+        .thank-you-actions {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .thank-you-actions .button {
+            min-width: 190px;
+            text-align: center;
+        }
+
+        .thank-you-actions .button[hidden] {
+            display: none;
+        }
+    </style>
 </head>
 
 <body>
@@ -27,13 +43,13 @@
 
             <div class="success-icon">✓</div>
 
-            <span class="eyebrow">SUBMISSION SUCCESSFUL</span>
+            <span class="eyebrow" id="thanks-eyebrow">SUBMISSION SUCCESSFUL</span>
 
-            <h1>
+            <h1 id="thanks-title">
                 Inquiry <span>received.</span>
             </h1>
 
-            <p>
+            <p id="thanks-copy">
                 Thank you for reaching out to Everglade Web Studio.
                 I appreciate your interest and look forward
                 to learning more about your project.
@@ -41,14 +57,19 @@
 
             <div class="thank-you-divider"></div>
 
-            <p class="thank-you-message">
+            <p class="thank-you-message" id="thanks-message">
                 Your project details have been submitted.
                 I'll be in touch soon!
             </p>
 
-            <a href="index.html" class="button primary-button">
-                Back to Home →
-            </a>
+            <div class="thank-you-actions">
+                <a href="index.html" class="button primary-button" id="thanks-home">
+                    Back to Home →
+                </a>
+                <a href="portal.html" class="button secondary-button" id="thanks-portal" hidden>
+                    Open Client Portal →
+                </a>
+            </div>
 
         </div>
 
@@ -57,6 +78,34 @@
         </p>
 
     </main>
+
+    <script>
+        (function () {
+            var params = new URLSearchParams(window.location.search);
+            if (params.get("type") !== "onboarding") return;
+
+            document.title = "Questionnaire Received | Everglade Web Studio";
+
+            var eyebrow = document.getElementById("thanks-eyebrow");
+            if (eyebrow) eyebrow.textContent = "ONBOARDING RECEIVED";
+
+            var title = document.getElementById("thanks-title");
+            if (title) title.innerHTML = "Questionnaire <span>received.</span>";
+
+            var copy = document.getElementById("thanks-copy");
+            if (copy) {
+                copy.textContent = "Thank you for completing the Everglade Web Studio onboarding questionnaire. Your answers are with me now.";
+            }
+
+            var message = document.getElementById("thanks-message");
+            if (message) {
+                message.textContent = "Next step: I will review your answers and email you within 1 business day with a short plan and any questions. If you need to change an answer, just reply to that email.";
+            }
+
+            var portal = document.getElementById("thanks-portal");
+            if (portal) portal.hidden = false;
+        })();
+    </script>
 
 </body>
 </html>

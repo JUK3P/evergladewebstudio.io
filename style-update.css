@@ -2104,9 +2104,44 @@ body.lightbox-open {
     white-space: nowrap;
 }
 
+.portal-onboarding-status {
+    flex-basis: 100%;
+    margin: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    color: var(--gray);
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    line-height: 1.4;
+    text-align: right;
+}
+
+.portal-onboarding-status[hidden] {
+    display: none;
+}
+
+.portal-onboarding-status.is-received {
+    color: var(--gold-light);
+}
+
+.portal-onboarding-status.is-received::before {
+    content: "✓";
+    font-weight: 700;
+}
+
 /* NAV FIT WITH ONBOARDING + SIGN IN BUTTONS */
 .nav-links a {
     white-space: nowrap;
+}
+
+@media (max-width: 700px) {
+    .portal-onboarding-status {
+        justify-content: flex-start;
+        text-align: left;
+    }
 }
 
 @media (min-width: 1361px) and (max-width: 1560px) {

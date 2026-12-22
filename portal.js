@@ -31,6 +31,7 @@ const DEMO = {
     launch: "Dec 30, 2026",
     step: 3,
     done: false,
+    onboardingReceivedAt: "Dec 15, 2026",
     invoices: [
         { number: "INV-2026-023", note: "Additional revision round", date: "Dec 18, 2026", amount: 20, status: "open" },
         { number: "INV-2026-019", note: "Additional website page", date: "Dec 5, 2026", amount: 35, status: "paid" },
@@ -67,6 +68,28 @@ function safeUrl(url) {
     return "";
 }
 
+const SUBMISSIONS_KEY = "ewsOnboardingSubmissions";
+
+function formatSavedDate(value) {
+    const date = value ? new Date(value) : null;
+    if (!date || isNaN(date.getTime())) return "";
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function localOnboardingFor(email) {
+    if (!email) return null;
+    try {
+        const list = JSON.parse(localStorage.getItem(SUBMISSIONS_KEY) || "[]");
+        if (!Array.isArray(list)) return null;
+        const needle = String(email).trim().toLowerCase();
+        return list.find((item) =>
+            item && String(item.email || "").trim().toLowerCase() === needle
+        ) || null;
+    } catch (err) {
+        return null;
+    }
+}
+
 /* ---------- views ---------- */
 const loginView = $("login-view");
 const dashView = $("dashboard-view");
@@ -82,6 +105,8 @@ const demoEnter = $("demo-enter");
 const signOutBtn = $("sign-out");
 
 let mode = "login"; // "login" | "demo" | "client"
+let currentClientData = null;
+let currentUserEmail = "";
 
 function setStatus(text) {
     if (statusEl) statusEl.textContent = text || "";
@@ -261,6 +286,39 @@ function renderClient(data) {
 
     const foot = $("portal-foot-note");
     if (foot) foot.hidden = !demo;
+
+    currentClientData = data;
+    renderOnboardingState();
+}
+
+function renderOnboardingState() {
+    const status = $("portal-onboarding-status");
+    const link = $("portal-onboarding");
+    if (!status || !link || !currentClientData) return;
+
+    let receivedAt = currentClientData.onboardingReceivedAt || "";
+
+    /* Same-browser submissions: the questionnaire and portal share github.io storage. */
+    if (!receivedAt && mode === "client") {
+        const local = localOnboardingFor(currentUserEmail);
+        if (local) receivedAt = formatSavedDate(local.submittedAt) || "Received";
+    }
+
+    if (receivedAt) {
+        status.textContent = "Questionnaire received" + (receivedAt === "Received" ? "" : " · " + receivedAt);
+        status.classList.add("is-received");
+        link.textContent = "Update Onboarding →";
+    } else {
+        status.textContent = "Questionnaire not submitted yet";
+        status.classList.remove("is-received");
+        link.textContent = "Start Onboarding →";
+    }
+    status.hidden = false;
+}
+
+function refreshOnboardingState() {
+    if (mode === "login" || !currentClientData) return;
+    renderOnboardingState();
 }
 
 /* ---------- firebase (loaded only when needed) ---------- */
@@ -322,6 +380,9 @@ function normalizeClient(raw) {
         launch: d.launch || "",
         step: step,
         done: !!d.done,
+        onboardingReceivedAt: typeof d.onboardingReceivedAt === "string"
+            ? d.onboardingReceivedAt
+            : (d.onboarding && typeof d.onboarding.receivedAt === "string" ? d.onboarding.receivedAt : ""),
         invoices: Array.isArray(d.invoices) ? d.invoices : [],
         websites: Array.isArray(d.websites) ? d.websites : [],
         steps: null
@@ -341,6 +402,7 @@ async function enterClient(user) {
             try { await fb.authMod.signOut(fb.auth); } catch (e) { /* ignore */ }
             return;
         }
+        currentUserEmail = user.email || "";
         renderClient(normalizeClient(snap.data()));
         setStatus("");
         showDashboard();
@@ -420,6 +482,7 @@ if (forgot) {
 if (demoEnter) {
     demoEnter.addEventListener("click", () => {
         mode = "demo";
+        currentUserEmail = "";
         setStatus("");
         renderClient(DEMO);
         showDashboard();
@@ -430,6 +493,8 @@ if (signOutBtn) {
     signOutBtn.addEventListener("click", async () => {
         const wasMode = mode;
         mode = "login";
+        currentClientData = null;
+        currentUserEmail = "";
         setBusy(false);
         setStatus("");
         showLogin();
@@ -470,6 +535,15 @@ tabs.forEach((tab, i) => {
             tabs[next].focus();
         }
     });
+});
+
+/* ---------- refresh onboarding status when a client comes back ---------- */
+window.addEventListener("storage", (event) => {
+    if (event.key === SUBMISSIONS_KEY) refreshOnboardingState();
+});
+window.addEventListener("focus", refreshOnboardingState);
+document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) refreshOnboardingState();
 });
 
 /* ---------- restore signed-in client ---------- */
