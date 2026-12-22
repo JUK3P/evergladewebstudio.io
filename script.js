@@ -32,22 +32,43 @@ if (menuToggle && navLinks) {
 
     const navigationItems = document.querySelectorAll(".nav-links a");
 
+    function closeMobileNav() {
+
+        navLinks.classList.remove("active");
+
+        menuToggle.setAttribute("aria-expanded", "false");
+
+        menuToggle.setAttribute(
+            "aria-label",
+            "Open navigation menu"
+        );
+
+        menuToggle.textContent = "☰";
+
+    }
+
     navigationItems.forEach(function (link) {
 
-        link.addEventListener("click", function () {
+        link.addEventListener("click", closeMobileNav);
 
-            navLinks.classList.remove("active");
+    });
 
-            menuToggle.setAttribute("aria-expanded", "false");
+    document.addEventListener("keydown", function (event) {
 
-            menuToggle.setAttribute(
-                "aria-label",
-                "Open navigation menu"
-            );
+        if (event.key === "Escape" && navLinks.classList.contains("active")) {
+            closeMobileNav();
+            menuToggle.focus();
+        }
 
-            menuToggle.textContent = "☰";
+    });
 
-        });
+    document.addEventListener("click", function (event) {
+
+        if (!navLinks.classList.contains("active")) return;
+
+        if (!navLinks.contains(event.target) && !menuToggle.contains(event.target)) {
+            closeMobileNav();
+        }
 
     });
 
@@ -400,9 +421,19 @@ if (inquiryForm) {
             'button[type="submit"]'
         );
 
+        const formStatus = document.getElementById("form-status");
+
+        function setFormStatus(message, isError) {
+            if (!formStatus) return;
+            formStatus.textContent = message;
+            formStatus.classList.toggle("is-error", !!isError);
+        }
+
         const originalButtonText = submitButton
             ? submitButton.textContent
             : "";
+
+        setFormStatus("", false);
 
         if (submitButton) {
             submitButton.disabled = true;
@@ -421,11 +452,13 @@ if (inquiryForm) {
 
             if (response.ok) {
 
+                setFormStatus("Inquiry sent. Opening the thank-you page…", false);
+
                 window.location.href = "thank-you.html";
 
             } else {
 
-                alert("Something went wrong. Please try again.");
+                setFormStatus("Something went wrong. Please try again, or email julian.kepner@icloud.com.", true);
 
                 if (submitButton) {
                     submitButton.disabled = false;
@@ -436,9 +469,7 @@ if (inquiryForm) {
 
         } catch (error) {
 
-            alert(
-                "Unable to submit your inquiry. Please check your internet connection and try again."
-            );
+            setFormStatus("Unable to submit your inquiry. Check your internet connection and try again, or email julian.kepner@icloud.com.", true);
 
             if (submitButton) {
                 submitButton.disabled = false;
@@ -646,6 +677,12 @@ if (lightbox && lightboxImg) {
 
         if (event.key === "Escape") {
             closeLightbox();
+        }
+
+        if (event.key === "Tab") {
+            event.preventDefault();
+            if (lightboxClose) lightboxClose.focus();
+            return;
         }
 
         if (event.key === "Enter" || event.key === " ") {

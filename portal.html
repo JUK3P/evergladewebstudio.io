@@ -18,15 +18,17 @@
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <link rel="stylesheet" href="style.css?v=8">
-    <link rel="stylesheet" href="style-update.css?v=12">
+    <link rel="stylesheet" href="style-update.css?v=14">
     <style>.portal-demo-note[hidden] { display: none !important; }</style>
 </head>
 <body class="case-page portal-page">
 
+    <a class="skip-link" href="#main-content">Skip to main content</a>
+
     <header class="navbar case-nav">
 
         <a href="index.html" class="logo" aria-label="Everglade Web Studio home">
-            <img src="logo.png" alt="Everglade Web Studio">
+            <img src="logo.webp" width="800" height="330" alt="Everglade Web Studio">
         </a>
 
         <nav class="case-nav-links" aria-label="Portal navigation">
@@ -36,7 +38,7 @@
 
     </header>
 
-    <main class="portal-main">
+    <main class="portal-main" id="main-content">
 
         <div class="portal-demo-note" id="demo-note" role="note" hidden>
             <strong>Demo preview</strong>
@@ -174,7 +176,15 @@
             <!-- INVOICES -->
             <div class="portal-panel" id="panel-invoices" role="tabpanel" aria-labelledby="tab-invoices">
 
+                <div class="portal-filter" id="invoice-filter" role="group" aria-label="Filter invoices by status">
+                    <button type="button" class="portal-filter-btn is-active" data-filter="all" aria-pressed="true">All <span class="portal-filter-count" id="filter-count-all">0</span></button>
+                    <button type="button" class="portal-filter-btn" data-filter="open" aria-pressed="false">Open <span class="portal-filter-count" id="filter-count-open">0</span></button>
+                    <button type="button" class="portal-filter-btn" data-filter="paid" aria-pressed="false">Paid <span class="portal-filter-count" id="filter-count-paid">0</span></button>
+                </div>
+
                 <ul class="portal-invoices" id="invoice-list"></ul>
+
+                <p class="portal-empty" id="invoice-empty" hidden></p>
 
                 <p class="portal-panel-note" id="invoices-note"></p>
 
@@ -192,6 +202,8 @@
                         </div>
                         <span class="portal-chip is-progress" id="project-chip">In progress</span>
                     </div>
+
+                    <p class="portal-status-note" id="project-status-note" hidden></p>
 
                     <div class="portal-bar" id="project-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Project progress">
                         <span style="width: 0%"></span>
@@ -225,7 +237,7 @@
         <div class="footer-main">
 
             <a href="index.html" class="logo" aria-label="Everglade Web Studio home">
-                <img src="logo.png" alt="Everglade Web Studio">
+                <img src="logo.webp" width="800" height="330" loading="lazy" decoding="async" alt="Everglade Web Studio">
             </a>
 
             <div class="footer-center">
@@ -252,7 +264,7 @@
 
     </footer>
 
-    <script type="module" src="portal.js?v=4"></script>
+    <script type="module" src="portal.js?v=6"></script>
 
 </body>
 </html>

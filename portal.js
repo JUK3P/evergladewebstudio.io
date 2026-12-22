@@ -21,6 +21,54 @@ const STEP_TEXT = [
 ];
 const STEP_TITLES = ["Discover", "Design", "Develop", "Deliver"];
 
+/* Projects saved by the Everglade Project Tracker (keyed by client email). */
+const TRACKER_COLLECTION = "clientProjects";
+const TRACKER_STATUS = {
+    "not started": { label: "Not started", step: 1, done: false, pct: 0, tone: "is-progress" },
+    "in progress": { label: "In progress", step: 3, done: false, pct: 60, tone: "is-progress" },
+    "review": { label: "In review", step: 4, done: false, pct: 85, tone: "is-open" },
+    "completed": { label: "Completed", step: 4, done: true, pct: 100, tone: "is-paid" }
+};
+
+function trackerStatusInfo(status) {
+    const key = String(status || "").trim().toLowerCase();
+    return TRACKER_STATUS[key] || TRACKER_STATUS["in progress"];
+}
+
+function pickTrackerProject(data) {
+    const list = data && Array.isArray(data.projects)
+        ? data.projects.filter((p) => p && p.name)
+        : [];
+    if (!list.length) return null;
+    return list.find((p) => String(p.status || "").trim().toLowerCase() !== "completed") || list[0];
+}
+
+function formatDeadline(value) {
+    const raw = String(value || "").trim();
+    if (!raw) return "";
+    const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(raw);
+    const date = m ? new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3])) : new Date(raw);
+    if (isNaN(date.getTime())) return "";
+    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" });
+}
+
+function applyTrackerProject(client, tracked) {
+    const info = trackerStatusInfo(tracked.status);
+    const title = String(tracked.name || "").trim();
+    if (title) {
+        client.projectTitle = client.company ? client.company + " — " + title : title;
+        if (tracked.package) client.project = tracked.package + " website project";
+    }
+    const deadline = formatDeadline(tracked.deadline);
+    if (deadline) client.launch = deadline;
+    client.step = info.step;
+    client.done = info.done;
+    client.trackerStatus = info.label;
+    client.trackerTone = info.tone;
+    client.trackerPct = info.pct;
+    return client;
+}
+
 const DEMO = {
     demo: true,
     name: "Alex",
@@ -105,6 +153,16 @@ const demoEnter = $("demo-enter");
 const signOutBtn = $("sign-out");
 
 let mode = "login"; // "login" | "demo" | "client"
+let currentInvoiceFilter = "all"; // "all" | "open" | "paid"
+let currentBaseClientData = null;
+let trackerUnsub = null;
+
+function stopTrackerListener() {
+    if (trackerUnsub) {
+        try { trackerUnsub(); } catch (e) { /* ignore */ }
+        trackerUnsub = null;
+    }
+}
 let currentClientData = null;
 let currentUserEmail = "";
 
@@ -145,6 +203,32 @@ function defaultSteps(data) {
     });
 }
 
+function applyInvoiceFilter() {
+    const invList = $("invoice-list");
+    const empty = $("invoice-empty");
+    if (!invList) return;
+
+    const items = Array.from(invList.querySelectorAll(".portal-invoice"));
+    let visible = 0;
+
+    items.forEach((li) => {
+        const status = li.dataset.status || "open";
+        const show = currentInvoiceFilter === "all" || currentInvoiceFilter === status;
+        li.hidden = !show;
+        if (show) visible++;
+    });
+
+    if (empty) {
+        const noMatch = items.length > 0 && visible === 0;
+        empty.hidden = !noMatch;
+        if (noMatch) {
+            empty.textContent = currentInvoiceFilter === "open"
+                ? "No open invoices. You are all paid up."
+                : (currentInvoiceFilter === "paid" ? "No paid invoices yet." : "No invoices to show.");
+        }
+    }
+}
+
 function renderClient(data) {
     const demo = !!data.demo;
     const steps = Array.isArray(data.steps) && data.steps.length ? data.steps : defaultSteps(data);
@@ -175,8 +259,11 @@ function renderClient(data) {
     const openTotal = sum(openList);
     const paidTotal = sum(paidList);
     const done = !!data.done;
+    const hasTracker = !!data.trackerStatus;
     const activeStep = steps[Math.min(steps.length, Math.max(1, data.step || 1)) - 1] || steps[0];
-    const pct = done ? 100 : Math.min(100, Math.round(((data.step - 1) * 100) / steps.length) + 10);
+    const pct = hasTracker
+        ? Math.max(0, Math.min(100, Number(data.trackerPct) || 0))
+        : (done ? 100 : Math.min(100, Math.round(((data.step - 1) * 100) / steps.length) + 10));
     const websites = (data.websites || []).filter((w) => w && w.name);
 
     const setText = (id, text) => { const n = $(id); if (n) n.textContent = text; };
@@ -184,7 +271,7 @@ function renderClient(data) {
     setText("stat-open-note", openList.length + (openList.length === 1 ? " open invoice" : " open invoices"));
     setText("stat-paid-value", money(paidTotal));
     setText("stat-paid-note", paidList.length + (paidList.length === 1 ? " paid invoice" : " paid invoices"));
-    setText("stat-stage-value", done ? "Complete" : activeStep.title);
+    setText("stat-stage-value", hasTracker ? data.trackerStatus : (done ? "Complete" : activeStep.title));
     setText("stat-stage-note", done ? "project delivered" : "step " + data.step + " of " + steps.length + " · " + pct + "% done");
     setText("stat-sites-value", String(websites.length));
     setText("stat-sites-note", "ready to open");
@@ -208,10 +295,28 @@ function renderClient(data) {
             li.appendChild(el("span", "portal-invoice-date", inv.date || ""));
             li.appendChild(el("span", "portal-invoice-amount", money(inv.amount)));
             const paid = String(inv.status || "").toLowerCase() === "paid";
+            li.dataset.status = paid ? "paid" : "open";
             li.appendChild(el("span", "portal-chip " + (paid ? "is-paid" : "is-open"), paid ? "Paid" : "Open"));
             invList.appendChild(li);
         });
     }
+
+    /* invoice filter (All / Open / Paid) */
+    const filterBar = $("invoice-filter");
+    const filterButtons = filterBar ? Array.from(filterBar.querySelectorAll(".portal-filter-btn")) : [];
+    const openCount = invoices.filter((inv) => String(inv.status || "").toLowerCase() !== "paid").length;
+    const paidCount = invoices.filter((inv) => String(inv.status || "").toLowerCase() === "paid").length;
+    setText("filter-count-all", String(invoices.length));
+    setText("filter-count-open", String(openCount));
+    setText("filter-count-paid", String(paidCount));
+    if (filterBar) filterBar.hidden = invoices.length === 0;
+    filterButtons.forEach((btn) => {
+        const on = (btn.dataset.filter || "all") === currentInvoiceFilter;
+        btn.classList.toggle("is-active", on);
+        btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
+    applyInvoiceFilter();
+
     const invNote = $("invoices-note");
     if (invNote) {
         invNote.hidden = !demo && invoices.length > 0;
@@ -228,8 +333,15 @@ function renderClient(data) {
     setText("project-dates", dates.join(" · "));
     const chip = $("project-chip");
     if (chip) {
-        chip.textContent = done ? "Completed" : "In progress";
-        chip.className = "portal-chip " + (done ? "is-paid" : "is-progress");
+        chip.textContent = hasTracker ? data.trackerStatus : (done ? "Completed" : "In progress");
+        chip.className = "portal-chip " + (hasTracker ? (data.trackerTone || "is-progress") : (done ? "is-paid" : "is-progress"));
+    }
+    const trackerNote = $("project-status-note");
+    if (trackerNote) {
+        trackerNote.hidden = !hasTracker;
+        trackerNote.textContent = hasTracker
+            ? "Project status: " + data.trackerStatus + " · Synced from Project Tracker"
+            : "";
     }
     const bar = $("project-bar");
     if (bar) {
@@ -385,12 +497,16 @@ function normalizeClient(raw) {
             : (d.onboarding && typeof d.onboarding.receivedAt === "string" ? d.onboarding.receivedAt : ""),
         invoices: Array.isArray(d.invoices) ? d.invoices : [],
         websites: Array.isArray(d.websites) ? d.websites : [],
+        trackerStatus: "",
+        trackerTone: "",
+        trackerPct: null,
         steps: null
     };
 }
 
 async function enterClient(user) {
     setStatus("Loading your portal…");
+    stopTrackerListener();
     try {
         const fb = await loadFirebase();
         const ref = fb.dbMod.doc(fb.db, "clients", user.uid);
@@ -403,10 +519,45 @@ async function enterClient(user) {
             return;
         }
         currentUserEmail = user.email || "";
-        renderClient(normalizeClient(snap.data()));
+        currentInvoiceFilter = "all";
+        currentBaseClientData = normalizeClient(snap.data());
+
+        const emailKey = String(user.email || "").trim().toLowerCase();
+        let trackedData = null;
+
+        if (emailKey) {
+            try {
+                const projectRef = fb.dbMod.doc(fb.db, TRACKER_COLLECTION, emailKey);
+                const projectSnap = await fb.dbMod.getDoc(projectRef);
+                if (projectSnap.exists()) trackedData = projectSnap.data();
+            } catch (trackerErr) {
+                console.warn("Project Tracker data was not loaded:", trackerErr && trackerErr.code);
+            }
+        }
+
+        const initial = normalizeClient(currentBaseClientData);
+        const initialTracked = pickTrackerProject(trackedData);
+        renderClient(initialTracked ? applyTrackerProject(initial, initialTracked) : initial);
         setStatus("");
         showDashboard();
+
+        /* Live updates: when the Project Tracker saves a new status, show it at once. */
+        if (emailKey) {
+            trackerUnsub = fb.dbMod.onSnapshot(
+                fb.dbMod.doc(fb.db, TRACKER_COLLECTION, emailKey),
+                (projectSnap) => {
+                    if (mode !== "client" || !currentBaseClientData) return;
+                    const next = normalizeClient(currentBaseClientData);
+                    const tracked = pickTrackerProject(projectSnap.exists() ? projectSnap.data() : null);
+                    renderClient(tracked ? applyTrackerProject(next, tracked) : next);
+                },
+                (trackerErr) => {
+                    console.warn("Project Tracker live updates stopped:", trackerErr && trackerErr.code);
+                }
+            );
+        }
     } catch (err) {
+        stopTrackerListener();
         console.error("Portal load failed:", err);
         setStatus("Could not load your data right now. Check your internet connection and try again, or email " + HELPER_EMAIL + ".");
     }
@@ -481,8 +632,11 @@ if (forgot) {
 /* ---------- demo + sign out ---------- */
 if (demoEnter) {
     demoEnter.addEventListener("click", () => {
+        stopTrackerListener();
         mode = "demo";
+        currentInvoiceFilter = "all";
         currentUserEmail = "";
+        currentBaseClientData = null;
         setStatus("");
         renderClient(DEMO);
         showDashboard();
@@ -492,8 +646,11 @@ if (demoEnter) {
 if (signOutBtn) {
     signOutBtn.addEventListener("click", async () => {
         const wasMode = mode;
+        stopTrackerListener();
         mode = "login";
+        currentInvoiceFilter = "all";
         currentClientData = null;
+        currentBaseClientData = null;
         currentUserEmail = "";
         setBusy(false);
         setStatus("");
@@ -537,6 +694,22 @@ tabs.forEach((tab, i) => {
     });
 });
 
+/* ---------- invoice status filter ---------- */
+const invoiceFilterBar = $("invoice-filter");
+if (invoiceFilterBar) {
+    invoiceFilterBar.querySelectorAll(".portal-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            currentInvoiceFilter = btn.dataset.filter || "all";
+            invoiceFilterBar.querySelectorAll(".portal-filter-btn").forEach((b) => {
+                const on = b === btn;
+                b.classList.toggle("is-active", on);
+                b.setAttribute("aria-pressed", on ? "true" : "false");
+            });
+            applyInvoiceFilter();
+        });
+    });
+}
+
 /* ---------- refresh onboarding status when a client comes back ---------- */
 window.addEventListener("storage", (event) => {
     if (event.key === SUBMISSIONS_KEY) refreshOnboardingState();
@@ -555,7 +728,9 @@ document.addEventListener("visibilitychange", () => {
                 mode = "client";
                 enterClient(user);
             } else if (!user && mode === "client") {
+                stopTrackerListener();
                 mode = "login";
+                currentBaseClientData = null;
                 showLogin();
             }
         });

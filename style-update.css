@@ -2241,3 +2241,226 @@ body.lightbox-open {
         width: 130px;
     }
 }
+
+/* =====================================
+   2026-12: CONVERSION, ACCESSIBILITY & POLISH
+===================================== */
+
+/* SKIP LINK + KEYBOARD FOCUS */
+.skip-link {
+    position: absolute;
+    left: 12px;
+    top: -100px;
+    z-index: 1000;
+    padding: 12px 18px;
+    background: var(--gold);
+    color: #06120C;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 6px;
+    transition: top 0.2s ease;
+}
+
+.skip-link:focus {
+    top: 12px;
+}
+
+a:focus-visible,
+button:focus-visible,
+summary:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
+/* HERO OFFER NOTE */
+.hero-cta-note {
+    margin-top: 16px;
+    color: var(--gray);
+    font-size: 12.5px;
+    line-height: 1.6;
+    letter-spacing: 0.2px;
+}
+
+/* PRICING CLARITY */
+.pricing-best-for {
+    margin-top: 10px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.2px;
+}
+
+.pricing-help {
+    margin-top: 28px;
+    color: var(--gray);
+    font-size: 13px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.pricing-help a {
+    color: var(--gold-light);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.pricing-help a:hover {
+    color: var(--white);
+}
+
+/* EXAMPLE CARD ACTIONS */
+.example-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px 18px;
+}
+
+.example-case-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+}
+
+.example-case-link:hover,
+.example-case-link:focus-visible {
+    color: var(--gold-light);
+}
+
+/* INLINE FORM STATUS (REPLACES ALERTS) */
+.form-status {
+    margin-top: 4px;
+    color: #F3D58A;
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.form-status:empty {
+    display: none;
+}
+
+.form-status.is-error {
+    color: #FCA5A5;
+}
+
+/* TIDEWATER CASE STUDY ACCENT (MATCHES THE PREMIUM EXAMPLE) */
+.case-page.case-tidewater {
+    --case-accent: #F07A55;
+    --case-accent-light: #FFB199;
+    --case-accent-ink: #1C0D06;
+    --case-accent-soft: rgba(240, 122, 85, 0.12);
+    --case-accent-border: rgba(240, 122, 85, 0.5);
+}
+
+/* PORTAL INVOICE FILTER */
+.portal-filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 18px;
+}
+
+.portal-filter[hidden] {
+    display: none;
+}
+
+.portal-filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 8px 14px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    color: var(--gray);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    cursor: pointer;
+    transition: color 0.25s ease, border-color 0.25s ease, background 0.25s ease;
+}
+
+.portal-filter-btn:hover {
+    color: var(--white);
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+.portal-filter-btn.is-active {
+    background: rgba(16, 185, 129, 0.14);
+    border-color: var(--gold);
+    color: var(--gold-light);
+}
+
+.portal-filter-btn:focus-visible {
+    outline: 2px solid var(--gold-light);
+    outline-offset: 2px;
+}
+
+.portal-filter-count {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 5px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.08);
+    font-size: 11px;
+}
+
+.portal-filter-btn.is-active .portal-filter-count {
+    background: rgba(16, 185, 129, 0.25);
+}
+
+.portal-invoice[hidden] {
+    display: none;
+}
+
+.portal-empty {
+    margin: 6px 0 0;
+    padding: 22px 18px;
+    background: #060B08;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--gray);
+    font-size: 13px;
+    text-align: center;
+}
+
+.portal-empty[hidden] {
+    display: none;
+}
+
+@media (max-width: 650px) {
+    .hero-cta-note {
+        font-size: 12px;
+    }
+
+    .pricing-help {
+        text-align: left;
+    }
+}
+
+/* PROJECT TRACKER STATUS IN PORTAL */
+.portal-status-note {
+    margin: 10px 0 0;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+}
+
+.portal-status-note[hidden] {
+    display: none;
+}
