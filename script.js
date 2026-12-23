@@ -986,6 +986,81 @@ if (lightbox && lightboxImg) {
 
 
 // =====================================
+// CLIENT TESTIMONIALS
+// =====================================
+
+// Add real client quotes here. Each quote has three fields:
+//   quote    - the client's words (1-3 sentences)
+//   name     - first name and last initial, e.g. "Maya R."
+//   business - business name and type, e.g. "Fern & Fox, flower shop"
+//
+// Ask each client for permission before you publish a quote.
+// Leave the list empty to keep the section hidden.
+//
+// Example entry:
+// { quote: "My new site brought in more orders in the first week.", name: "Maya R.", business: "Fern & Fox, flower shop" },
+const TESTIMONIALS = [];
+
+function renderTestimonials() {
+    const section = document.getElementById("testimonials");
+    const grid = document.getElementById("testimonials-grid");
+    if (!section || !grid) return;
+
+    const footerLink = document.getElementById("footer-testimonials");
+
+    const items = TESTIMONIALS.filter(function (item) {
+        return item &&
+            typeof item.quote === "string" && item.quote.trim() !== "" &&
+            typeof item.name === "string" && item.name.trim() !== "" &&
+            typeof item.business === "string" && item.business.trim() !== "";
+    });
+
+    if (items.length === 0) {
+        section.hidden = true;
+        if (footerLink) footerLink.hidden = true;
+        return;
+    }
+
+    grid.innerHTML = "";
+
+    items.forEach(function (item) {
+        const card = document.createElement("article");
+        card.className = "testimonial-card";
+
+        const mark = document.createElement("span");
+        mark.className = "testimonial-mark";
+        mark.setAttribute("aria-hidden", "true");
+        mark.textContent = "\u201C";
+
+        const quote = document.createElement("blockquote");
+        quote.className = "testimonial-quote";
+        quote.textContent = "\u201C" + item.quote.trim() + "\u201D";
+
+        const author = document.createElement("footer");
+        author.className = "testimonial-author";
+
+        const name = document.createElement("strong");
+        name.textContent = item.name.trim();
+
+        const business = document.createElement("span");
+        business.textContent = item.business.trim();
+
+        author.appendChild(name);
+        author.appendChild(business);
+        card.appendChild(mark);
+        card.appendChild(quote);
+        card.appendChild(author);
+        grid.appendChild(card);
+    });
+
+    section.hidden = false;
+    if (footerLink) footerLink.hidden = false;
+}
+
+renderTestimonials();
+
+
+// =====================================
 // MOBILE CALL TO ACTION
 // =====================================
 
