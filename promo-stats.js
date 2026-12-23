@@ -1,4 +1,4 @@
-/* Promo stats page — owner sign-in and Firestore counter read.
+/* Website stats page — owner sign-in and Firestore counter read.
    Uses the Firebase REST API directly, so the page stays small. */
 
 (function () {

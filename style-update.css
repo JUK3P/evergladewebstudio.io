@@ -2786,7 +2786,7 @@ textarea:focus-visible {
 }
 
 /* =====================================
-   PROMO STATS PAGE (OWNER ONLY)
+   WEBSITE STATS PAGE (OWNER ONLY)
 ===================================== */
 
 .stats-view[hidden] {
@@ -2884,5 +2884,90 @@ textarea:focus-visible {
 @media (max-width: 800px) {
     .stats-grid {
         grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================
+   WEBSITE STATS — CONTROL CENTER BACK BUTTON
+===================================== */
+
+.case-nav-links a.back-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 6px 16px 6px 6px;
+    color: var(--white);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    line-height: 1.2;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 1px solid transparent;
+    border-radius: 100px;
+    background:
+        linear-gradient(rgba(13, 20, 16, 0.92), rgba(13, 20, 16, 0.92)) padding-box,
+        linear-gradient(130deg, rgba(52, 211, 153, 0.8), rgba(16, 185, 129, 0.28) 55%, rgba(6, 95, 70, 0.72)) border-box;
+    box-shadow:
+        0 10px 26px -16px rgba(16, 185, 129, 0.9),
+        inset 0 1px 0 rgba(167, 243, 208, 0.08);
+    transition: background 0.3s ease, box-shadow 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.case-nav-links a.back-link span[aria-hidden="true"] {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    color: #04130C;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1;
+    background: linear-gradient(130deg, var(--gold-light), var(--gold));
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.45);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.case-nav-links a.back-link:hover,
+.case-nav-links a.back-link:focus-visible {
+    color: #ECFDF5;
+    background:
+        linear-gradient(rgba(13, 20, 16, 0.94), rgba(13, 20, 16, 0.94)) padding-box,
+        linear-gradient(130deg, var(--gold-light), var(--gold) 55%, var(--gold-light)) border-box;
+    box-shadow:
+        0 14px 30px -14px rgba(52, 211, 153, 0.95),
+        inset 0 1px 0 rgba(209, 250, 229, 0.16);
+    transform: translateY(-1px);
+    outline: none;
+}
+
+.case-nav-links a.back-link:hover span[aria-hidden="true"],
+.case-nav-links a.back-link:focus-visible span[aria-hidden="true"] {
+    transform: translateX(-3px);
+    box-shadow: 0 0 18px rgba(52, 211, 153, 0.75);
+}
+
+.case-nav-links a.back-link:active {
+    transform: translateY(0);
+}
+
+@media (max-width: 650px) {
+    .case-nav-links a.back-website-link {
+        display: none;
+    }
+
+    .case-nav-links a.back-link {
+        gap: 8px;
+        padding: 5px 13px 5px 5px;
+        font-size: 9.5px;
+        letter-spacing: 0.7px;
+    }
+
+    .case-nav-links a.back-link span[aria-hidden="true"] {
+        width: 22px;
+        height: 22px;
+        font-size: 12px;
     }
 }
