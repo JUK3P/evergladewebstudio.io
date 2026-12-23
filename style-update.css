@@ -1186,6 +1186,23 @@ body.lightbox-open {
     line-height: 1.5;
 }
 
+.case-result {
+    max-width: 760px;
+    margin-top: 24px;
+    padding: 14px 18px;
+    background: var(--case-accent-soft);
+    border-left: 3px solid var(--case-accent);
+    border-radius: 0 10px 10px 0;
+    color: var(--white);
+    font-size: 14px;
+    line-height: 1.65;
+}
+
+.case-result strong {
+    color: var(--case-accent-light);
+    font-weight: 700;
+}
+
 .case-section {
     padding-top: 56px;
 }
