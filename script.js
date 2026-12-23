@@ -613,7 +613,7 @@ function updateEstimate() {
             ? "Package: " + (selectedPackageNameValue || "None") +
               " ($" + selectedPackagePriceValue + "); Add-ons: " +
               (addonParts.length ? addonParts.join(", ") : "None") +
-              " ($" + addonTotal + "); Offer discount: " +
+              "; Add-ons total: $" + addonTotal + "; Offer discount: " +
               (packageDiscount > 0
                   ? "-$" + packageDiscount + " (code " + promoCodeValue + ")"
                   : "None") +
