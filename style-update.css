@@ -1298,6 +1298,27 @@ body.lightbox-open {
     width: 29%;
 }
 
+/* Tall or short screenshots on the Touchline case page sit centered. Their
+   width keeps each image height close to its row partner, so rows leave no blank space. */
+.case-shots .case-shot-narrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.case-shots .case-shot-shop img {
+    width: 63.1%;
+}
+
+.case-shots .case-shot-cart img {
+    width: 35.75%;
+}
+
+.case-shots .case-shot-categories img {
+    width: 56.3%;
+}
+
 .case-next {
     margin-top: 56px;
     padding: 34px 30px;
@@ -1359,6 +1380,10 @@ body.lightbox-open {
 
     .case-shots .case-shot-phone img {
         width: 46%;
+    }
+
+    .case-shots .case-shot-narrow img {
+        width: 72%;
     }
 
     .case-next {
