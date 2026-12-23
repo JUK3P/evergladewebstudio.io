@@ -151,10 +151,12 @@ if ("IntersectionObserver" in window) {
 
 // Change this block to start or stop the offer.
 // The page text, card prices and form estimate update from these values.
+// Keep the code off the page: customers get it from the Instagram post.
 const PACKAGE_OFFER = {
     active: true,
     amount: 25,
-    code: "SAVE25",
+    packages: ["Starter", "Professional", "Premium"],
+    code: "EVERGLADE25",
     limitText: "Limited to the next 2 booked projects"
 };
 
@@ -165,8 +167,13 @@ function formatOfferAmount() {
     return "$" + PACKAGE_OFFER.amount;
 }
 
-function getPackageDiscount(price) {
-    if (!PACKAGE_OFFER.active || !(price > 0)) return 0;
+function packageGetsOffer(packageName) {
+    return PACKAGE_OFFER.packages.indexOf(packageName) !== -1;
+}
+
+function getPackageDiscount(price, packageName) {
+    if (!PACKAGE_OFFER.active || !promoCodeValid) return 0;
+    if (!(price > 0) || !packageGetsOffer(packageName)) return 0;
     return Math.min(PACKAGE_OFFER.amount, price);
 }
 
@@ -176,10 +183,6 @@ function applyOfferToPage() {
 
     document.querySelectorAll('[data-offer="amount"]').forEach(function (el) {
         el.textContent = amountText;
-    });
-
-    document.querySelectorAll('[data-offer="code"]').forEach(function (el) {
-        el.textContent = PACKAGE_OFFER.code;
     });
 
     document.querySelectorAll('[data-offer="limit"]').forEach(function (el) {
@@ -195,13 +198,17 @@ function applyOfferToPage() {
     document.querySelectorAll(".pricing-card").forEach(function (card) {
         const button = card.querySelector(".package-select");
         const priceHeading = card.querySelector("h3");
-        if (!button || !priceHeading || priceHeading.dataset.offerApplied) return;
+        const offerLine = card.querySelector(".pricing-offer");
+        if (!button || !priceHeading) return;
+
+        const eligible = packageGetsOffer(button.dataset.package);
+        if (offerLine) offerLine.hidden = !eligible;
+        if (!eligible || priceHeading.dataset.offerApplied) return;
 
         const original = parseFloat(String(button.dataset.price).replace(/[^0-9.]/g, "")) || 0;
-        const discount = getPackageDiscount(original);
-        if (!discount) return;
+        if (!(original > 0)) return;
 
-        const sale = original - discount;
+        const sale = Math.max(0, original - PACKAGE_OFFER.amount);
 
         priceHeading.dataset.offerApplied = "true";
         priceHeading.innerHTML = "";
@@ -236,22 +243,19 @@ function applyPromoCode() {
         promoCodeValue = "";
         promoCodeValid = false;
         message.textContent = PACKAGE_OFFER.active
-            ? "The limited offer applies automatically to any package."
+            ? "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package."
             : "";
-        message.classList.remove("is-error");
-        message.classList.toggle("is-success", PACKAGE_OFFER.active);
+        message.classList.remove("is-error", "is-success");
     } else if (PACKAGE_OFFER.active && entered === PACKAGE_OFFER.code.toUpperCase()) {
         promoCodeValue = entered;
         promoCodeValid = true;
-        message.textContent = "Code " + entered + " applied — " + formatOfferAmount() + " off your package.";
+        message.textContent = "Code accepted — " + formatOfferAmount() + " off your package.";
         message.classList.add("is-success");
         message.classList.remove("is-error");
     } else {
         promoCodeValue = entered;
         promoCodeValid = false;
-        message.textContent = PACKAGE_OFFER.active
-            ? "That code is not valid. The limited offer still applies automatically."
-            : "That code is not valid.";
+        message.textContent = "That code is not valid.";
         message.classList.add("is-error");
         message.classList.remove("is-success");
     }
@@ -262,6 +266,13 @@ function applyPromoCode() {
 }
 
 applyOfferToPage();
+
+(function showInitialPromoMessage() {
+    const message = document.getElementById("promo-message");
+    if (message && PACKAGE_OFFER.active) {
+        message.textContent = "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package.";
+    }
+})();
 
 (function initPromoCodeField() {
 
@@ -349,17 +360,6 @@ document.addEventListener("click", function (event) {
     }
 
     selectedPackageName.textContent = packageName;
-
-    const packageNumber = parseFloat(
-        String(packagePrice).replace(/[^0-9.]/g, "")
-    ) || 0;
-    const packageDiscount = getPackageDiscount(packageNumber);
-
-    selectedPackagePrice.textContent = packageDiscount
-        ? "Starting price: " + packagePrice +
-          " · Offer price: $" + (packageNumber - packageDiscount) +
-          " (save $" + packageDiscount + ")"
-        : "Starting price: " + packagePrice;
 
     selectedPackageInput.value = packageName;
 
@@ -522,6 +522,33 @@ function updateSelectedAddons() {
 // LIVE PRICE ESTIMATE
 // =====================================
 
+function updateSelectedPackagePriceText() {
+
+    const selectedPackagePrice = document.getElementById("selected-package-price");
+    if (!selectedPackagePrice) return;
+
+    if (!selectedPackageNameValue || !selectedPackagePriceValue) {
+        selectedPackagePrice.textContent = "You can also submit a custom project inquiry.";
+        return;
+    }
+
+    const priceText = "$" + selectedPackagePriceValue;
+    const packageDiscount = getPackageDiscount(selectedPackagePriceValue, selectedPackageNameValue);
+
+    if (packageDiscount > 0) {
+        selectedPackagePrice.textContent =
+            "Starting price: " + priceText + " · Offer price $" +
+            (selectedPackagePriceValue - packageDiscount) + " (code applied)";
+    } else if (PACKAGE_OFFER.active && packageGetsOffer(selectedPackageNameValue)) {
+        selectedPackagePrice.textContent =
+            "Starting price: " + priceText + " · Offer price $" +
+            Math.max(0, selectedPackagePriceValue - PACKAGE_OFFER.amount) +
+            " with our Instagram code";
+    } else {
+        selectedPackagePrice.textContent = "Starting price: " + priceText;
+    }
+}
+
 function updateEstimate() {
 
     const packageEl = document.getElementById("estimate-package");
@@ -539,7 +566,7 @@ function updateEstimate() {
         addonParts.push(name + " × " + addon.quantity + " ($" + (addon.price * addon.quantity) + ")");
     });
 
-    const packageDiscount = getPackageDiscount(selectedPackagePriceValue);
+    const packageDiscount = getPackageDiscount(selectedPackagePriceValue, selectedPackageNameValue);
     const total = Math.max(0, selectedPackagePriceValue + addonTotal - packageDiscount);
     const previousTotal = totalEl.dataset.value ? Number(totalEl.dataset.value) : 0;
 
@@ -548,6 +575,8 @@ function updateEstimate() {
         : "None selected";
 
     addonsEl.textContent = "$" + addonTotal;
+
+    updateSelectedPackagePriceText();
 
     const discountRow = document.getElementById("estimate-discount-row");
     const discountEl = document.getElementById("estimate-discount");
@@ -558,16 +587,15 @@ function updateEstimate() {
         discountRow.hidden = packageDiscount <= 0;
         discountEl.textContent = "−$" + packageDiscount;
         if (discountLabel) {
-            discountLabel.textContent = promoCodeValid
+            discountLabel.textContent = packageDiscount > 0
                 ? "Offer discount (" + promoCodeValue + ")"
-                : "Offer discount (limited offer)";
+                : "Offer discount";
         }
     }
 
     if (offerDiscountInput) {
         offerDiscountInput.value = packageDiscount > 0
-            ? "$" + packageDiscount + " off any package" +
-              (promoCodeValid ? " (code " + promoCodeValue + ")" : " (limited offer)")
+            ? "$" + packageDiscount + " off " + selectedPackageNameValue + " (code " + promoCodeValue + ")"
             : "None";
     }
 
@@ -587,7 +615,7 @@ function updateEstimate() {
               (addonParts.length ? addonParts.join(", ") : "None") +
               " ($" + addonTotal + "); Offer discount: " +
               (packageDiscount > 0
-                  ? "-$" + packageDiscount + (promoCodeValid ? " (code " + promoCodeValue + ")" : " (limited offer)")
+                  ? "-$" + packageDiscount + " (code " + promoCodeValue + ")"
                   : "None") +
               "; Estimated total: $" + total
             : "Not calculated";
