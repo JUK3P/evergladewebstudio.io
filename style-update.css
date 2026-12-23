@@ -1285,6 +1285,19 @@ body.lightbox-open {
     color: var(--case-accent-light);
 }
 
+/* Narrow phone screenshots sit centered. Their width keeps the image height
+   close to the wide screenshots in the same row, so the row leaves no blank space. */
+.case-shots .case-shot-phone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+}
+
+.case-shots .case-shot-phone img {
+    width: 29%;
+}
+
 .case-next {
     margin-top: 56px;
     padding: 34px 30px;
@@ -1342,6 +1355,10 @@ body.lightbox-open {
 
     .case-shots {
         grid-template-columns: 1fr;
+    }
+
+    .case-shots .case-shot-phone img {
+        width: 46%;
     }
 
     .case-next {
