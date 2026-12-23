@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /promo-stats.html
 
 Sitemap: https://juk3p.github.io/evergladewebstudio.io/sitemap.xml

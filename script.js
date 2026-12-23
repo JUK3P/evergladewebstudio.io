@@ -146,6 +146,70 @@ if ("IntersectionObserver" in window) {
 
 
 // =====================================
+// PROMO CAMPAIGN TRACKING (Firestore counters)
+// =====================================
+
+// Counts site visits, valid promo code uses and sent inquiries.
+// The numbers live in Firestore at promoStats/everglade25. Public visitors
+// can only add 1 to a counter. Only the owner can read the totals
+// (on promo-stats.html). Each event is counted once per browser tab session.
+const PROMO_TRACKING = {
+    projectId: "everglade-client-portal",
+    apiKey: "AIzaSyAfgVjED5cDZFttjZXzgC5d6-c_BtaqnKI",
+    campaignId: "everglade25"
+};
+
+function trackPromoEvent(field) {
+    if (!PROMO_TRACKING.projectId || !PROMO_TRACKING.apiKey || !PROMO_TRACKING.campaignId) return;
+    if (["visits", "codeApplies", "inquiries"].indexOf(field) === -1) return;
+
+    const storageKey = "ewsPromoTracked:" + field;
+
+    try {
+        if (window.sessionStorage.getItem(storageKey) === "1") return;
+        window.sessionStorage.setItem(storageKey, "1");
+    } catch (error) {
+        // Private browsing may block sessionStorage. Send the count anyway.
+    }
+
+    const project = PROMO_TRACKING.projectId;
+    const documentPath = "projects/" + project +
+        "/databases/(default)/documents/promoStats/" +
+        encodeURIComponent(PROMO_TRACKING.campaignId);
+    const url = "https://firestore.googleapis.com/v1/projects/" + project +
+        "/databases/(default)/documents:commit?key=" +
+        encodeURIComponent(PROMO_TRACKING.apiKey);
+
+    const payload = {
+        writes: [{
+            transform: {
+                document: documentPath,
+                fieldTransforms: [
+                    { fieldPath: field, increment: { integerValue: "1" } },
+                    { fieldPath: "updatedAt", setToServerValue: "REQUEST_TIME" }
+                ]
+            }
+        }]
+    };
+
+    try {
+        fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload),
+            keepalive: true
+        }).catch(function () {
+            // Tracking must never break the page.
+        });
+    } catch (error) {
+        // Ignore tracking errors.
+    }
+}
+
+trackPromoEvent("visits");
+
+
+// =====================================
 // LIMITED PACKAGE OFFER
 // =====================================
 
@@ -252,6 +316,7 @@ function applyPromoCode() {
         message.textContent = "Code accepted — " + formatOfferAmount() + " off your package.";
         message.classList.add("is-success");
         message.classList.remove("is-error");
+        trackPromoEvent("codeApplies");
     } else {
         promoCodeValue = entered;
         promoCodeValid = false;
@@ -669,6 +734,8 @@ if (inquiryForm) {
             });
 
             if (response.ok) {
+
+                trackPromoEvent("inquiries");
 
                 setFormStatus("Inquiry sent. Opening the thank-you page…", false);
 
