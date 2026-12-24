@@ -226,17 +226,24 @@ const PACKAGE_OFFER = {
 };
 
 // Every valid promo code. Each valid code counts in the same "codeApplies" total.
+// type "amount" takes a fixed number of dollars off. type "percent" takes a percent off.
 const PROMO_CODES = [
-    { code: "EVERGLADE25", discount: PACKAGE_OFFER.amount },
-    { code: "FRIENDDISCOUNT50", discount: 50 }
+    { code: "EVERGLADE25", type: "amount", value: PACKAGE_OFFER.amount },
+    { code: "FRIENDDISCOUNT50", type: "percent", value: 50 }
 ];
 
 let promoCodeValue = "";
 let promoCodeValid = false;
-let promoCodeDiscount = 0;
+let promoCodeDeal = null;
 
 function formatOfferAmount() {
     return "$" + PACKAGE_OFFER.amount;
+}
+
+function formatMoney(value) {
+    const n = Math.round((Number(value) || 0) * 100) / 100;
+    const whole = Math.abs(n - Math.round(n)) < 0.005;
+    return "$" + (whole ? String(Math.round(n)) : n.toFixed(2));
 }
 
 function packageGetsOffer(packageName) {
@@ -252,10 +259,20 @@ function findPromoCode(entered) {
     return null;
 }
 
+function promoDealText(deal) {
+    if (!deal) return "";
+    if (deal.type === "percent") return deal.value + "% off your package";
+    return "$" + deal.value + " off your package";
+}
+
 function getPackageDiscount(price, packageName) {
-    if (!PACKAGE_OFFER.active || !promoCodeValid || !(promoCodeDiscount > 0)) return 0;
+    if (!PACKAGE_OFFER.active || !promoCodeValid || !promoCodeDeal) return 0;
     if (!(price > 0) || !packageGetsOffer(packageName)) return 0;
-    return Math.min(promoCodeDiscount, price);
+    let discount = 0;
+    if (promoCodeDeal.type === "percent") discount = price * (promoCodeDeal.value / 100);
+    else discount = promoCodeDeal.value;
+    discount = Math.round(discount * 100) / 100;
+    return Math.min(discount, price);
 }
 
 function applyOfferToPage() {
@@ -324,7 +341,7 @@ function applyPromoCode() {
     if (!entered) {
         promoCodeValue = "";
         promoCodeValid = false;
-        promoCodeDiscount = 0;
+        promoCodeDeal = null;
         message.textContent = PACKAGE_OFFER.active
             ? "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package."
             : "";
@@ -332,15 +349,15 @@ function applyPromoCode() {
     } else if (PACKAGE_OFFER.active && match) {
         promoCodeValue = entered;
         promoCodeValid = true;
-        promoCodeDiscount = match.discount;
-        message.textContent = "Code accepted — $" + match.discount + " off your package.";
+        promoCodeDeal = { type: match.type, value: match.value };
+        message.textContent = "Code accepted — " + promoDealText(match) + ".";
         message.classList.add("is-success");
         message.classList.remove("is-error");
         trackPromoEvent("codeApplies");
     } else {
         promoCodeValue = entered;
         promoCodeValid = false;
-        promoCodeDiscount = 0;
+        promoCodeDeal = null;
         message.textContent = "That code is not valid.";
         message.classList.add("is-error");
         message.classList.remove("is-success");
@@ -383,7 +400,7 @@ applyOfferToPage();
         if (promoCodeValue && current !== promoCodeValue) {
             promoCodeValue = "";
             promoCodeValid = false;
-            promoCodeDiscount = 0;
+            promoCodeDeal = null;
             const message = document.getElementById("promo-message");
             if (message) {
                 message.textContent = "";
@@ -619,17 +636,17 @@ function updateSelectedPackagePriceText() {
         return;
     }
 
-    const priceText = "$" + selectedPackagePriceValue;
+    const priceText = formatMoney(selectedPackagePriceValue);
     const packageDiscount = getPackageDiscount(selectedPackagePriceValue, selectedPackageNameValue);
 
     if (packageDiscount > 0) {
         selectedPackagePrice.textContent =
-            "Starting price: " + priceText + " · Offer price $" +
-            (selectedPackagePriceValue - packageDiscount) + " (code applied)";
+            "Starting price: " + priceText + " · Offer price " +
+            formatMoney(selectedPackagePriceValue - packageDiscount) + " (code applied)";
     } else if (PACKAGE_OFFER.active && packageGetsOffer(selectedPackageNameValue)) {
         selectedPackagePrice.textContent =
-            "Starting price: " + priceText + " · Offer price $" +
-            Math.max(0, selectedPackagePriceValue - PACKAGE_OFFER.amount) +
+            "Starting price: " + priceText + " · Offer price " +
+            formatMoney(Math.max(0, selectedPackagePriceValue - PACKAGE_OFFER.amount)) +
             " with our Instagram code";
     } else {
         selectedPackagePrice.textContent = "Starting price: " + priceText;
@@ -658,10 +675,10 @@ function updateEstimate() {
     const previousTotal = totalEl.dataset.value ? Number(totalEl.dataset.value) : 0;
 
     packageEl.textContent = selectedPackagePriceValue
-        ? selectedPackageNameValue + " — $" + selectedPackagePriceValue
+        ? selectedPackageNameValue + " — " + formatMoney(selectedPackagePriceValue)
         : "None selected";
 
-    addonsEl.textContent = "$" + addonTotal;
+    addonsEl.textContent = formatMoney(addonTotal);
 
     updateSelectedPackagePriceText();
 
@@ -672,7 +689,7 @@ function updateEstimate() {
 
     if (discountRow && discountEl) {
         discountRow.hidden = packageDiscount <= 0;
-        discountEl.textContent = "−$" + packageDiscount;
+        discountEl.textContent = "−" + formatMoney(packageDiscount);
         if (discountLabel) {
             discountLabel.textContent = packageDiscount > 0
                 ? "Offer discount (" + promoCodeValue + ")"
@@ -682,11 +699,11 @@ function updateEstimate() {
 
     if (offerDiscountInput) {
         offerDiscountInput.value = packageDiscount > 0
-            ? "$" + packageDiscount + " off " + selectedPackageNameValue + " (code " + promoCodeValue + ")"
+            ? formatMoney(packageDiscount) + " off " + selectedPackageNameValue + " (code " + promoCodeValue + ")"
             : "None";
     }
 
-    totalEl.textContent = "$" + total;
+    totalEl.textContent = formatMoney(total);
     totalEl.dataset.value = String(total);
 
     if (total > 0 && total !== previousTotal) {
@@ -700,11 +717,11 @@ function updateEstimate() {
             ? "Package: " + (selectedPackageNameValue || "None") +
               " ($" + selectedPackagePriceValue + "); Add-ons: " +
               (addonParts.length ? addonParts.join(", ") : "None") +
-              "; Add-ons total: $" + addonTotal + "; Offer discount: " +
+              "; Add-ons total: " + formatMoney(addonTotal) + "; Offer discount: " +
               (packageDiscount > 0
-                  ? "-$" + packageDiscount + " (code " + promoCodeValue + ")"
+                  ? "-" + formatMoney(packageDiscount) + " (code " + promoCodeValue + ")"
                   : "None") +
-              "; Estimated total: $" + total
+              "; Estimated total: " + formatMoney(total)
             : "Not calculated";
     }
 
