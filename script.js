@@ -225,16 +225,15 @@ const PACKAGE_OFFER = {
     limitText: "Limited to the next 2 booked projects"
 };
 
-// Every valid promo code. Each valid code counts in the same "codeApplies" total.
+// Every valid promo code. A visitor can add more than one code to an inquiry.
+// Each valid code counts in the same "codeApplies" total.
 // type "amount" takes a fixed number of dollars off. type "percent" takes a percent off.
 const PROMO_CODES = [
     { code: "EVERGLADE25", type: "amount", value: PACKAGE_OFFER.amount },
     { code: "FRIENDDISCOUNT50", type: "percent", value: 50 }
 ];
 
-let promoCodeValue = "";
-let promoCodeValid = false;
-let promoCodeDeal = null;
+let appliedPromoCodes = [];
 
 function formatOfferAmount() {
     return "$" + PACKAGE_OFFER.amount;
@@ -265,13 +264,31 @@ function promoDealText(deal) {
     return "$" + deal.value + " off your package";
 }
 
+function promoCodesText() {
+    return appliedPromoCodes.map(function (deal) { return deal.code; }).join(" + ");
+}
+
+function promoCodesSentence() {
+    if (appliedPromoCodes.length === 1) return "(code " + appliedPromoCodes[0].code + ")";
+    return "(codes " + promoCodesText() + ")";
+}
+
+function promoHelpText() {
+    if (!PACKAGE_OFFER.active) return "";
+    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package. You can add more than one code.";
+}
+
 function getPackageDiscount(price, packageName) {
-    if (!PACKAGE_OFFER.active || !promoCodeValid || !promoCodeDeal) return 0;
+    if (!PACKAGE_OFFER.active || !appliedPromoCodes.length) return 0;
     if (!(price > 0) || !packageGetsOffer(packageName)) return 0;
-    let discount = 0;
-    if (promoCodeDeal.type === "percent") discount = price * (promoCodeDeal.value / 100);
-    else discount = promoCodeDeal.value;
-    discount = Math.round(discount * 100) / 100;
+    let percent = 0;
+    let amount = 0;
+    appliedPromoCodes.forEach(function (deal) {
+        if (deal.type === "percent") percent += deal.value;
+        else amount += deal.value;
+    });
+    percent = Math.min(percent, 100);
+    const discount = Math.round((price * (percent / 100) + amount) * 100) / 100;
     return Math.min(discount, price);
 }
 
@@ -329,6 +346,34 @@ function applyOfferToPage() {
     });
 }
 
+function renderAppliedPromoCodes() {
+    const box = document.getElementById("promo-applied");
+    if (box) {
+        box.textContent = "";
+        box.hidden = appliedPromoCodes.length === 0;
+        appliedPromoCodes.forEach(function (deal) {
+            const chip = document.createElement("span");
+            chip.className = "promo-chip";
+
+            const label = document.createElement("span");
+            label.textContent = deal.code + " — " + promoDealText(deal);
+
+            const remove = document.createElement("button");
+            remove.type = "button";
+            remove.className = "promo-chip-remove";
+            remove.setAttribute("data-remove-code", deal.code);
+            remove.setAttribute("aria-label", "Remove code " + deal.code);
+            remove.textContent = "×";
+
+            chip.append(label, remove);
+            box.appendChild(chip);
+        });
+    }
+
+    const hidden = document.getElementById("promo-codes-input");
+    if (hidden) hidden.value = promoCodesText();
+}
+
 function applyPromoCode() {
 
     const input = document.getElementById("promo-code");
@@ -339,25 +384,28 @@ function applyPromoCode() {
     const match = findPromoCode(entered);
 
     if (!entered) {
-        promoCodeValue = "";
-        promoCodeValid = false;
-        promoCodeDeal = null;
-        message.textContent = PACKAGE_OFFER.active
-            ? "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package."
-            : "";
+        message.textContent = appliedPromoCodes.length
+            ? "Enter another promo code to add it."
+            : promoHelpText();
         message.classList.remove("is-error", "is-success");
     } else if (PACKAGE_OFFER.active && match) {
-        promoCodeValue = entered;
-        promoCodeValid = true;
-        promoCodeDeal = { type: match.type, value: match.value };
-        message.textContent = "Code accepted — " + promoDealText(match) + ".";
-        message.classList.add("is-success");
-        message.classList.remove("is-error");
-        trackPromoEvent("codeApplies");
+        const already = appliedPromoCodes.some(function (deal) {
+            return deal.code === match.code;
+        });
+        if (already) {
+            message.textContent = "Code " + match.code + " is already added.";
+            message.classList.add("is-error");
+            message.classList.remove("is-success");
+        } else {
+            appliedPromoCodes.push({ code: match.code, type: match.type, value: match.value });
+            input.value = "";
+            renderAppliedPromoCodes();
+            message.textContent = "Code accepted — " + promoDealText(match) + ".";
+            message.classList.add("is-success");
+            message.classList.remove("is-error");
+            trackPromoEvent("codeApplies");
+        }
     } else {
-        promoCodeValue = entered;
-        promoCodeValid = false;
-        promoCodeDeal = null;
         message.textContent = "That code is not valid.";
         message.classList.add("is-error");
         message.classList.remove("is-success");
@@ -373,7 +421,7 @@ applyOfferToPage();
 (function showInitialPromoMessage() {
     const message = document.getElementById("promo-message");
     if (message && PACKAGE_OFFER.active) {
-        message.textContent = "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package.";
+        message.textContent = promoHelpText();
     }
 })();
 
@@ -395,22 +443,37 @@ applyOfferToPage();
     });
 
     input.addEventListener("input", function () {
-        const current = input.value.trim().toUpperCase();
-
-        if (promoCodeValue && current !== promoCodeValue) {
-            promoCodeValue = "";
-            promoCodeValid = false;
-            promoCodeDeal = null;
-            const message = document.getElementById("promo-message");
-            if (message) {
-                message.textContent = "";
-                message.classList.remove("is-success", "is-error");
-            }
-            if (typeof updateEstimate === "function") updateEstimate();
-        } else if (!current) {
+        const message = document.getElementById("promo-message");
+        if (message && message.classList.contains("is-error") && !input.value.trim()) {
             applyPromoCode();
         }
     });
+
+    const appliedBox = document.getElementById("promo-applied");
+    if (appliedBox) {
+        appliedBox.addEventListener("click", function (event) {
+            const button = event.target.closest("[data-remove-code]");
+            if (!button) return;
+
+            const code = button.getAttribute("data-remove-code");
+            appliedPromoCodes = appliedPromoCodes.filter(function (deal) {
+                return deal.code !== code;
+            });
+            renderAppliedPromoCodes();
+
+            const message = document.getElementById("promo-message");
+            if (message) {
+                message.textContent = appliedPromoCodes.length
+                    ? "Code " + code + " removed. Codes added: " + promoCodesText() + "."
+                    : "Code " + code + " removed. " + promoHelpText();
+                message.classList.remove("is-error", "is-success");
+            }
+
+            if (typeof updateEstimate === "function") updateEstimate();
+        });
+    }
+
+    renderAppliedPromoCodes();
 
 })();
 
@@ -692,14 +755,14 @@ function updateEstimate() {
         discountEl.textContent = "−" + formatMoney(packageDiscount);
         if (discountLabel) {
             discountLabel.textContent = packageDiscount > 0
-                ? "Offer discount (" + promoCodeValue + ")"
+                ? "Offer discount (" + promoCodesText() + ")"
                 : "Offer discount";
         }
     }
 
     if (offerDiscountInput) {
         offerDiscountInput.value = packageDiscount > 0
-            ? formatMoney(packageDiscount) + " off " + selectedPackageNameValue + " (code " + promoCodeValue + ")"
+            ? formatMoney(packageDiscount) + " off " + selectedPackageNameValue + " " + promoCodesSentence()
             : "None";
     }
 
@@ -719,7 +782,7 @@ function updateEstimate() {
               (addonParts.length ? addonParts.join(", ") : "None") +
               "; Add-ons total: " + formatMoney(addonTotal) + "; Offer discount: " +
               (packageDiscount > 0
-                  ? "-" + formatMoney(packageDiscount) + " (code " + promoCodeValue + ")"
+                  ? "-" + formatMoney(packageDiscount) + " " + promoCodesSentence()
                   : "None") +
               "; Estimated total: " + formatMoney(total)
             : "Not calculated";

@@ -2820,6 +2820,53 @@ textarea:focus-visible {
     color: #FCA5A5;
 }
 
+.promo-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.promo-chips[hidden] {
+    display: none;
+}
+
+.promo-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 8px 6px 12px;
+    background: rgba(16, 185, 129, 0.12);
+    border: 1px solid var(--gold);
+    border-radius: 999px;
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.promo-chip-remove {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: inherit;
+    font-family: inherit;
+    font-size: 15px;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.promo-chip-remove:hover,
+.promo-chip-remove:focus-visible {
+    background: var(--gold);
+    color: #04120C;
+}
+
 .estimate-discount-row strong {
     color: var(--gold-light);
 }

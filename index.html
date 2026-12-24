@@ -34,8 +34,8 @@
 
     <link rel="preload" as="image" href="Images/touchline-home.webp" type="image/webp">
     <link rel="stylesheet" href="style.css?v=8">
-    <link rel="stylesheet" href="style-update.css?v=20">
-    <script src="script.js?v=10" defer></script>
+    <link rel="stylesheet" href="style-update.css?v=21">
+    <script src="script.js?v=11" defer></script>
     <script src="walkthrough.js?v=1" defer></script>
 
     <script type="application/ld+json">
@@ -1693,14 +1693,13 @@
 
                     <div class="form-group promo-group" data-offer-block hidden>
 
-                        <label for="promo-code">Promo code</label>
+                        <label for="promo-code">Promo codes</label>
 
                         <div class="promo-row">
                             <input
                                 type="text"
                                 id="promo-code"
-                                name="promo_code"
-                                placeholder="Promo code"
+                                placeholder="Enter a promo code"
                                 autocomplete="off"
                                 autocapitalize="characters"
                                 spellcheck="false"
@@ -1708,9 +1707,11 @@
                                 aria-describedby="promo-message"
                             >
                             <button type="button" class="promo-apply" id="promo-apply">
-                                Apply code
+                                Add code
                             </button>
                         </div>
+
+                        <div class="promo-chips" id="promo-applied" hidden></div>
 
                         <p class="promo-message" id="promo-message" role="status" aria-live="polite"></p>
 
@@ -1739,6 +1740,7 @@
                         </p>
                         <input type="hidden" name="estimated_total" id="estimate-total-input" value="Not calculated">
                         <input type="hidden" name="offer_discount" id="offer-discount-input" value="None">
+                        <input type="hidden" name="promo_code" id="promo-codes-input" value="">
                     </div>
 
 
