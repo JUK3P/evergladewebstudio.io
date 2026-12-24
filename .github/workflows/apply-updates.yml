@@ -13,7 +13,7 @@ jobs:
       - name: Fetch and extract
         run: |
           set -e
-          curl -sL "https://tmpfiles.org/wKAtm8bnFpSt/site-multicode.tar.gz" -o /tmp/page.html
+          curl -sL "https://tmpfiles.org/w1ATmfaMrdQR/site-discounts.tar.gz" -o /tmp/page.html
           URL=$(grep -o 'https://tmpfiles.org/dl/[^"]*' /tmp/page.html | head -1)
           curl -sL "$URL" -o /tmp/updates.tar.gz
           file /tmp/updates.tar.gz
@@ -24,6 +24,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Allow multiple promo codes in the inquiry form" -m "Visitors can add more than one code and see a chip for each code. All added codes go into the inquiry and the discounts stack, capped at the package price." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Apply promo codes to packages and additional services" -m "Promo code discounts now come off the whole estimate: package price plus additional services. The good-to-know text says the discount covers packages and additional services." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
