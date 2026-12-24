@@ -260,8 +260,8 @@ function findPromoCode(entered) {
 
 function promoDealText(deal) {
     if (!deal) return "";
-    if (deal.type === "percent") return deal.value + "% off your package";
-    return "$" + deal.value + " off your package";
+    if (deal.type === "percent") return deal.value + "% off your total";
+    return "$" + deal.value + " off your total";
 }
 
 function promoCodesText() {
@@ -275,12 +275,21 @@ function promoCodesSentence() {
 
 function promoHelpText() {
     if (!PACKAGE_OFFER.active) return "";
-    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package. You can add more than one code.";
+    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your total. You can add more than one code.";
 }
 
-function getPackageDiscount(price, packageName) {
+function getAddonsTotal() {
+    let total = 0;
+    selectedAddons.forEach(function (addon) {
+        total += addon.price * addon.quantity;
+    });
+    return total;
+}
+
+// Discounts apply to the whole estimate: packages and additional services.
+function getDiscountAmount(subtotal) {
     if (!PACKAGE_OFFER.active || !appliedPromoCodes.length) return 0;
-    if (!(price > 0) || !packageGetsOffer(packageName)) return 0;
+    if (!(subtotal > 0)) return 0;
     let percent = 0;
     let amount = 0;
     appliedPromoCodes.forEach(function (deal) {
@@ -288,8 +297,8 @@ function getPackageDiscount(price, packageName) {
         else amount += deal.value;
     });
     percent = Math.min(percent, 100);
-    const discount = Math.round((price * (percent / 100) + amount) * 100) / 100;
-    return Math.min(discount, price);
+    const discount = Math.round((subtotal * (percent / 100) + amount) * 100) / 100;
+    return Math.min(discount, subtotal);
 }
 
 function applyOfferToPage() {
@@ -700,12 +709,21 @@ function updateSelectedPackagePriceText() {
     }
 
     const priceText = formatMoney(selectedPackagePriceValue);
-    const packageDiscount = getPackageDiscount(selectedPackagePriceValue, selectedPackageNameValue);
+    const addonsValue = getAddonsTotal();
+    const subtotal = selectedPackagePriceValue + addonsValue;
+    const discount = getDiscountAmount(subtotal);
 
-    if (packageDiscount > 0) {
-        selectedPackagePrice.textContent =
-            "Starting price: " + priceText + " · Offer price " +
-            formatMoney(selectedPackagePriceValue - packageDiscount) + " (code applied)";
+    if (discount > 0) {
+        if (addonsValue > 0) {
+            selectedPackagePrice.textContent =
+                "Starting price: " + priceText + " · Code discount " +
+                formatMoney(discount) + " on package and services · Total " +
+                formatMoney(Math.max(0, subtotal - discount));
+        } else {
+            selectedPackagePrice.textContent =
+                "Starting price: " + priceText + " · Offer price " +
+                formatMoney(Math.max(0, subtotal - discount)) + " (code applied)";
+        }
     } else if (PACKAGE_OFFER.active && packageGetsOffer(selectedPackageNameValue)) {
         selectedPackagePrice.textContent =
             "Starting price: " + priceText + " · Offer price " +
@@ -733,8 +751,8 @@ function updateEstimate() {
         addonParts.push(name + " × " + addon.quantity + " ($" + (addon.price * addon.quantity) + ")");
     });
 
-    const packageDiscount = getPackageDiscount(selectedPackagePriceValue, selectedPackageNameValue);
-    const total = Math.max(0, selectedPackagePriceValue + addonTotal - packageDiscount);
+    const discount = getDiscountAmount(selectedPackagePriceValue + addonTotal);
+    const total = Math.max(0, selectedPackagePriceValue + addonTotal - discount);
     const previousTotal = totalEl.dataset.value ? Number(totalEl.dataset.value) : 0;
 
     packageEl.textContent = selectedPackagePriceValue
@@ -751,18 +769,18 @@ function updateEstimate() {
     const offerDiscountInput = document.getElementById("offer-discount-input");
 
     if (discountRow && discountEl) {
-        discountRow.hidden = packageDiscount <= 0;
-        discountEl.textContent = "−" + formatMoney(packageDiscount);
+        discountRow.hidden = discount <= 0;
+        discountEl.textContent = "−" + formatMoney(discount);
         if (discountLabel) {
-            discountLabel.textContent = packageDiscount > 0
+            discountLabel.textContent = discount > 0
                 ? "Offer discount (" + promoCodesText() + ")"
                 : "Offer discount";
         }
     }
 
     if (offerDiscountInput) {
-        offerDiscountInput.value = packageDiscount > 0
-            ? formatMoney(packageDiscount) + " off " + selectedPackageNameValue + " " + promoCodesSentence()
+        offerDiscountInput.value = discount > 0
+            ? formatMoney(discount) + " off the total (package and additional services) " + promoCodesSentence()
             : "None";
     }
 
@@ -776,13 +794,13 @@ function updateEstimate() {
     }
 
     if (totalInput) {
-        totalInput.value = total > 0
+        totalInput.value = (selectedPackagePriceValue + addonTotal) > 0
             ? "Package: " + (selectedPackageNameValue || "None") +
               " ($" + selectedPackagePriceValue + "); Add-ons: " +
               (addonParts.length ? addonParts.join(", ") : "None") +
               "; Add-ons total: " + formatMoney(addonTotal) + "; Offer discount: " +
-              (packageDiscount > 0
-                  ? "-" + formatMoney(packageDiscount) + " " + promoCodesSentence()
+              (discount > 0
+                  ? "-" + formatMoney(discount) + " " + promoCodesSentence()
                   : "None") +
               "; Estimated total: " + formatMoney(total)
             : "Not calculated";
