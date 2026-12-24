@@ -13,7 +13,7 @@ jobs:
       - name: Fetch and extract
         run: |
           set -e
-          curl -sL "https://tmpfiles.org/wiAMmLT0RM2F/site-promo.tar.gz" -o /tmp/page.html
+          curl -sL "https://tmpfiles.org/wHAOmKdcTu3J/site-promo50.tar.gz" -o /tmp/page.html
           URL=$(grep -o 'https://tmpfiles.org/dl/[^"]*' /tmp/page.html | head -1)
           curl -sL "$URL" -o /tmp/updates.tar.gz
           file /tmp/updates.tar.gz
@@ -24,6 +24,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Add FRIENDDISCOUNT50 promo code and rename the code placeholder" -m "The inquiry form placeholder now says Promo code. FRIENDDISCOUNT50 gives 50 dollars off and counts in the same code applies total as EVERGLADE25." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Make FRIENDDISCOUNT50 give 50 percent off" -m "The friend promo code now takes half off the package price and prices show cents when needed. EVERGLADE25 still gives 25 dollars off." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
