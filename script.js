@@ -150,6 +150,7 @@ if ("IntersectionObserver" in window) {
 // =====================================
 
 // Counts site visits, valid promo code uses and sent inquiries.
+// Every valid promo code adds to the same codeApplies total.
 // The numbers live in Firestore at promoStats/everglade25. Public visitors
 // can only add 1 to a counter. Only the owner can read the totals
 // (on promo-stats.html). Each event is counted once per browser tab session.
@@ -224,8 +225,15 @@ const PACKAGE_OFFER = {
     limitText: "Limited to the next 2 booked projects"
 };
 
+// Every valid promo code. Each valid code counts in the same "codeApplies" total.
+const PROMO_CODES = [
+    { code: "EVERGLADE25", discount: PACKAGE_OFFER.amount },
+    { code: "FRIENDDISCOUNT50", discount: 50 }
+];
+
 let promoCodeValue = "";
 let promoCodeValid = false;
+let promoCodeDiscount = 0;
 
 function formatOfferAmount() {
     return "$" + PACKAGE_OFFER.amount;
@@ -235,10 +243,19 @@ function packageGetsOffer(packageName) {
     return PACKAGE_OFFER.packages.indexOf(packageName) !== -1;
 }
 
+function findPromoCode(entered) {
+    const clean = String(entered || "").trim().toUpperCase();
+    if (!clean) return null;
+    for (let i = 0; i < PROMO_CODES.length; i++) {
+        if (PROMO_CODES[i].code.toUpperCase() === clean) return PROMO_CODES[i];
+    }
+    return null;
+}
+
 function getPackageDiscount(price, packageName) {
-    if (!PACKAGE_OFFER.active || !promoCodeValid) return 0;
+    if (!PACKAGE_OFFER.active || !promoCodeValid || !(promoCodeDiscount > 0)) return 0;
     if (!(price > 0) || !packageGetsOffer(packageName)) return 0;
-    return Math.min(PACKAGE_OFFER.amount, price);
+    return Math.min(promoCodeDiscount, price);
 }
 
 function applyOfferToPage() {
@@ -302,24 +319,28 @@ function applyPromoCode() {
     if (!input || !message) return;
 
     const entered = input.value.trim().toUpperCase();
+    const match = findPromoCode(entered);
 
     if (!entered) {
         promoCodeValue = "";
         promoCodeValid = false;
+        promoCodeDiscount = 0;
         message.textContent = PACKAGE_OFFER.active
             ? "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your package."
             : "";
         message.classList.remove("is-error", "is-success");
-    } else if (PACKAGE_OFFER.active && entered === PACKAGE_OFFER.code.toUpperCase()) {
+    } else if (PACKAGE_OFFER.active && match) {
         promoCodeValue = entered;
         promoCodeValid = true;
-        message.textContent = "Code accepted — " + formatOfferAmount() + " off your package.";
+        promoCodeDiscount = match.discount;
+        message.textContent = "Code accepted — $" + match.discount + " off your package.";
         message.classList.add("is-success");
         message.classList.remove("is-error");
         trackPromoEvent("codeApplies");
     } else {
         promoCodeValue = entered;
         promoCodeValid = false;
+        promoCodeDiscount = 0;
         message.textContent = "That code is not valid.";
         message.classList.add("is-error");
         message.classList.remove("is-success");
@@ -362,6 +383,7 @@ applyOfferToPage();
         if (promoCodeValue && current !== promoCodeValue) {
             promoCodeValue = "";
             promoCodeValid = false;
+            promoCodeDiscount = 0;
             const message = document.getElementById("promo-message");
             if (message) {
                 message.textContent = "";

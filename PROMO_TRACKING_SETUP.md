@@ -1,9 +1,11 @@
 # Promo campaign tracking setup
 
-The site counts three things for the promo code **EVERGLADE25**:
+The site counts three things for the promo codes in `script.js` (`PROMO_CODES`):
 
 - **visits** — one count for each browser tab session on the home page
-- **codeApplies** — when a visitor enters a valid EVERGLADE25 code in the inquiry form
+- **codeApplies** — when a visitor enters a valid promo code in the inquiry form.
+  Both **EVERGLADE25** ($25 off) and **FRIENDDISCOUNT50** ($50 off) add to
+  this same total. Each browser tab session counts one code apply.
 - **inquiries** — when an inquiry is sent to Formspree (with or without the code)
 
 The numbers are stored as one small document in your existing Firebase project
