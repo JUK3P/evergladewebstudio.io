@@ -81,9 +81,9 @@ const DEMO = {
     done: false,
     onboardingReceivedAt: "Dec 15, 2026",
     invoices: [
-        { number: "INV-2026-023", note: "Additional revision round", date: "Dec 18, 2026", amount: 199, status: "open" },
-        { number: "INV-2026-019", note: "Additional website page", date: "Dec 5, 2026", amount: 175, status: "paid" },
-        { number: "INV-2026-014", note: "Professional website package", date: "Nov 28, 2026", amount: 1299, status: "paid" }
+        { number: "INV-2026-023", note: "Additional revision round", date: "Dec 18, 2026", amount: 99, status: "open" },
+        { number: "INV-2026-019", note: "Additional website page", date: "Dec 5, 2026", amount: 125, status: "paid" },
+        { number: "INV-2026-014", note: "Professional website package", date: "Nov 28, 2026", amount: 999, status: "paid" }
     ],
     steps: [
         { title: "Discover", text: "Goals, pages and content plan agreed.", when: "Done · Nov 20", state: "done" },
