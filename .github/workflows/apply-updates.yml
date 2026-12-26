@@ -10,25 +10,110 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update inquiry budget ranges
+      - name: Set middle-of-market prices and notes
         run: |
           python3 - <<'EOF'
           from pathlib import Path
+
+          def rep(s, old, new):
+              c = s.count(old)
+              assert c == 1, (old, c)
+              return s.replace(old, new)
+
           p = Path('index.html')
           s = p.read_text(encoding='utf-8')
-          pairs = [
-              ('<option value="$100\u2013$250">$100\u2013$250</option>',
-               '<option value="$199\u2013$399">$199\u2013$399</option>'),
-              ('<option value="$250\u2013$500">$250\u2013$500</option>',
-               '<option value="$399\u2013$699">$399\u2013$699</option>'),
-              ('<option value="$500+">$500+</option>',
-               '<option value="$699+">$699+</option>'),
-          ]
-          for old, new in pairs:
-              assert s.count(old) == 1, 'missing: ' + old
-              s = s.replace(old, new)
+          s = rep(s, '<option value="$199\u2013$399">$199\u2013$399</option>', '<option value="$799\u2013$1,299">$799\u2013$1,299</option>')
+          s = rep(s, '<option value="$399\u2013$699">$399\u2013$699</option>', '<option value="$1,299\u2013$2,499">$1,299\u2013$2,499</option>')
+          s = rep(s, '<option value="$699+">$699+</option>', '<option value="$2,499+">$2,499+</option>')
+          s = rep(s, '"priceRange": "$199\u2013$699+"', '"priceRange": "$799\u2013$2,499+"')
+          s = rep(s, '"name": "Starter website package", "price": "199"', '"name": "Starter website package", "price": "799"')
+          s = rep(s, '"name": "Professional website package", "price": "399"', '"name": "Professional website package", "price": "1299"')
+          s = rep(s, '"name": "Premium website package", "price": "699"', '"name": "Premium website package", "price": "2499"')
+          s = s.replace('$199', '$799').replace('$399', '$1,299').replace('$699', '$2,499')
+          s = rep(s, 'data-price="75">', 'data-price="175">')
+          s = rep(s, 'data-price="35">', 'data-price="199">')
+          s = rep(s, '<strong>$75 <span>/ page</span></strong>', '<strong>$175 <span>/ page</span></strong>')
+          s = rep(s, '<strong>$35 <span>/ round</span></strong>', '<strong>$199 <span>/ round</span></strong>')
+          s = rep(s, 'script.js?v=12', 'script.js?v=13')
+          assert s.count('data-offer="amount">$25<') > 0
+          s = s.replace('data-offer="amount">$25<', 'data-offer="amount">$100<')
+          old_note = (
+              '                <p>\n'
+              '                    Prices shown are starting points. The final price\n'
+              '                    depends on what you need.\n'
+              '                </p>'
+          )
+          new_note = (
+              '                <p>\n'
+              '                    All prices are starting prices. Extra pages, extra revision\n'
+              '                    rounds and changes to the project scope add to the final\n'
+              '                    price. After we talk about your project, I send the exact\n'
+              '                    price in writing before any work starts.\n'
+              '                </p>'
+          )
+          s = rep(s, old_note, new_note)
           p.write_text(s, encoding='utf-8')
-          print('budget ranges updated')
+
+          p = Path('script.js')
+          j = p.read_text(encoding='utf-8')
+          j = rep(j, '    amount: 25,', '    amount: 100,')
+          j = rep(j, '    code: "EVERGLADE25",\n    limitText:', '    code: "EVERGLADE100",\n    limitText:')
+          old_codes = (
+              'const PROMO_CODES = [\n'
+              '    { code: "EVERGLADE25", type: "amount", value: PACKAGE_OFFER.amount },\n'
+              '    { code: "FRIENDDISCOUNT50", type: "percent", value: 50 }\n'
+              '];'
+          )
+          new_codes = (
+              'const PROMO_CODES = [\n'
+              '    { code: "EVERGLADE100", type: "amount", value: PACKAGE_OFFER.amount },\n'
+              '    // Old code from earlier Instagram posts. It gives the same discount.\n'
+              '    { code: "EVERGLADE25", type: "amount", value: PACKAGE_OFFER.amount },\n'
+              '    { code: "FRIENDDISCOUNT50", type: "percent", value: 50 }\n'
+              '];'
+          )
+          j = rep(j, old_codes, new_codes)
+          old_money = (
+              '    const whole = Math.abs(n - Math.round(n)) < 0.005;\n'
+              '    return "$" + (whole ? String(Math.round(n)) : n.toFixed(2));'
+          )
+          new_money = (
+              '    const whole = Math.abs(n - Math.round(n)) < 0.005;\n'
+              '    if (whole) return "$" + Math.round(n).toLocaleString("en-US");\n'
+              '    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });'
+          )
+          j = rep(j, old_money, new_money)
+          j = rep(j, '        was.textContent = "$" + original;', '        was.textContent = formatMoney(original);')
+          j = rep(j, '        was.setAttribute("aria-label", "Regular price $" + original);', '        was.setAttribute("aria-label", "Regular price " + formatMoney(original));')
+          j = rep(j, '        now.textContent = "$" + sale;', '        now.textContent = formatMoney(sale);')
+          j = rep(j, '        now.setAttribute("aria-label", "Offer price $" + sale);', '        now.setAttribute("aria-label", "Offer price " + formatMoney(sale));')
+          p.write_text(j, encoding='utf-8')
+
+          p = Path('examples/starter/index.html')
+          t = p.read_text(encoding='utf-8')
+          t = rep(t, 'Starter package example &middot; Starting at $199', 'Starter package example &middot; Starting at $799')
+          t = rep(t, '(starting at $199)', '(starting at $799)')
+          p.write_text(t, encoding='utf-8')
+          for f in sorted(Path('examples/professional').glob('*.html')):
+              t = rep(f.read_text(encoding='utf-8'), 'Starting at $399', 'Starting at $1,299')
+              f.write_text(t, encoding='utf-8')
+          for f in sorted(Path('examples/premium').glob('*.html')):
+              t = rep(f.read_text(encoding='utf-8'), 'Starting at $699', 'Starting at $2,499')
+              f.write_text(t, encoding='utf-8')
+
+          p = Path('PROMO_TRACKING_SETUP.md')
+          t = p.read_text(encoding='utf-8')
+          t = t.replace('Both **EVERGLADE25** ($25 off) and **FRIENDDISCOUNT50** (50% off) add to',
+                        'Both **EVERGLADE100** ($100 off, or the old code EVERGLADE25) and **FRIENDDISCOUNT50** (50% off) add to')
+          p.write_text(t, encoding='utf-8')
+
+          p = Path('portal.js')
+          t = p.read_text(encoding='utf-8')
+          t = rep(t, 'note: "Additional revision round", date: "Dec 18, 2026", amount: 20,', 'note: "Additional revision round", date: "Dec 18, 2026", amount: 199,')
+          t = rep(t, 'note: "Additional website page", date: "Dec 5, 2026", amount: 35,', 'note: "Additional website page", date: "Dec 5, 2026", amount: 175,')
+          t = rep(t, 'note: "Professional website package", date: "Nov 28, 2026", amount: 199,', 'note: "Professional website package", date: "Nov 28, 2026", amount: 1299,')
+          p.write_text(t, encoding='utf-8')
+          print('prices updated')
           EOF
       - name: Commit and push
         run: |
@@ -36,6 +121,6 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update inquiry budget ranges" -m "The Estimated Budget dropdown now offers $199-$399, $399-$699, and $699+, to match the new Starter, Professional, and Premium prices." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Set middle-of-market prices and update offer" -m "Starter is now 799, Professional 1,299, and Premium 2,499. Extra page is 175 and extra revision round is 199. The pricing note now explains starting prices and scope changes, and the Instagram code gives 100 dollars off." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
