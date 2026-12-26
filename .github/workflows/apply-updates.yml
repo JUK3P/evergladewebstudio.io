@@ -1,4 +1,4 @@
-name: apply-updates
+name: Apply updates
 on:
   push:
     paths:
@@ -10,29 +10,22 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Update promo stats offer text
+        with:
+          ref: main
+      - name: Apply file edits
         run: |
-          python3 - <<'EOF'
-          from pathlib import Path
-
-          p = Path('promo-stats.html')
-          s = open(p, encoding='utf-8', newline='').read()
-          old1 = '<span class="eyebrow">PROMO CAMPAIGN \u00b7 $25 OFF</span>'
-          new1 = '<span class="eyebrow">PROMO CAMPAIGN \u00b7 $100 OFF</span>'
-          old2 = '<p class="stats-sub">$25 off any package \u00b7 Limited to the next 2 booked projects</p>'
-          new2 = '<p class="stats-sub">$100 off any package and add-ons \u00b7 Limited to the next 2 booked projects</p>'
-          assert s.count(old1) == 1, s.count(old1)
-          assert s.count(old2) == 1, s.count(old2)
-          s = s.replace(old1, new1).replace(old2, new2)
-          open(p, 'w', encoding='utf-8', newline='').write(s)
-          print('promo stats updated')
-          EOF
+          curl -fsSL https://raw.githubusercontent.com/JUK3P/Everglade-Marketing/main/patches/patch_site.py -o /tmp/patch.py
+          python3 /tmp/patch.py
       - name: Commit and push
         run: |
           set -e
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git config user.name "JUK3P"
+          git config user.email "julian.kepner@icloud.com"
           git add -A
-          git commit -m "Update promo stats offer text" -m "The Website Stats page now says 100 dollars off packages and add-ons, to match the current Instagram offer." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git commit -m "Set 50/50 payment terms in FAQ" -m "You pay 50 percent when you accept the invoice and 50 percent when the website is ready to launch." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
