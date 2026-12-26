@@ -10,20 +10,32 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Fetch and extract
+      - name: Update inquiry budget ranges
         run: |
-          set -e
-          curl -sL "https://tmpfiles.org/wLAFNl6KY0f2/site-prices.tar.gz" -o /tmp/page.html
-          URL=$(grep -o 'https://tmpfiles.org/dl/[^"]*' /tmp/page.html | head -1)
-          curl -sL "$URL" -o /tmp/updates.tar.gz
-          file /tmp/updates.tar.gz
-          tar -xzf /tmp/updates.tar.gz -C .
+          python3 - <<'EOF'
+          from pathlib import Path
+          p = Path('index.html')
+          s = p.read_text(encoding='utf-8')
+          pairs = [
+              ('<option value="$100\u2013$250">$100\u2013$250</option>',
+               '<option value="$199\u2013$399">$199\u2013$399</option>'),
+              ('<option value="$250\u2013$500">$250\u2013$500</option>',
+               '<option value="$399\u2013$699">$399\u2013$699</option>'),
+              ('<option value="$500+">$500+</option>',
+               '<option value="$699+">$699+</option>'),
+          ]
+          for old, new in pairs:
+              assert s.count(old) == 1, 'missing: ' + old
+              s = s.replace(old, new)
+          p.write_text(s, encoding='utf-8')
+          print('budget ranges updated')
+          EOF
       - name: Commit and push
         run: |
           set -e
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
-          git commit -m "Update package and add-on prices" -m "Starter now starts at 199, Professional at 399, and Premium at 699. Additional Website Page is 75 and Additional Revision Round is 35 on the home page, structured data, FAQ, and example pages." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "Update inquiry budget ranges" -m "The Estimated Budget dropdown now offers $199-$399, $399-$699, and $699+, to match the new Starter, Professional, and Premium prices." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
