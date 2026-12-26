@@ -219,9 +219,9 @@ trackPromoEvent("visits");
 // Keep the code off the page: customers get it from the Instagram post.
 const PACKAGE_OFFER = {
     active: true,
-    amount: 25,
+    amount: 100,
     packages: ["Starter", "Professional", "Premium"],
-    code: "EVERGLADE25",
+    code: "EVERGLADE100",
     limitText: "Limited to the next 2 booked projects"
 };
 
@@ -229,6 +229,8 @@ const PACKAGE_OFFER = {
 // Each valid code counts in the same "codeApplies" total.
 // type "amount" takes a fixed number of dollars off. type "percent" takes a percent off.
 const PROMO_CODES = [
+    { code: "EVERGLADE100", type: "amount", value: PACKAGE_OFFER.amount },
+    // Old code from earlier Instagram posts. It gives the same discount.
     { code: "EVERGLADE25", type: "amount", value: PACKAGE_OFFER.amount },
     { code: "FRIENDDISCOUNT50", type: "percent", value: 50 }
 ];
@@ -242,7 +244,8 @@ function formatOfferAmount() {
 function formatMoney(value) {
     const n = Math.round((Number(value) || 0) * 100) / 100;
     const whole = Math.abs(n - Math.round(n)) < 0.005;
-    return "$" + (whole ? String(Math.round(n)) : n.toFixed(2));
+    if (whole) return "$" + Math.round(n).toLocaleString("en-US");
+    return "$" + n.toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 }
 
 function packageGetsOffer(packageName) {
@@ -343,13 +346,13 @@ function applyOfferToPage() {
 
         const was = document.createElement("span");
         was.className = "price-was";
-        was.textContent = "$" + original;
-        was.setAttribute("aria-label", "Regular price $" + original);
+        was.textContent = formatMoney(original);
+        was.setAttribute("aria-label", "Regular price " + formatMoney(original));
 
         const now = document.createElement("span");
         now.className = "price-now";
-        now.textContent = "$" + sale;
-        now.setAttribute("aria-label", "Offer price $" + sale);
+        now.textContent = formatMoney(sale);
+        now.setAttribute("aria-label", "Offer price " + formatMoney(sale));
 
         priceHeading.append(from, " ", was, " ", now);
     });
