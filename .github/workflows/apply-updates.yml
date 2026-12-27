@@ -14,7 +14,7 @@ jobs:
           ref: main
       - name: Apply file edits
         run: |
-          curl -fsSL https://raw.githubusercontent.com/JUK3P/Everglade-Marketing/main/patches/patch_site.py -o /tmp/patch.py
+          curl -fsSL --retry 6 --retry-all-errors https://raw.githubusercontent.com/JUK3P/Everglade-Marketing/main/patches/patch_promo.py -o /tmp/patch.py
           python3 /tmp/patch.py
       - name: Commit and push
         run: |
@@ -26,6 +26,6 @@ jobs:
             echo "No changes"
             exit 0
           fi
-          git commit -m "Set 50/50 payment terms in FAQ" -m "You pay 50 percent when you accept the invoice and 50 percent when the website is ready to launch." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
+          git commit -m "One promo code per inquiry" -m "A new promo code replaces the code applied before instead of adding to it." -m "🤖 Generated with Freebuff" -m "Co-Authored-By: Freebuff <noreply@freebuff.com>"
           git pull --rebase origin main
           git push
