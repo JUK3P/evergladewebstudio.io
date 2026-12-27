@@ -225,7 +225,8 @@ const PACKAGE_OFFER = {
     limitText: "Limited to the next 2 booked projects"
 };
 
-// Every valid promo code. A visitor can add more than one code to an inquiry.
+// Every valid promo code. One code applies to an inquiry.
+// A new valid code replaces the code applied before.
 // Each valid code counts in the same "codeApplies" total.
 // type "amount" takes a fixed number of dollars off. type "percent" takes a percent off.
 const PROMO_CODES = [
@@ -278,7 +279,7 @@ function promoCodesSentence() {
 
 function promoHelpText() {
     if (!PACKAGE_OFFER.active) return "";
-    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your total. You can add more than one code.";
+    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your total. A new code replaces the code you applied before.";
 }
 
 function getAddonsTotal() {
@@ -397,7 +398,7 @@ function applyPromoCode() {
 
     if (!entered) {
         message.textContent = appliedPromoCodes.length
-            ? "Enter another promo code to add it."
+            ? "Enter a new promo code to replace code " + appliedPromoCodes[0].code + "."
             : promoHelpText();
         message.classList.remove("is-error", "is-success");
     } else if (PACKAGE_OFFER.active && match) {
@@ -405,14 +406,16 @@ function applyPromoCode() {
             return deal.code === match.code;
         });
         if (already) {
-            message.textContent = "Code " + match.code + " is already added.";
+            message.textContent = "Code " + match.code + " is already applied.";
             message.classList.add("is-error");
             message.classList.remove("is-success");
         } else {
-            appliedPromoCodes.push({ code: match.code, type: match.type, value: match.value });
+            const previous = appliedPromoCodes.length ? appliedPromoCodes[0].code : "";
+            appliedPromoCodes = [{ code: match.code, type: match.type, value: match.value }];
             input.value = "";
             renderAppliedPromoCodes();
-            message.textContent = "Code accepted — " + promoDealText(match) + ".";
+            message.textContent = "Code accepted — " + promoDealText(match) + "." +
+                (previous ? " It replaces code " + previous + "." : "");
             message.classList.add("is-success");
             message.classList.remove("is-error");
             trackPromoEvent("codeApplies");
@@ -475,9 +478,7 @@ applyOfferToPage();
 
             const message = document.getElementById("promo-message");
             if (message) {
-                message.textContent = appliedPromoCodes.length
-                    ? "Code " + code + " removed. Codes added: " + promoCodesText() + "."
-                    : "Code " + code + " removed. " + promoHelpText();
+                message.textContent = "Code " + code + " removed. " + promoHelpText();
                 message.classList.remove("is-error", "is-success");
             }
 
