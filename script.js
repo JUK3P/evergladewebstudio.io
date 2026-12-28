@@ -830,6 +830,22 @@ const INQUIRY_FIELDS = {
     promo_code: "promoCode"
 };
 
+// Keep these limits the same as the inquiries rule in FIREBASE_SETUP.md.
+const INQUIRY_LIMITS = {
+    name: 120,
+    email: 254,
+    business: 160,
+    website_type: 80,
+    budget: 80,
+    message: 3000,
+    selected_package: 80,
+    starting_price: 40,
+    additional_services: 600,
+    estimated_total: 40,
+    offer_discount: 120,
+    promo_code: 60
+};
+
 function saveInquiryToFirestore() {
     if (!inquiryForm) return;
 
@@ -843,8 +859,9 @@ function saveInquiryToFirestore() {
 
         Object.keys(INQUIRY_FIELDS).forEach(function (inputName) {
             const value = formData.get(inputName);
+            const limit = INQUIRY_LIMITS[inputName] || 4000;
             fields[INQUIRY_FIELDS[inputName]] = {
-                stringValue: typeof value === "string" ? value.trim().slice(0, 4000) : ""
+                stringValue: typeof value === "string" ? value.trim().slice(0, limit) : ""
             };
         });
 
