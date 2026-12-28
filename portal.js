@@ -630,17 +630,19 @@ if (forgot) {
 }
 
 /* ---------- demo + sign out ---------- */
+function enterDemo() {
+    stopTrackerListener();
+    mode = "demo";
+    currentInvoiceFilter = "all";
+    currentUserEmail = "";
+    currentBaseClientData = null;
+    setStatus("");
+    renderClient(DEMO);
+    showDashboard();
+}
+
 if (demoEnter) {
-    demoEnter.addEventListener("click", () => {
-        stopTrackerListener();
-        mode = "demo";
-        currentInvoiceFilter = "all";
-        currentUserEmail = "";
-        currentBaseClientData = null;
-        setStatus("");
-        renderClient(DEMO);
-        showDashboard();
-    });
+    demoEnter.addEventListener("click", enterDemo);
 }
 
 if (signOutBtn) {
@@ -654,6 +656,14 @@ if (signOutBtn) {
         currentUserEmail = "";
         setBusy(false);
         setStatus("");
+        if (wasMode === "demo") {
+            const params = new URLSearchParams(window.location.search);
+            if (params.has("demo")) {
+                params.delete("demo");
+                const query = params.toString();
+                window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+            }
+        }
         showLogin();
         if (wasMode === "client") {
             try {
@@ -718,6 +728,11 @@ window.addEventListener("focus", refreshOnboardingState);
 document.addEventListener("visibilitychange", () => {
     if (!document.hidden) refreshOnboardingState();
 });
+
+/* ---------- open demo from a direct link ---------- */
+if (new URLSearchParams(window.location.search).get("demo") === "1") {
+    enterDemo();
+}
 
 /* ---------- restore signed-in client ---------- */
 (async () => {

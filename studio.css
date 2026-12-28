@@ -171,7 +171,7 @@ h4 {
 .section-heading h2 span,
 .hero h1 span,
 .trust-intro h2 span,
-.contact-intro h2 span,
+.contact-head h2 span,
 .about-content h2 span {
     color: var(--green-deep);
     font-style: italic;
@@ -1115,6 +1115,22 @@ h4 {
     line-height: 1.7;
 }
 
+.trust-card-link {
+    display: inline-block;
+    margin-top: 12px;
+    color: var(--lime);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.trust-card-link:hover,
+.trust-card-link:focus-visible {
+    color: #FFFFFF;
+}
+
 /* =====================================
    SERVICES
 ===================================== */
@@ -2012,10 +2028,74 @@ h4 {
     margin-bottom: 24px;
 }
 
-.about-card h3 {
-    margin-bottom: 12px;
+.about-founder {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 18px;
+}
+
+.about-avatar,
+.about-photo {
+    flex: 0 0 auto;
+    width: 78px;
+    height: 78px;
+    border-radius: 50%;
+    border: 2px solid rgba(194, 242, 138, 0.5);
+    box-shadow: 0 0 0 6px rgba(194, 242, 138, 0.08);
+}
+
+.about-avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: radial-gradient(circle at 30% 25%, #2A6B51, #10241B 74%);
+    color: var(--lime);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 30px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1;
+}
+
+.about-photo {
+    display: block;
+    object-fit: cover;
+}
+
+.about-founder-text h3 {
+    margin: 0 0 3px;
     color: #FAF7F0;
     font-size: 25px;
+    line-height: 1.15;
+}
+
+.about-role {
+    color: #B5C3BA;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    line-height: 1.5;
+    text-transform: uppercase;
+}
+
+.about-card-lead {
+    margin-bottom: 16px;
+    color: #C8D3CB;
+    font-size: 13px;
+    line-height: 1.68;
+}
+
+.about-call-btn {
+    width: 100%;
+}
+
+.about-call-note {
+    margin: 10px 0 20px;
+    color: #91A399;
+    font-size: 10.5px;
+    line-height: 1.55;
+    text-align: center;
 }
 
 .about-facts {
@@ -2065,6 +2145,161 @@ h4 {
     color: #91A399;
     font-size: 11.5px;
     line-height: 1.65;
+}
+
+/* =====================================
+   CLIENT PORTAL DEMO
+===================================== */
+
+.portal-preview {
+    position: relative;
+    overflow: hidden;
+    padding: 104px 5%;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--ink);
+    color: #EFEAE0;
+}
+
+.portal-preview::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(52% 60% at 88% 18%, rgba(14, 138, 98, 0.28) 0%, rgba(14, 138, 98, 0) 70%);
+    pointer-events: none;
+}
+
+.portal-preview .section-inner {
+    position: relative;
+    z-index: 1;
+}
+
+.portal-preview-layout {
+    display: grid;
+    grid-template-columns: 0.86fr 1.14fr;
+    align-items: center;
+    gap: 56px;
+}
+
+.portal-preview-copy {
+    min-width: 0;
+}
+
+.portal-preview .eyebrow {
+    margin-bottom: 14px;
+    color: var(--lime);
+}
+
+.portal-preview h2 {
+    margin-bottom: 18px;
+    color: #FAF7F0;
+    font-size: clamp(38px, 4.6vw, 58px);
+    line-height: 1.02;
+    letter-spacing: -0.032em;
+}
+
+.portal-preview h2 span {
+    color: var(--lime);
+    font-style: italic;
+    font-weight: 500;
+}
+
+.portal-preview-copy > p:not(.portal-preview-note) {
+    max-width: 500px;
+    margin-bottom: 22px;
+    color: #B5C3BA;
+    font-size: 15px;
+    line-height: 1.72;
+}
+
+.portal-preview-list {
+    display: grid;
+    gap: 11px;
+    margin: 0 0 26px;
+    padding: 0;
+    list-style: none;
+}
+
+.portal-preview-list li {
+    position: relative;
+    padding-left: 26px;
+    color: #D6DFD9;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.portal-preview-list li::before {
+    content: "✓";
+    position: absolute;
+    top: 1px;
+    left: 0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 17px;
+    height: 17px;
+    border: 1px solid rgba(194, 242, 138, 0.4);
+    border-radius: 50%;
+    color: var(--lime);
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.portal-preview-list strong {
+    margin-right: 3px;
+    color: #FAF7F0;
+    font-weight: 800;
+}
+
+.portal-preview-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px 20px;
+    margin-bottom: 16px;
+}
+
+.portal-preview-link {
+    padding-bottom: 2px;
+    border-bottom: 1.5px solid rgba(194, 242, 138, 0.55);
+    color: var(--lime);
+    font-size: 12.5px;
+    font-weight: 800;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.portal-preview-link:hover,
+.portal-preview-link:focus-visible {
+    border-color: #FFFFFF;
+    color: #FFFFFF;
+}
+
+.portal-preview-note {
+    margin: 0;
+    color: #91A399;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.portal-preview-shot {
+    min-width: 0;
+    margin: 0;
+}
+
+.portal-preview-shot .browser-frame {
+    border-color: rgba(255, 255, 255, 0.16);
+    background: #0B1A14;
+    box-shadow: 0 38px 70px -30px rgba(0, 0, 0, 0.65);
+}
+
+.portal-preview-shot .browser-frame img {
+    aspect-ratio: 1440 / 1013;
+    cursor: default;
+}
+
+.portal-preview-shot .browser-frame:hover img {
+    transform: none;
 }
 
 /* =====================================
@@ -2194,6 +2429,17 @@ h4 {
     line-height: 1.75;
 }
 
+.faq-item p a {
+    color: var(--green-deep);
+    font-weight: 700;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.faq-item p a:hover {
+    color: var(--ink);
+}
+
 /* =====================================
    CONTACT
 ===================================== */
@@ -2219,17 +2465,27 @@ h4 {
     z-index: 1;
     display: grid;
     grid-template-columns: 0.84fr 1.16fr;
+    grid-template-areas:
+        "head form"
+        "info form";
+    grid-template-rows: auto 1fr;
     align-items: start;
-    gap: 56px;
+    column-gap: 56px;
     max-width: 1320px;
     margin: 0 auto;
 }
 
-.contact-intro {
+.contact-head {
+    grid-area: head;
     padding-top: 6px;
 }
 
-.contact-intro h2 {
+.contact-info {
+    grid-area: info;
+    min-width: 0;
+}
+
+.contact-head h2 {
     margin-bottom: 20px;
     color: #FAF7F0;
     font-size: clamp(42px, 5vw, 66px);
@@ -2237,13 +2493,13 @@ h4 {
     letter-spacing: -0.032em;
 }
 
-.contact-intro h2 span {
+.contact-head h2 span {
     color: var(--lime);
 }
 
-.contact-intro > p {
+.contact-head > p {
     max-width: 470px;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
     color: #B5C3BA;
     font-size: 15px;
     line-height: 1.72;
@@ -2272,7 +2528,8 @@ h4 {
     opacity: 0.4;
 }
 
-.contact-slots {
+.contact-slots,
+.contact-reply {
     color: var(--lime);
     font-weight: 700;
 }
@@ -2347,13 +2604,19 @@ h4 {
     line-height: 1.6;
 }
 
-.contact-direct {
+.contact-direct,
+.contact-call-line {
     color: #A9B9AF;
     font-size: 12.5px;
     line-height: 1.7;
 }
 
-.contact-direct a {
+.contact-call-line {
+    margin-top: 6px;
+}
+
+.contact-direct a,
+.contact-call-line a {
     color: var(--lime);
     font-weight: 700;
     text-decoration: underline;
@@ -2361,13 +2624,16 @@ h4 {
     overflow-wrap: anywhere;
 }
 
-.contact-direct a:hover {
+.contact-direct a:hover,
+.contact-call-line a:hover {
     color: #FFFFFF;
 }
 
 /* FORM CARD */
 
 .inquiry-form-container {
+    grid-area: form;
+    min-width: 0;
     padding: 34px 32px 28px;
     border-radius: 20px;
     background: var(--card);
@@ -3220,7 +3486,7 @@ body.case-page {
     list-style: none;
 }
 
-.case-features li {
+.case-features > li {
     padding: 23px 22px;
     border: 1px solid var(--line);
     border-radius: 14px;
@@ -3238,6 +3504,34 @@ body.case-page {
     color: var(--muted);
     font-size: 13px;
     line-height: 1.72;
+}
+
+.quote-list {
+    margin: 10px 0 0;
+    padding-left: 19px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.72;
+    list-style: disc;
+}
+
+.quote-list li {
+    margin-bottom: 5px;
+    padding-left: 2px;
+}
+
+.quote-list li::marker {
+    color: var(--green-deep);
+    font-weight: 700;
+}
+
+.quote-list li:last-child {
+    margin-bottom: 0;
+}
+
+.quote-list strong {
+    color: var(--ink);
+    font-weight: 700;
 }
 
 .case-shots {
@@ -3619,10 +3913,24 @@ body.case-page {
 
     .trust-layout,
     .about-layout,
-    .contact-layout,
     .faq-layout {
         grid-template-columns: 1fr;
         gap: 40px;
+    }
+
+    .contact-layout {
+        grid-template-columns: 1fr;
+        grid-template-areas:
+            "head"
+            "form"
+            "info";
+        grid-template-rows: auto;
+        gap: 28px;
+    }
+
+    .portal-preview-layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
     }
 
     .proof-card {
@@ -3658,7 +3966,8 @@ body.case-page {
     }
 
     .trust-section,
-    .contact {
+    .contact,
+    .portal-preview {
         padding: 82px 5%;
     }
 
@@ -3713,7 +4022,8 @@ body.case-page {
     }
 
     .trust-section,
-    .contact {
+    .contact,
+    .portal-preview {
         padding: 68px 6%;
     }
 
@@ -3800,6 +4110,25 @@ body.case-page {
 
     .inquiry-form-container {
         padding: 26px 19px 22px;
+    }
+
+    .contact-layout {
+        gap: 22px;
+    }
+
+    .contact-head > p {
+        margin-bottom: 0;
+    }
+
+    .about-card {
+        padding: 26px 22px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea,
+    .promo-row input {
+        font-size: 16px;
     }
 
     .form-row {

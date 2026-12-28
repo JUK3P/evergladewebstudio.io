@@ -221,8 +221,7 @@ const PACKAGE_OFFER = {
     active: true,
     amount: 100,
     packages: ["Starter", "Professional", "Premium"],
-    code: "EVERGLADE100",
-    limitText: "Limited to the next 2 booked projects"
+    code: "EVERGLADE100"
 };
 
 // Every valid promo code. One code applies to an inquiry.
@@ -279,7 +278,7 @@ function promoCodesSentence() {
 
 function promoHelpText() {
     if (!PACKAGE_OFFER.active) return "";
-    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your total. A new code replaces the code you applied before.";
+    return "Enter the code from our Instagram post to get " + formatOfferAmount() + " off your total. No code? Mention the Instagram offer in your message and I will apply it in your quote.";
 }
 
 function getAddonsTotal() {
@@ -311,10 +310,6 @@ function applyOfferToPage() {
 
     document.querySelectorAll('[data-offer="amount"]').forEach(function (el) {
         el.textContent = amountText;
-    });
-
-    document.querySelectorAll('[data-offer="limit"]').forEach(function (el) {
-        el.textContent = PACKAGE_OFFER.limitText;
     });
 
     document.querySelectorAll("[data-offer-block]").forEach(function (el) {
