@@ -4,7 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Juniper &amp; Sage Landscape Design</title>
-  <meta name="description" content="Tell Juniper & Sage Landscape Design about your yard. Send a project inquiry and we will reply within two business days.">
+  <meta name="description" content="Tell Juniper &amp; Sage Landscape Design about your yard. Send a project inquiry and we will reply within two business days.">
+  <meta name="theme-color" content="#f6f2e8">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23f6f2e8'/%3E%3Ccircle cx='32' cy='32' r='23' fill='%2317382c'/%3E%3Cpath d='M32 47V29c0-7 5-12 12-13 0 8-4 13-12 14M32 38c-7-1-11-5-12-12 7 1 11 5 12 11' fill='none' stroke='%23f6f2e8' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,17 +16,17 @@
 <body>
 
   <div class="demo-bar">
-    <span><strong>Everglade Web Studio</strong> &middot; Professional package example &middot; Starting at $999</span>
+    <span><strong>Everglade Web Studio</strong> &middot; Professional package example &middot; Regular $999 &middot; Current price <b>$899</b> (with our current $100 offer)</span>
     <a href="../../index.html#pricing">&larr; Back to pricing</a>
   </div>
 
   <header class="site-header">
     <nav class="nav" aria-label="Main">
       <a href="index.html" class="brand" aria-label="Juniper and Sage home">
-        <svg viewBox="0 0 46 46" width="44" height="44" aria-hidden="true">
-          <circle cx="23" cy="23" r="22" fill="#1E352B"/>
-          <path d="M23 35 C12.5 29.5 11.5 18 23 9.5 C34.5 18 33.5 29.5 23 35 Z" fill="#E2EADC"/>
-          <path d="M23 32.5 V15 M23 24 L17 19 M23 27 L29 22" fill="none" stroke="#1E352B" stroke-width="1.9" stroke-linecap="round"/>
+        <svg class="brand-mark" viewBox="0 0 46 46" width="44" height="44" aria-hidden="true">
+          <circle class="mark-ring" cx="23" cy="23" r="22"/>
+          <path class="mark-leaf" d="M23 35 C12.5 29.5 11.5 18 23 9.5 C34.5 18 33.5 29.5 23 35 Z"/>
+          <path class="mark-vein" d="M23 32.5 V15 M23 24 L17 19 M23 27 L29 22"/>
         </svg>
         <span class="brand-text"><strong>Juniper &amp; Sage</strong><small>Landscape Design</small></span>
       </a>
@@ -35,45 +37,63 @@
         <li><a href="services.html">Services</a></li>
         <li><a href="projects.html">Projects</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
-        <li class="nav-cta"><a href="contact.html" class="btn btn-primary btn-small">Start a project</a></li>
+        <li class="nav-cta"><a href="contact.html" class="btn btn-primary btn-small">Start a project <span class="arrow" aria-hidden="true">&rarr;</span></a></li>
       </ul>
     </nav>
   </header>
 
-  <main>
+  <main id="main">
+
     <section class="page-hero">
-      <div class="container">
-        <p class="label label-light">Contact</p>
-        <h1>Let&rsquo;s plan your <em>garden.</em></h1>
-        <p>Tell us a little about your space and what you hope to change. We reply within two business days.</p>
+      <div class="container page-hero-grid">
+        <div class="page-hero-copy reveal">
+          <p class="label label-light">Contact</p>
+          <h1>Let&rsquo;s plan your <em>garden.</em></h1>
+          <p>Tell us a little about your space and what you hope to change. We reply within two business days.</p>
+          <div class="page-hero-points" aria-label="Contact highlights">
+            <span>Reply in 2 business days</span>
+            <span>Free 30-minute site visit</span>
+            <span>No payment for a quote</span>
+          </div>
+        </div>
+        <figure class="page-hero-figure reveal">
+          <img src="images/contact-garden.webp" alt="A tranquil garden pond with stone edging, trees, and a wooden gazebo behind it in soft summer light" width="1600" height="2133" fetchpriority="high" decoding="async">
+          <figcaption class="page-hero-note">Gainesville &middot; Alachua County</figcaption>
+        </figure>
       </div>
     </section>
 
     <section class="section">
       <div class="container contact-layout">
         <div class="contact-info">
-          <p class="label">Say hello</p>
-          <h2>We would love to <em>hear from you.</em></h2>
-          <p>Email, call, or use the form. Either way, you reach a real person on our small team &mdash; usually the same day.</p>
+          <p class="label reveal">Say hello</p>
+          <h2 class="reveal">We would love to <em>hear from you.</em></h2>
+          <p class="reveal">Email, call, or use the form. Either way, you reach a real person on our small team &mdash; usually the same day.</p>
 
-          <ul class="info-list">
+          <ul class="info-list reveal">
             <li><b>Email</b><span><a href="mailto:hello@juniperandsage.example">hello@juniperandsage.example</a></span></li>
             <li><b>Phone</b><span><a href="tel:+13525550173">(352) 555-0173</a></span></li>
-            <li><b>Studio</b><span>2214 NW 6th Street<br>Gainesville, FL 32609</span></li>
+            <li><b>Studio</b><span>2214 NW 6th Street<br>Gainesville, FL 32609<br><a class="map-link" href="https://www.google.com/maps/search/?api=1&amp;query=2214+NW+6th+Street+Gainesville+FL+32609" target="_blank" rel="noopener">Open in Maps &#8599;</a></span></li>
             <li><b>Hours</b><span>Monday &ndash; Friday, 9:00 am &ndash; 5:00 pm<br>Site visits by appointment</span></li>
+            <li><b>Service area</b><span>Gainesville, Alachua County, and nearby towns within about 30 miles</span></li>
           </ul>
 
-          <div class="next-steps">
+          <figure class="contact-visual reveal">
+            <img src="images/service-care.webp" alt="A vine-covered timber garden arch opening onto a path through lush greenery" width="1600" height="1060" loading="lazy" decoding="async">
+            <figcaption>A garden entrance we planted in Gainesville</figcaption>
+          </figure>
+
+          <div class="next-steps reveal" aria-label="What happens next">
             <div class="next-step"><b>1</b><div><strong>We reply within 2 business days</strong><span>With a few questions and a good time to visit your yard.</span></div></div>
             <div class="next-step"><b>2</b><div><strong>We walk your space together</strong><span>A 30 to 45 minute visit at no charge. We look, listen, and share early ideas.</span></div></div>
             <div class="next-step"><b>3</b><div><strong>You get a clear proposal</strong><span>A fixed design fee, a simple timeline, and a plan for the next step.</span></div></div>
           </div>
         </div>
 
-        <div class="form-card">
+        <div class="form-card reveal">
           <form id="contact-form" novalidate>
             <h3>Start a project</h3>
-            <p class="form-intro">Fields marked with * are required.</p>
+            <p class="form-intro">Fields marked with * are required. This demo form shows a confirmation on this page.</p>
 
             <div class="form-grid">
               <div class="field" data-field="name">
@@ -122,17 +142,17 @@
 
             <div class="form-foot">
               <p>No payment or commitment is needed to get a quote.</p>
-              <button type="submit" class="btn btn-primary" id="submit-btn">Send message <span aria-hidden="true">&rarr;</span></button>
+              <button type="submit" class="btn btn-primary" id="submit-btn">Send message <span class="arrow" aria-hidden="true">&rarr;</span></button>
             </div>
-            <p class="form-note">Demo form: this example checks your message and shows a confirmation on this page. Before launch, it can be connected to a real inbox or form service.</p>
+            <p class="form-note">Demo form: this example checks your message and shows a confirmation on this page. It sends no email. Before launch, it can be connected to a real inbox or form service.</p>
           </form>
 
           <div class="form-success" id="form-success" role="status" aria-live="polite">
             <div class="success-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#1E352B" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5l5.2 5.2L24 10.5"/></svg>
+              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#17382c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5l5.2 5.2L24 10.5"/></svg>
             </div>
             <h3 id="success-title">Thank you!</h3>
-            <p>Your message is ready and this demo form was accepted. On the live site, it would land in our inbox and we would reply within two business days.</p>
+            <p>Your message is ready. This demo form accepted it and shows this confirmation. On the live site, it would land in our inbox and we would reply within two business days.</p>
             <div class="summary" id="success-summary"></div>
             <button type="button" class="btn btn-outline" id="reset-form">Send another message</button>
           </div>
@@ -141,10 +161,11 @@
     </section>
 
     <!-- CTA -->
-    <section class="cta-band" style="padding-top: 0;">
+    <section class="cta-band tight-top">
       <div class="container">
-        <div class="cta-inner">
+        <div class="cta-inner reveal">
           <div>
+            <p class="label">Call the studio</p>
             <h2>Prefer to talk it <em>through?</em></h2>
             <p>Call the studio during business hours. If we are out in a garden, leave a message and we will call you back.</p>
           </div>
@@ -161,7 +182,14 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-brand">Juniper &amp; <em>Sage</em></p>
+          <a href="index.html" class="footer-brandline" aria-label="Juniper and Sage home">
+            <svg class="brand-mark" viewBox="0 0 46 46" width="40" height="40" aria-hidden="true">
+              <circle class="mark-ring" cx="23" cy="23" r="22"/>
+              <path class="mark-leaf" d="M23 35 C12.5 29.5 11.5 18 23 9.5 C34.5 18 33.5 29.5 23 35 Z"/>
+              <path class="mark-vein" d="M23 32.5 V15 M23 24 L17 19 M23 27 L29 22"/>
+            </svg>
+            <p class="footer-brand">Juniper &amp; <em>Sage</em></p>
+          </a>
           <p class="footer-blurb">A small landscape design studio in Gainesville, Florida. We plan, plant, and care for gardens that belong to their place.</p>
         </div>
         <div class="footer-col">
@@ -177,10 +205,10 @@
         <div class="footer-col">
           <h4>Services</h4>
           <ul>
-            <li>Garden design</li>
-            <li>Outdoor living</li>
-            <li>Native &amp; pollinator gardens</li>
-            <li>Garden care</li>
+            <li><a href="services.html#design">Garden design</a></li>
+            <li><a href="services.html#outdoor">Outdoor living</a></li>
+            <li><a href="services.html#native">Native &amp; pollinator gardens</a></li>
+            <li><a href="services.html#care">Garden care</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -195,7 +223,7 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Juniper &amp; Sage Landscape Design &middot; Demo business, fictional details.</span>
-        <span>Professional package example &middot; 5 pages &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
+        <span class="footer-price">Professional package example &middot; 5 pages &middot; Regular $999 &middot; Current price <strong>$899</strong> with our current $100 offer &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
       </div>
     </div>
   </footer>

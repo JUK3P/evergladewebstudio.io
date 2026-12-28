@@ -376,17 +376,18 @@
         '    <div class="p-main" id="p-main">',
         '      <img src="' + product.image + '" alt="' + escapeHTML(product.alt) + '" width="800" height="800">',
         badgeHTML,
+        '      <span class="p-media-tag" aria-hidden="true">Tidewater Supply Co.</span>',
         '    </div>',
-        '    <div class="p-thumbs" role="group" aria-label="Product views">',
-        '      <button type="button" class="p-thumb is-active" data-tint="sand" aria-label="Sand background view" aria-pressed="true"><img src="' + product.image + '" alt=""></button>',
-        '      <button type="button" class="p-thumb tint-seafoam" data-tint="seafoam" aria-label="Seafoam background view" aria-pressed="false"><img src="' + product.image + '" alt=""></button>',
-        '      <button type="button" class="p-thumb tint-navy" data-tint="navy" aria-label="Navy background view" aria-pressed="false"><img src="' + product.image + '" alt=""></button>',
-        '    </div>',
+        '    <ul class="p-media-notes" aria-label="Product notes">',
+        '      <li><span>01</span>Field-tested on the coast</li>',
+        '      <li><span>02</span>Ships from Florida in 1&ndash;2 days</li>',
+        '      <li><span>03</span>30-day returns on unused items</li>',
+        '    </ul>',
         '  </div>',
         '  <div class="p-info">',
-        '    <p class="p-cat">' + escapeHTML(categoryLabel(product.category)) + '</p>',
+        '    <p class="p-cat"><span>' + escapeHTML(categoryLabel(product.category)) + '</span> &middot; The coastal collection</p>',
         '    <h1>' + escapeHTML(product.name) + '</h1>',
-        '    <p class="p-price" id="p-price">' + priceLabel(product.price) + '</p>',
+        '    <div class="p-price-row"><p class="p-price" id="p-price">' + priceLabel(product.price) + '</p><span class="p-stock">In stock &middot; Small batch</span></div>',
         '    <p class="p-desc">' + escapeHTML(product.description) + '</p>',
         '    <div class="p-variants">',
         '      <span class="p-label">' + ((product.variants || []).length > 1 ? 'Choose an option' : 'Option') + '</span>',
@@ -452,19 +453,6 @@
           var step = parseInt(stepBtn.getAttribute('data-p-qty'), 10) || 0;
           qty = Math.min(99, Math.max(1, qty + step));
           refreshProductPrice();
-          return;
-        }
-        var thumb = target.closest ? target.closest('.p-thumb') : null;
-        if (thumb) {
-          var main = document.getElementById('p-main');
-          main.classList.remove('tint-seafoam', 'tint-navy');
-          var tint = thumb.getAttribute('data-tint');
-          if (tint === 'seafoam' || tint === 'navy') main.classList.add('tint-' + tint);
-          $all('.p-thumb', detailWrap).forEach(function (t) {
-            var active = t === thumb;
-            t.classList.toggle('is-active', active);
-            t.setAttribute('aria-pressed', String(active));
-          });
           return;
         }
         var addBtn = target.closest ? target.closest('#add-to-cart') : null;
@@ -558,6 +546,7 @@
       var shipNote = shipping === 0
         ? 'Your order ships free.'
         : 'Add ' + money(remaining) + ' more to get free shipping.';
+      var shipPercent = Math.max(0, Math.min(100, Math.round((afterDiscount / FREE_SHIP_OVER) * 100)));
 
       cartContent.innerHTML = [
         '<div class="cart-layout">',
@@ -566,6 +555,7 @@
         rows,
         '  </div>',
         '  <aside class="cart-summary" aria-label="Order summary">',
+        '    <p class="summary-kicker">Almost shore time</p>',
         '    <h2>Order summary</h2>',
         '    <dl class="totals">',
         '      <div><dt>Subtotal</dt><dd>' + money(subtotal) + '</dd></div>',
@@ -573,6 +563,7 @@
         '      <div><dt>Shipping</dt><dd>' + (shipping === 0 ? 'Free' : money(shipping)) + '</dd></div>',
         '      <div class="total-row"><dt>Total</dt><dd>' + money(total) + '</dd></div>',
         '    </dl>',
+        '    <div class="ship-meter" aria-hidden="true"><span style="width:' + shipPercent + '%"></span></div>',
         '    <p class="ship-note">' + shipNote + '</p>',
         '    <form class="promo-form" id="promo-form" novalidate>',
         '      <label class="sr-only" for="promo-input">Promo code</label>',
@@ -674,14 +665,14 @@
       title: 'How to break in a canvas tote',
       read: '4 min read',
       date: 'Nov 18, 2026',
-      image: 'images/tote.svg',
-      imgAlt: 'Canvas tote bag illustration',
-      excerpt: 'A new tote feels stiff for about a week. Here is how to soften the canvas and darken the leather handles the right way.',
+      image: 'images/journal-tote.jpg',
+      imgAlt: 'Canvas tote bag resting on a wooden pier beside dark water',
+      excerpt: 'A new tote feels stiff for about a week. Here is how to soften the canvas, hold its shape, and make it last for years.',
       body: [
-        'A new canvas tote feels a little like a paper bag for the first week. That is normal. The cotton fibers are tightly woven, and the leather handles have not had time to bend and darken with your hands. A few simple habits speed up the process.',
-        'Carry something heavy in it for a few days. Groceries, books, or a water bottle will stretch the flat bottom into shape. Roll the top edge between your hands a few times to soften the hem, and fold the bag in half when you store it instead of hanging it.',
-        'For the leather handles, a drop of leather conditioner once a month is plenty. Rub it in with your fingers, let it sit for ten minutes, then wipe off the extra. The handles will shift from pale tan to a deep honey brown over a few months of use.',
-        'When the bag gets dirty, machine wash it cold on a gentle cycle and air dry it away from direct sun. Do not put it in the dryer. Cotton shrinks, leather hardens, and no tote deserves that.'
+        'A new canvas tote feels a little like a paper bag for the first week. That is normal. The cotton fibers are tightly woven and have not had time to relax with your hands. A few simple habits speed up the process.',
+        'Carry something heavy in it for a few days. Groceries, books, or a water bottle will stretch the flat bottom into shape. Roll the top edge between your hands a few times to soften the seams, and fold the bag in half when you store it instead of hanging it by the straps.',
+        'When the canvas feels stiff, fill the sink with cool water and a drop of mild soap, press the bag under for a few minutes, then rinse and reshape it while damp. Hang it by the handles to dry away from direct sun. Do not put it in the dryer: cotton shrinks and the shape goes with it.',
+        'A canvas tote is supposed to pick up a little character. A faint salt line, a softened handle, and one good ink stain from a market receipt are all part of the deal. Wash it when it needs it, air it out after a beach day, and it will keep carrying the heavy stuff for years.'
       ]
     },
     {
@@ -691,8 +682,8 @@
       title: 'Five quiet beaches we keep going back to',
       read: '6 min read',
       date: 'Nov 4, 2026',
-      image: 'images/hero.svg',
-      imgAlt: 'Coastal shoreline illustration',
+      image: 'images/hero-beach.jpg',
+      imgAlt: 'Sandy shoreline with beach blankets and breakfast at sunrise',
       excerpt: 'No boardwalk, no crowds, no parking lot. These are the stretches of coast our team escapes to when the shop closes.',
       body: [
         'We spend a lot of time testing gear on the coast, which means we also spend a lot of time looking for places with room to spread out a blanket. These five beaches are not secret, but they are quiet enough on a weekday morning to feel like they are.',
@@ -708,14 +699,14 @@
       title: 'Camp coffee, minus the fuss',
       read: '4 min read',
       date: 'Oct 22, 2026',
-      image: 'images/mug.svg',
-      imgAlt: 'Enamel camp mug illustration',
-      excerpt: 'All you need is an enamel mug, a small pot, and coffee ground for the right brew. A simple method that works on any camp stove.',
+      image: 'images/journal-camp-coffee.jpg',
+      imgAlt: 'Campfire, hanging kettle, and glowing lantern in a woodland camp',
+      excerpt: 'All you need is a stoneware mug, a small pot, and coffee ground for the right brew. A simple method that works on any camp stove.',
       body: [
-        'Good camp coffee does not need a blender, a battery-powered machine, or a bag full of parts. Our favorite method uses one small pot and an enamel mug, and it works the same whether you are on a camp stove or a fire grate.',
+        'Good camp coffee does not need a blender, a battery-powered machine, or a bag full of parts. Our favorite method uses one small pot and a stoneware mug, and it works the same whether you are on a camp stove or a fire grate.',
         'Start with the right grind. Ask for a medium-coarse grind, close to what you would use for a French press. Too fine and the grounds turn the coffee bitter and gritty. Too coarse and the cup comes out weak.',
         'Heat about twelve ounces of water until small bubbles gather on the bottom of the pot. Take it off the heat, stir in two heaping tablespoons of coffee, and let it sit for four minutes. Pour it through a small cloth or paper filter into your mug, or pour slowly and let the grounds settle before drinking.',
-        'For a stronger cup, use a little more coffee rather than more time. And warm your mug with a splash of hot water first. It sounds small, but a pre-warmed enamel mug keeps the last sip as hot as the first.'
+        'For a stronger cup, use a little more coffee rather than more time. And warm your mug with a splash of hot water first. It sounds small, but a pre-warmed stoneware mug keeps the last sip as hot as the first.'
       ]
     },
     {
@@ -725,13 +716,13 @@
       title: 'Why we use recycled cotton',
       read: '5 min read',
       date: 'Oct 8, 2026',
-      image: 'images/blanket.svg',
-      imgAlt: 'Striped beach blanket illustration',
+      image: 'images/product-blanket.jpg',
+      imgAlt: 'Stack of soft folded woven blankets in sun-washed colors',
       excerpt: 'Our blankets start as fabric scraps and end as the softest thing in your beach bag. Here is how that works.',
       body: [
         'Most cotton growing ends up as scraps at the cutting table. Instead of letting those scraps go to waste, mills shred the fabric back into fiber, blend it, and spin it into new yarn. That is the cotton in our Sandbar Beach Blanket.',
         'Recycled cotton uses far less water and energy than growing new cotton, and it keeps useful fabric out of landfills. The trade-off is that the fiber is shorter, so the yarn is a little thicker. We turn that into a feature: the tight weave makes our blanket soft, heavy enough to stay put in the wind, and very good at shaking off sand.',
-        'Because the cotton is already dyed once, we pick colors carefully. Our terracotta and seafoam stripes come from yarn spun in small batches, so the shade shifts slightly from run to run. We think that is part of the charm.',
+        'Because the cotton is already dyed once, we pick colors carefully. Our sun-washed stripes — cream, harbor blue, charcoal, and a little blush — come from yarn spun in small batches, so the shade shifts slightly from run to run. We think that is part of the charm.',
         'The blanket is machine washable, gets softer every time, and should last for years of beach days, picnics, and movie nights on the porch.'
       ]
     },
@@ -742,8 +733,8 @@
       title: 'The 10-minute beach picnic',
       read: '3 min read',
       date: 'Sep 26, 2026',
-      image: 'images/towel.svg',
-      imgAlt: 'Folded striped towel illustration',
+      image: 'images/journal-picnic.jpg',
+      imgAlt: 'Flat lay of a striped beach blanket with iced drinks, fruit, and a magazine',
       excerpt: 'A blanket, a cooler, and four things from the market. A simple picnic plan that leaves more time for the water.',
       body: [
         'The best beach picnic is the one you can put together in ten minutes. Skip the endless recipes and build a spread from things that travel well and taste even better with salt in the air.',
@@ -759,8 +750,8 @@
       title: 'Packing for a salt-air weekend',
       read: '5 min read',
       date: 'Sep 12, 2026',
-      image: 'images/cap.svg',
-      imgAlt: 'Navy trucker cap illustration',
+      image: 'images/journal-towel.jpg',
+      imgAlt: 'Folded stack of striped Turkish towels with fringe',
       excerpt: 'Two days, one small bag, and everything you need for sun, wind, and a surprise afternoon storm.',
       body: [
         'A weekend at the coast has its own packing rules. The sun is stronger than it feels, the wind carries salt and sand into everything, and afternoon storms show up out of nowhere. Pack for those three things and you are set.',

@@ -5,26 +5,28 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Contact — Tidewater Supply Co.</title>
   <meta name="description" content="Contact Tidewater Supply Co. about an order, a product, a return, or a wholesale idea. We reply within one business day.">
+  <meta name="theme-color" content="#0B2A3C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%230B2A3C'/%3E%3Cpath d='M10 37c7-7 13-7 20 0s13 7 22 0' fill='none' stroke='%23EF5B36' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M10 48c7-7 13-7 20 0s13 7 22 0' fill='none' stroke='%23A6CDC3' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='19' r='7' fill='%23F2C45A'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
+<body class="page-contact">
 
   <div class="demo-bar">
-    <span><strong>Everglade Web Studio</strong> &middot; Premium package example &middot; Starting at $1,799</span>
+    <span class="demo-copy"><strong>Everglade Web Studio</strong> &middot; Premium package example &middot; Regular $1,799 &middot; <b>Current price $1,699</b> <span class="demo-offer">with current $100 offer</span></span>
     <a href="../../index.html#pricing">&larr; Back to pricing</a>
   </div>
   <div class="promo-strip">
-    <span>Free shipping on orders over $75</span><span class="dot">&bull;</span><span>30-day returns</span><span class="promo-tag">Demo store</span>
+    <span>Free shipping over $75</span><span class="promo-star" aria-hidden="true">&#10022;</span><span>30-day returns</span><span class="promo-star" aria-hidden="true">&#10022;</span><span>Ships from Florida</span><span class="promo-tag">Demo store</span>
   </div>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Main">
+    <nav class="nav container" aria-label="Main">
       <a href="index.html" class="brand" aria-label="Tidewater Supply Co. home">
-        <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0F2C3C"/><path d="M8 26c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#E8643F" stroke-width="3.4" stroke-linecap="round"/><path d="M8 33c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#A7CBC4" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="13" r="4.5" fill="#F3EAD8"/></svg>
+        <svg class="brand-mark" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#0B2A3C"/><path d="M7 25c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#EF5B36" stroke-width="3.4" stroke-linecap="round"/><path d="M7 33c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#A6CDC3" stroke-width="3.4" stroke-linecap="round"/><circle cx="31" cy="12" r="4.6" fill="#F2C45A"/><path d="M7 18c4-3.6 8-3.6 12 0" fill="none" stroke="#FBF7EF" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></svg>
         <span class="brand-text"><strong>TIDEWATER</strong><small>Supply Co.</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
@@ -34,23 +36,25 @@
         <li><a href="journal.html">Journal</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html" aria-current="page">Contact</a></li>
-        <li><a href="cart.html" class="cart-link">Cart <span class="cart-count is-zero" data-cart-count>0</span></a></li>
+        <li><a href="cart.html" class="cart-link"><span>Cart</span> <span class="cart-count is-zero" data-cart-count>0</span></a></li>
       </ul>
     </nav>
   </header>
 
   <main>
     <section class="page-hero page-hero-small">
-      <div class="container">
-        <p class="kicker kicker-light">Contact</p>
-        <h1>Talk to a <span>real person.</span></h1>
-        <p>Questions about an order, a product, or a wholesale idea? We answer within one business day.</p>
+      <div class="container page-hero-inner page-hero-inner-small">
+        <div class="page-hero-copy">
+          <p class="kicker kicker-light">Contact</p>
+          <h1>Talk to a <em>real person.</em></h1>
+          <p>Questions about an order, a product, or a wholesale idea? We answer within one business day.</p>
+        </div>
       </div>
     </section>
 
-    <section class="section" style="padding-top: 64px;">
+    <section class="section contact-section">
       <div class="container contact-layout">
-        <div class="contact-side">
+        <div class="contact-side reveal">
           <p class="kicker">Say hello</p>
           <h2>Reach the <em>dock.</em></h2>
           <p>Email is the fastest way to reach us. For order questions, include your order number and we will sort it out right away.</p>
@@ -60,13 +64,14 @@
             <li><span class="cc-label">Studio</span><span>418 SE 2nd Place<br>Gainesville, FL 32601</span></li>
             <li><span class="cc-label">Hours</span><span>Monday &ndash; Friday, 9 am &ndash; 5 pm ET<br>Replies within 1 business day</span></li>
           </ul>
-          <p class="contact-note">Demo contact page: messages are checked in your browser and are not sent anywhere. The live store can connect this form to a real inbox.</p>
+          <p class="contact-note">Demo contact page: messages are checked in your browser and are not sent anywhere. A live store can connect this form to a real inbox.</p>
         </div>
 
-        <div>
+        <div class="contact-main reveal">
           <form class="contact-form" id="contact-form" novalidate>
-            <h2>Send a message</h2>
-            <p class="form-intro">Fields marked * are required.</p>
+            <p class="form-kicker">Send a message</p>
+            <h2>How can we <em>help?</em></h2>
+            <p class="form-intro">Fields marked * are required. We reply within one business day, Monday to Friday.</p>
             <div class="form-grid">
               <div class="field" data-field="name">
                 <label for="c-name">Name *</label>
@@ -108,9 +113,10 @@
 
           <div class="contact-form form-success" id="contact-success" role="status" aria-live="polite">
             <div class="success-icon" aria-hidden="true">
-              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="#0F2C3C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5l5.2 5.2L24 10.5"/></svg>
+              <svg viewBox="0 0 32 32" width="30" height="30" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16.5l5.2 5.2L24 10.5"/></svg>
             </div>
-            <h2>Message received!</h2>
+            <p class="form-kicker">Message received</p>
+            <h2>Tidewater is <em>on it.</em></h2>
             <p id="contact-success-text">Thanks! This demo form accepted your message.</p>
             <button type="button" class="btn btn-outline-navy" id="contact-reset">Send another message</button>
           </div>
@@ -122,8 +128,8 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <div>
-          <p class="footer-logo">TIDEWATER<span>SUPPLY CO.</span></p>
+        <div class="footer-brand">
+          <p class="footer-logo">TIDEWATER<span>Supply Co.</span></p>
           <p class="footer-blurb">Coastal goods for long days outside. Designed in Gainesville, Florida, and tested on every beach, boat, and back porch we can find.</p>
           <p class="footer-demo">Demo store &middot; no real orders or payments</p>
         </div>
@@ -160,12 +166,12 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Tidewater Supply Co. &middot; Demo business, fictional products.</span>
-        <span>Premium package example &middot; 8 pages &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
+        <span class="footer-price"><strong>Premium package example</strong> &middot; 8 pages &middot; Regular $1,799 &middot; <b>Current price $1,699</b> with current $100 offer &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
       </div>
     </div>
   </footer>
 
   <script src="products.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>

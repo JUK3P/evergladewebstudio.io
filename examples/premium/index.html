@@ -4,27 +4,29 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tidewater Supply Co. — Coastal Goods for Long Days Outside</title>
-  <meta name="description" content="Tidewater Supply Co. makes coastal goods for the beach, the boat, and the back porch: canvas totes, enamel mugs, beach blankets, camp lanterns, and more.">
+  <meta name="description" content="Tidewater Supply Co. makes coastal goods for the beach, the boat, and the back porch: canvas totes, stoneware mugs, beach blankets, camp lanterns, and more.">
+  <meta name="theme-color" content="#0B2A3C">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='9' fill='%230B2A3C'/%3E%3Cpath d='M10 37c7-7 13-7 20 0s13 7 22 0' fill='none' stroke='%23EF5B36' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M10 48c7-7 13-7 20 0s13 7 22 0' fill='none' stroke='%23A6CDC3' stroke-width='6' stroke-linecap='round'/%3E%3Ccircle cx='45' cy='19' r='7' fill='%23F2C45A'/%3E%3C/svg%3E">
   <script>document.documentElement.classList.add('js');</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,500;1,700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=10">
 </head>
-<body>
+<body class="page-home">
 
   <div class="demo-bar">
-    <span><strong>Everglade Web Studio</strong> &middot; Premium package example &middot; Starting at $1,799</span>
+    <span class="demo-copy"><strong>Everglade Web Studio</strong> &middot; Premium package example &middot; Regular $1,799 &middot; <b>Current price $1,699</b> <span class="demo-offer">with current $100 offer</span></span>
     <a href="../../index.html#pricing">&larr; Back to pricing</a>
   </div>
   <div class="promo-strip">
-    <span>Free shipping on orders over $75</span><span class="dot">&bull;</span><span>30-day returns</span><span class="promo-tag">Demo store</span>
+    <span>Free shipping over $75</span><span class="promo-star" aria-hidden="true">&#10022;</span><span>30-day returns</span><span class="promo-star" aria-hidden="true">&#10022;</span><span>Ships from Florida</span><span class="promo-tag">Demo store</span>
   </div>
 
   <header class="site-header">
-    <nav class="nav" aria-label="Main">
+    <nav class="nav container" aria-label="Main">
       <a href="index.html" class="brand" aria-label="Tidewater Supply Co. home">
-        <svg viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="11" fill="#0F2C3C"/><path d="M8 26c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#E8643F" stroke-width="3.4" stroke-linecap="round"/><path d="M8 33c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#A7CBC4" stroke-width="3.4" stroke-linecap="round"/><circle cx="30" cy="13" r="4.5" fill="#F3EAD8"/></svg>
+        <svg class="brand-mark" viewBox="0 0 44 44" width="40" height="40" aria-hidden="true"><rect width="44" height="44" rx="7" fill="#0B2A3C"/><path d="M7 25c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#EF5B36" stroke-width="3.4" stroke-linecap="round"/><path d="M7 33c4-4 8-4 12 0s8 4 12 0 4-4 6-2" fill="none" stroke="#A6CDC3" stroke-width="3.4" stroke-linecap="round"/><circle cx="31" cy="12" r="4.6" fill="#F2C45A"/><path d="M7 18c4-3.6 8-3.6 12 0" fill="none" stroke="#FBF7EF" stroke-width="2.2" stroke-linecap="round" opacity=".55"/></svg>
         <span class="brand-text"><strong>TIDEWATER</strong><small>Supply Co.</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links"><span></span><span></span></button>
@@ -34,123 +36,143 @@
         <li><a href="journal.html">Journal</a></li>
         <li><a href="faq.html">FAQ</a></li>
         <li><a href="contact.html">Contact</a></li>
-        <li><a href="cart.html" class="cart-link">Cart <span class="cart-count is-zero" data-cart-count>0</span></a></li>
+        <li><a href="cart.html" class="cart-link"><span>Cart</span> <span class="cart-count is-zero" data-cart-count>0</span></a></li>
       </ul>
     </nav>
   </header>
 
   <main>
     <!-- HERO -->
-    <section class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="kicker">Coastal goods &middot; Est. 2018</p>
-          <h1>Made for salt air &amp; <span>long days.</span></h1>
-          <p class="hero-text">Totes, mugs, blankets, and camp gear built for the coast. Simple materials, honest prices, and everything tested in real sand and real sun.</p>
-          <div class="hero-cta">
-            <a href="shop.html" class="btn btn-coral">Shop the collection <span aria-hidden="true">&rarr;</span></a>
-            <a href="about.html" class="btn btn-outline-navy">Our story</a>
-          </div>
-          <ul class="hero-points">
-            <li>Free shipping over $75</li>
-            <li>30-day returns</li>
-            <li>8 coastal essentials</li>
-          </ul>
+    <section class="hero" aria-label="Tidewater Supply Co. coastal collection">
+      <div class="hero-media">
+        <img src="images/hero-beach.jpg" alt="Rocky shoreline at sunrise with striped beach blankets, iced coffee, fruit, and a magazine laid out by the water" width="1800" height="1060" fetchpriority="high">
+      </div>
+      <div class="container hero-inner">
+        <div class="hero-top">
+          <p class="kicker kicker-light">Coastal goods <span class="k-dot" aria-hidden="true">&#10022;</span> Est. 2018</p>
+          <p class="hero-edition">Field catalog <span>No. 08</span></p>
         </div>
-        <div class="hero-art">
-          <div class="hero-frame">
-            <img src="images/hero.svg" alt="Coastal illustration of a sandy shoreline with ocean waves, a coral sun, and Tidewater goods on the beach" width="1200" height="900">
+        <div class="hero-copy">
+          <h1>Made for salt air &amp; <em>long days.</em></h1>
+          <div class="hero-bottom">
+            <p class="hero-text">Totes, mugs, blankets, and camp gear built for the coast. Simple materials, honest prices, and everything tested in real sand and real sun.</p>
+            <div class="hero-cta">
+              <a href="shop.html" class="btn btn-coral">Shop the collection <span aria-hidden="true">&rarr;</span></a>
+              <a href="about.html" class="btn btn-outline-light">Our story</a>
+            </div>
           </div>
-          <div class="hero-sticker" aria-hidden="true"><span>FREE SHIPPING</span><b>OVER $75</b></div>
         </div>
       </div>
     </section>
 
+    <!-- PROOF STRIP -->
+    <div class="proof-strip">
+      <div class="container proof-grid">
+        <div><span>01</span><strong>Free shipping over $75</strong></div>
+        <div><span>02</span><strong>30-day easy returns</strong></div>
+        <div><span>03</span><strong>Ships from Florida in 1&ndash;2 days</strong></div>
+        <div><span>04</span><strong>5% back to shoreline cleanup</strong></div>
+      </div>
+    </div>
+
     <!-- MARQUEE -->
     <div class="marquee" aria-hidden="true">
       <div class="marquee-track">
-        <span>Salt-tested <b>&#9733;</b> Sun-faded <b>&#9733;</b> Built to last <b>&#9733;</b> Shipped from Florida <b>&#9733;</b> Free shipping over $75 <b>&#9733;</b></span>
-        <span>Salt-tested <b>&#9733;</b> Sun-faded <b>&#9733;</b> Built to last <b>&#9733;</b> Shipped from Florida <b>&#9733;</b> Free shipping over $75 <b>&#9733;</b></span>
+        <span>Salt-tested <b>&#10022;</b> Sun-faded <b>&#10022;</b> Built to last <b>&#10022;</b> Shipped from Florida <b>&#10022;</b> Free shipping over $75 <b>&#10022;</b></span>
+        <span>Salt-tested <b>&#10022;</b> Sun-faded <b>&#10022;</b> Built to last <b>&#10022;</b> Shipped from Florida <b>&#10022;</b> Free shipping over $75 <b>&#10022;</b></span>
       </div>
     </div>
 
     <!-- CATEGORIES -->
-    <section class="section">
+    <section class="section categories-section">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="kicker">Shop by category</p>
             <h2>Pick your <em>patch</em> of coast.</h2>
           </div>
-          <a href="shop.html" class="text-link">Shop all products <span aria-hidden="true">&rarr;</span></a>
+          <div class="head-side">
+            <p class="sub">Four small collections, eight considered essentials. Everything you need for a day outside and nothing you do not.</p>
+            <a href="shop.html" class="text-link">Shop all products <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
         <div class="category-grid">
           <a href="shop.html?category=carry" class="category-card reveal">
-            <img src="images/tote.svg" alt="Harbor canvas tote bag" width="800" height="800" loading="lazy">
-            <span class="category-meta"><span class="cat-text"><span class="cat-name">Carry</span><span class="cat-count">1 item</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
+            <div class="cat-media"><img src="images/category-carry.jpg" alt="Natural canvas tote bag with shoulder handles on a grey background" width="900" height="1000" loading="lazy"></div>
+            <span class="category-meta"><span class="cat-index">01</span><span class="cat-text"><span class="cat-name">Carry</span><span class="cat-count">1 item</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
           <a href="shop.html?category=drinkware" class="category-card reveal">
-            <img src="images/mug.svg" alt="Driftwood enamel mug" width="800" height="800" loading="lazy">
-            <span class="category-meta"><span class="cat-text"><span class="cat-name">Drinkware</span><span class="cat-count">2 items</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
+            <div class="cat-media"><img src="images/category-drinkware.jpg" alt="Plain white stoneware mug with a rounded handle on a pale grey background" width="900" height="1000" loading="lazy"></div>
+            <span class="category-meta"><span class="cat-index">02</span><span class="cat-text"><span class="cat-name">Drinkware</span><span class="cat-count">2 items</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
           <a href="shop.html?category=wear" class="category-card reveal">
-            <img src="images/cap.svg" alt="Saltgrass trucker cap" width="800" height="800" loading="lazy">
-            <span class="category-meta"><span class="cat-text"><span class="cat-name">Wear</span><span class="cat-count">1 item</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
+            <div class="cat-media"><img src="images/category-wear.jpg" alt="Washed charcoal-grey cotton cap with a curved brim on a pale background" width="900" height="1000" loading="lazy"></div>
+            <span class="category-meta"><span class="cat-index">03</span><span class="cat-text"><span class="cat-name">Wear</span><span class="cat-count">1 item</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
           <a href="shop.html?category=home" class="category-card reveal">
-            <img src="images/lantern.svg" alt="Cove camp lantern" width="800" height="800" loading="lazy">
-            <span class="category-meta"><span class="cat-text"><span class="cat-name">Home &amp; camp</span><span class="cat-count">4 items</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
+            <div class="cat-media"><img src="images/category-home.jpg" alt="Glowing vintage-style metal lantern beside a campfire and hanging kettle" width="900" height="1000" loading="lazy"></div>
+            <span class="category-meta"><span class="cat-index">04</span><span class="cat-text"><span class="cat-name">Home &amp; camp</span><span class="cat-count">4 items</span></span><span class="cat-arrow" aria-hidden="true">&rarr;</span></span>
           </a>
         </div>
       </div>
     </section>
 
     <!-- BEST SELLERS -->
-    <section class="section section-tint">
+    <section class="section section-tint bestsellers-section">
       <div class="container">
         <div class="section-head">
           <div>
             <p class="kicker">Best sellers</p>
             <h2>The ones that <em>leave first.</em></h2>
-            <p class="sub">Four favorites our customers keep coming back for. Quick add them to your cart and try the full store flow.</p>
           </div>
-          <a href="shop.html" class="text-link">Browse the full shop <span aria-hidden="true">&rarr;</span></a>
+          <div class="head-side">
+            <p class="sub">Four favorites our customers keep coming back for. Quick add them to your cart and try the full store flow.</p>
+            <a href="shop.html" class="text-link">Browse the full shop <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
         <div class="product-grid" id="featured-grid"></div>
-        <p class="center-link" style="margin-top: 36px;"><a href="shop.html" class="btn btn-outline-navy">Shop all 8 products</a></p>
+        <p class="center-link"><a href="shop.html" class="btn btn-outline-navy">Shop all 8 essentials</a></p>
       </div>
     </section>
 
     <!-- STORY -->
-    <section class="section">
-      <div class="container split">
-        <div class="split-media reveal">
-          <img src="images/hero.svg" alt="Coastal shoreline illustration with a tote bag and mug on the sand" width="1200" height="900" style="object-position: 60% 72%;" loading="lazy">
-        </div>
-        <div class="split-copy">
+    <section class="section story-section">
+      <div class="container story-layout">
+        <div class="story-copy reveal">
           <p class="kicker">Our story</p>
-          <h2>Built for the coast. <em>Priced for real life.</em></h2>
+          <h2>Built for the coast.<br><em>Priced for real life.</em></h2>
           <p>Tidewater started in 2018 in a garage two blocks from the Gulf, with a stack of canvas and one goal: make the gear we actually used every weekend, without the boutique markup.</p>
           <p>Every item is chosen for salt air and sun. We test each run on the beach, on the boat, and on the porch before it goes in the shop. If it fades, frays, or rusts too soon, it does not make the cut.</p>
-          <a href="about.html" class="text-link">More about us <span aria-hidden="true">&rarr;</span></a>
+          <div class="story-foot">
+            <a href="about.html" class="text-link">More about us <span aria-hidden="true">&rarr;</span></a>
+            <p class="story-sign">Small batches.<br>Salt-tested. Shipped from Florida.</p>
+          </div>
+        </div>
+        <div class="story-gallery reveal">
+          <figure class="story-main"><img src="images/story-beach-blanket.jpg" alt="Top-down view of a striped beach blanket with iced coffee, fruit, and a magazine" width="1000" height="1250" loading="lazy"></figure>
+          <figure class="story-small"><img src="images/story-tote-pier.jpg" alt="Canvas tote bag resting on a wooden pier beside dark water" width="1000" height="1250" loading="lazy"></figure>
+          <div class="story-stamp" aria-hidden="true"><span>Est.</span><b>2018</b><small>Gulf Coast, FL</small></div>
         </div>
       </div>
     </section>
 
     <!-- VALUES -->
-    <section class="section section-tint">
+    <section class="section section-navy values-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head-light">
           <div>
-            <p class="kicker">Why Tidewater</p>
+            <p class="kicker kicker-light">Why Tidewater</p>
             <h2>Simple goods, <em>made to keep.</em></h2>
+          </div>
+          <div class="head-side">
+            <p class="sub">No seasonal clutter. No 40-page catalog. Just a short list of things we would buy again at full price.</p>
           </div>
         </div>
         <div class="values-grid">
           <article class="value-card reveal">
             <span class="value-num">01 &mdash; Tested outdoors</span>
             <h3>Salt-tested materials.</h3>
-            <p>Canvas, recycled cotton, enamel, stainless steel, and brass. Nothing fussy, nothing that needs special care to survive a weekend outside.</p>
+            <p>Canvas, recycled cotton, glazed stoneware, stainless steel, and weathered metal. Nothing fussy, nothing that needs special care to survive a weekend outside.</p>
           </article>
           <article class="value-card reveal">
             <span class="value-num">02 &mdash; Fair and clear</span>
@@ -167,19 +189,21 @@
     </section>
 
     <!-- JOURNAL TEASER -->
-    <section class="section section-navy">
+    <section class="section section-navy journal-teaser-section">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head section-head-light">
           <div>
-            <p class="kicker">The Journal</p>
+            <p class="kicker kicker-light">The Journal</p>
             <h2>Notes from the <em>waterline.</em></h2>
-            <p class="sub" style="color: rgba(243,234,216,.72);">Guides, field notes, and easy recipes from our corner of the coast.</p>
           </div>
-          <a href="journal.html" class="text-link" style="color: var(--sand); border-color: var(--seafoam);">Read the journal <span aria-hidden="true">&rarr;</span></a>
+          <div class="head-side">
+            <p class="sub">Guides, field notes, and easy recipes from our corner of the coast.</p>
+            <a href="journal.html" class="text-link text-link-light">Read the journal <span aria-hidden="true">&rarr;</span></a>
+          </div>
         </div>
         <div class="teaser-grid">
-          <a href="journal.html" class="teaser-card reveal">
-            <img src="images/tote.svg" alt="Canvas tote bag illustration" width="800" height="800" loading="lazy">
+          <a href="journal.html" class="teaser-card teaser-featured reveal">
+            <span class="teaser-media"><img src="images/journal-tote.jpg" alt="Canvas tote bag resting on a wooden pier beside dark water" width="1000" height="750" loading="lazy"></span>
             <span class="teaser-body">
               <span class="teaser-cat">Guides</span>
               <h3>How to break in a canvas tote</h3>
@@ -187,7 +211,7 @@
             </span>
           </a>
           <a href="journal.html" class="teaser-card reveal">
-            <img src="images/hero.svg" alt="Coastal beach illustration" width="1200" height="900" loading="lazy">
+            <span class="teaser-media"><img src="images/hero-beach.jpg" alt="Sandy shoreline with beach blankets and breakfast at sunrise" width="1800" height="1060" loading="lazy"></span>
             <span class="teaser-body">
               <span class="teaser-cat">Field notes</span>
               <h3>Five quiet beaches we keep going back to</h3>
@@ -195,7 +219,7 @@
             </span>
           </a>
           <a href="journal.html" class="teaser-card reveal">
-            <img src="images/mug.svg" alt="Enamel camp mug illustration" width="800" height="800" loading="lazy">
+            <span class="teaser-media"><img src="images/journal-camp-coffee.jpg" alt="Campfire, hanging kettle, and glowing lantern in a woodland camp" width="1000" height="1000" loading="lazy"></span>
             <span class="teaser-body">
               <span class="teaser-cat">Guides</span>
               <h3>Camp coffee, minus the fuss</h3>
@@ -207,16 +231,17 @@
     </section>
 
     <!-- CTA -->
-    <section class="section cta-section" style="padding-top: 92px;">
+    <section class="section cta-section">
       <div class="container">
-        <div class="cta-banner">
+        <div class="cta-banner reveal">
           <div>
-            <h2>Come on in. <em style="color:#0F2C3C;">The water is fine.</em></h2>
+            <p class="cta-kicker">The whole store, in one bag</p>
+            <h2>Come on in. <em>The water is fine.</em></h2>
             <p>Free shipping on orders over $75, 30-day returns, and a cart that remembers you. This is a full demo store, so try everything.</p>
           </div>
           <div class="cta-actions">
-            <a href="shop.html" class="btn btn-navy">Shop the collection <span aria-hidden="true">&rarr;</span></a>
-            <a href="faq.html" class="btn btn-outline-navy">Read the FAQ</a>
+            <a href="shop.html" class="btn btn-paper">Shop the collection <span aria-hidden="true">&rarr;</span></a>
+            <a href="faq.html" class="btn btn-outline-light">Read the FAQ</a>
           </div>
         </div>
       </div>
@@ -226,8 +251,8 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-top">
-        <div>
-          <p class="footer-logo">TIDEWATER<span>SUPPLY CO.</span></p>
+        <div class="footer-brand">
+          <p class="footer-logo">TIDEWATER<span>Supply Co.</span></p>
           <p class="footer-blurb">Coastal goods for long days outside. Designed in Gainesville, Florida, and tested on every beach, boat, and back porch we can find.</p>
           <p class="footer-demo">Demo store &middot; no real orders or payments</p>
         </div>
@@ -264,12 +289,12 @@
       </div>
       <div class="footer-bottom">
         <span>&copy; <span id="year">2026</span> Tidewater Supply Co. &middot; Demo business, fictional products.</span>
-        <span>Premium package example &middot; 8 pages &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
+        <span class="footer-price"><strong>Premium package example</strong> &middot; 8 pages &middot; Regular $1,799 &middot; <b>Current price $1,699</b> with current $100 offer &middot; <a href="../../index.html#pricing">Pricing &amp; packages &rarr;</a></span>
       </div>
     </div>
   </footer>
 
   <script src="products.js"></script>
-  <script src="script.js"></script>
+  <script src="script.js?v=10"></script>
 </body>
 </html>
