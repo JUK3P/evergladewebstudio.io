@@ -8,42 +8,31 @@
     <title>Inquiry Received | Everglade Web Studio</title>
 
     <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#F6F3EC">
     <link rel="icon" href="favicon.ico" sizes="any">
     <link rel="icon" type="image/png" href="favicon.png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link rel="stylesheet" href="style.css?v=8">
-    <style>
-        .thank-you-actions {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 12px;
-        }
 
-        .thank-you-actions .button {
-            min-width: 190px;
-            text-align: center;
-        }
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-        .thank-you-actions .button[hidden] {
-            display: none;
-        }
-    </style>
+    <link rel="stylesheet" href="studio.css?v=1">
 </head>
 
-<body>
+<body class="thank-you-body">
 
     <main class="thank-you-page">
 
         <a href="index.html" class="thank-you-logo">
-            <img src="logo.webp" width="800" height="330" alt="Everglade Web Studio">
+            <img src="logo-ink.webp" width="800" height="306" alt="Everglade Web Studio">
         </a>
 
         <div class="thank-you-card">
 
-            <div class="success-icon">✓</div>
+            <div class="success-icon" aria-hidden="true">✓</div>
 
-            <span class="eyebrow" id="thanks-eyebrow">SUBMISSION SUCCESSFUL</span>
+            <span class="eyebrow" id="thanks-eyebrow">Submission successful</span>
 
             <h1 id="thanks-title">
                 Inquiry <span>received.</span>
@@ -59,15 +48,15 @@
 
             <p class="thank-you-message" id="thanks-message">
                 Your project details have been submitted.
-                I'll be in touch soon!
+                I will reply within 2–3 business days with a quote and next steps.
             </p>
 
             <div class="thank-you-actions">
                 <a href="index.html" class="button primary-button" id="thanks-home">
-                    Back to Home →
+                    Back to home →
                 </a>
                 <a href="portal.html" class="button secondary-button" id="thanks-portal" hidden>
-                    Open Client Portal →
+                    Open client portal →
                 </a>
             </div>
 

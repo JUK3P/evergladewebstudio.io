@@ -80,7 +80,7 @@ if (menuToggle && navLinks) {
 // =====================================
 
 const revealElements = document.querySelectorAll(
-    ".section-heading, .service-card, .touchline-project, .portfolio-description, .examples-head, .example-card, .about-content, .about-highlight, .about-intro, .process-item, .pricing-promises, .next-steps"
+    ".section-heading, .work-feature, .trust-card, .proof-card, .service-card, .included-strip, .process-step, .pricing-card, .additional-services, .pricing-note, .example-card, .about-content, .about-card, .faq-aside, .faq-item, .inquiry-form-container, .contact-intro"
 );
 
 function showAllRevealElements() {
@@ -1115,16 +1115,34 @@ if (lightbox && lightboxImg) {
 
 const mobileCta = document.getElementById("mobile-cta");
 const contactSection = document.getElementById("contact");
+const heroSection = document.getElementById("home");
+const pricingSection = document.getElementById("pricing");
 
 if (mobileCta && contactSection && "IntersectionObserver" in window) {
 
-    const contactObserver = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            mobileCta.classList.toggle("is-hidden", entry.isIntersecting);
-        });
-    }, { threshold: 0.08 });
+    let heroInView = !!heroSection;
+    let contactInView = false;
+    let pricingInView = false;
 
-    contactObserver.observe(contactSection);
+    function updateMobileCta() {
+        mobileCta.classList.toggle("is-hidden", heroInView || contactInView || pricingInView);
+    }
+
+    function watchSection(section, setValue) {
+        if (!section) return;
+        const observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                setValue(entry.isIntersecting);
+                updateMobileCta();
+            });
+        }, { threshold: 0.08 });
+        observer.observe(section);
+    }
+
+    watchSection(heroSection, function (value) { heroInView = value; });
+    watchSection(pricingSection, function (value) { pricingInView = value; });
+    watchSection(contactSection, function (value) { contactInView = value; });
+    updateMobileCta();
 }
 
 console.log("Everglade Web Studio website loaded successfully!");
