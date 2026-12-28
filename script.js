@@ -1117,15 +1117,17 @@ const mobileCta = document.getElementById("mobile-cta");
 const contactSection = document.getElementById("contact");
 const heroSection = document.getElementById("home");
 const pricingSection = document.getElementById("pricing");
+const workSection = document.getElementById("work");
 
 if (mobileCta && contactSection && "IntersectionObserver" in window) {
 
     let heroInView = !!heroSection;
     let contactInView = false;
     let pricingInView = false;
+    let workInView = false;
 
     function updateMobileCta() {
-        mobileCta.classList.toggle("is-hidden", heroInView || contactInView || pricingInView);
+        mobileCta.classList.toggle("is-hidden", heroInView || contactInView || pricingInView || workInView);
     }
 
     function watchSection(section, setValue) {
@@ -1140,6 +1142,7 @@ if (mobileCta && contactSection && "IntersectionObserver" in window) {
     }
 
     watchSection(heroSection, function (value) { heroInView = value; });
+    watchSection(workSection, function (value) { workInView = value; });
     watchSection(pricingSection, function (value) { pricingInView = value; });
     watchSection(contactSection, function (value) { contactInView = value; });
     updateMobileCta();

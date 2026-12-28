@@ -3228,22 +3228,40 @@ body.case-page {
 .case-shots {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
+    gap: 22px;
     margin-top: 24px;
+    align-items: start;
 }
 
 .case-shots figure {
     margin: 0;
+    min-width: 0;
 }
 
-.case-shots img {
-    display: block;
-    width: 100%;
-    height: auto;
+.case-shot,
+.case-shot-panel {
+    display: flex;
+    flex-direction: column;
+}
+
+.case-shot-frame {
+    overflow: hidden;
     border: 1px solid var(--line);
     border-radius: 12px;
     background: #FFFDF8;
     box-shadow: 0 18px 34px -28px rgba(8, 28, 18, 0.32);
+}
+
+.case-shot-frame img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    object-position: top center;
+    border: 0;
+    border-radius: 0;
+    background: #FFFDF8;
 }
 
 .case-shots figcaption {
@@ -3258,34 +3276,81 @@ body.case-page {
     font-weight: 800;
 }
 
-.case-shots .case-shot-phone {
-    display: flex;
-    flex-direction: column;
+/* Wide screenshots own a full row so no grid cell is left empty. */
+.case-shot-wide {
+    grid-column: 1 / -1;
+}
+
+.case-shot-wide .case-shot-frame img {
+    aspect-ratio: auto;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Tall and phone screenshots sit in a full-width feature panel with notes,
+   so they never leave blank side columns in the grid. */
+.case-shot-panel {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 280px minmax(0, 1fr);
     align-items: center;
-    text-align: center;
+    gap: 22px 38px;
+    padding: 28px 34px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 16px;
+    background: var(--ink);
+    color: #EFEAE0;
 }
 
-.case-shots .case-shot-phone img {
-    width: 29%;
-}
-
-.case-shots .case-shot-narrow {
+.case-shot-panel .case-shot-frame {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    text-align: center;
+    justify-content: center;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
 }
 
-.case-shots .case-shot-shop img {
-    width: 63.1%;
+.case-shot-panel .case-shot-frame img {
+    width: auto;
+    height: auto;
+    max-width: 100%;
+    max-height: 430px;
+    aspect-ratio: auto;
+    object-fit: contain;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 10px;
+    box-shadow: 0 26px 42px -22px rgba(0, 0, 0, 0.65);
 }
 
-.case-shots .case-shot-cart img {
-    width: 35.75%;
+.case-shot-panel figcaption {
+    margin: 0;
+    color: #C7D5CB;
+    font-size: 14px;
+    line-height: 1.75;
 }
 
-.case-shots .case-shot-categories img {
-    width: 56.3%;
+.case-shot-panel figcaption strong {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--lime);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 28px;
+    font-weight: 600;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+}
+
+.case-shot-note {
+    display: block;
+    margin-top: 14px;
+    color: #93A69A;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
 }
 
 .case-next {
@@ -3773,14 +3838,26 @@ body.case-page {
 
     .case-shots {
         grid-template-columns: 1fr;
+        gap: 18px;
     }
 
-    .case-shots .case-shot-phone img {
-        width: 46%;
+    .case-shot-wide,
+    .case-shot-panel {
+        grid-column: auto;
     }
 
-    .case-shots .case-shot-narrow img {
-        width: 72%;
+    .case-shot-panel {
+        grid-template-columns: 1fr;
+        gap: 18px;
+        padding: 22px 20px 24px;
+    }
+
+    .case-shot-panel .case-shot-frame img {
+        max-height: 380px;
+    }
+
+    .case-shot-panel figcaption strong {
+        font-size: 23px;
     }
 
     .case-next {
