@@ -1861,12 +1861,35 @@ h4 {
     padding: 22px 22px 22px;
 }
 
+.example-body h3 {
+    margin: 0 0 9px;
+    font-size: 26px;
+    line-height: 1.1;
+}
+
 .example-tier {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 10px;
+    margin-bottom: 12px;
+    color: var(--muted);
+    font-size: 11.5px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.example-package {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: rgba(14, 138, 98, 0.1);
     color: var(--green-deep);
     font-size: 10px;
     font-weight: 800;
     letter-spacing: 0.08em;
-    line-height: 1.65;
+    line-height: 1.4;
     text-transform: uppercase;
 }
 
@@ -1880,14 +1903,6 @@ h4 {
     opacity: 0.72;
     font-style: normal;
     font-weight: 600;
-    letter-spacing: 0;
-    text-transform: none;
-}
-
-.example-body h3 {
-    margin: 9px 0 7px;
-    font-size: 26px;
-    line-height: 1.1;
 }
 
 .example-body > p {
