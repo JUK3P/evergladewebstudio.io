@@ -808,6 +808,66 @@ function updateEstimate() {
 }
 
 // =====================================
+// WEBSITE LEADS (Firestore inquiries collection)
+// =====================================
+
+// Saves each inquiry so Client Hub can pick it up as a new lead.
+// This runs after Formspree accepts the form. It must never block the
+// thank-you redirect, so errors are ignored. The Firestore rule for
+// inquiries must allow public create and owner-only read.
+const INQUIRY_FIELDS = {
+    name: "name",
+    email: "email",
+    business: "business",
+    website_type: "websiteType",
+    budget: "budget",
+    message: "message",
+    selected_package: "selectedPackage",
+    starting_price: "startingPrice",
+    additional_services: "additionalServices",
+    estimated_total: "estimatedTotal",
+    offer_discount: "offerDiscount",
+    promo_code: "promoCode"
+};
+
+function saveInquiryToFirestore() {
+    if (!inquiryForm) return;
+
+    const project = PROMO_TRACKING.projectId;
+    const apiKey = PROMO_TRACKING.apiKey;
+    if (!project || !apiKey) return;
+
+    try {
+        const formData = new FormData(inquiryForm);
+        const fields = {};
+
+        Object.keys(INQUIRY_FIELDS).forEach(function (inputName) {
+            const value = formData.get(inputName);
+            fields[INQUIRY_FIELDS[inputName]] = {
+                stringValue: typeof value === "string" ? value.trim().slice(0, 4000) : ""
+            };
+        });
+
+        fields.createdAt = { timestampValue: new Date().toISOString() };
+
+        const url = "https://firestore.googleapis.com/v1/projects/" + project +
+            "/databases/(default)/documents/inquiries?key=" +
+            encodeURIComponent(apiKey);
+
+        fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ fields: fields }),
+            keepalive: true
+        }).catch(function () {
+            // Lead saving must never break the form.
+        });
+    } catch (error) {
+        // Ignore lead saving errors.
+    }
+}
+
+// =====================================
 // FORMSPREE AJAX + THANK YOU REDIRECT
 // =====================================
 
@@ -854,6 +914,7 @@ if (inquiryForm) {
 
             if (response.ok) {
 
+                saveInquiryToFirestore();
                 trackPromoEvent("inquiries");
 
                 setFormStatus("Inquiry sent. Opening the thank-you page…", false);
